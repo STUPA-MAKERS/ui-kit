@@ -1,0 +1,75 @@
+@use '../../styles/field' as f;
+@use '../../styles/option-menu' as om;
+
+:host {
+  display: contents;
+}
+
+.pr {
+  @include om.option;
+  min-height: 52px;
+  padding-inline: var(--space-4);
+  border-radius: 4px;
+  background: var(--color-surface-3);
+  position: relative;
+  flex: none;
+  min-width: 0;
+  padding-block: 6px;
+}
+:host(:first-child) .pr {
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+:host(:last-child) .pr {
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+@media (hover: hover) {
+  .pr:hover:not(.pr--off) {
+    @include om.option-hover;
+  }
+}
+.pr--on {
+  @include f.highlight-chosen;
+}
+.pr:has(.pr__radio:focus-visible) {
+  @include om.option-focus;
+}
+.pr--off {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.pr__radio {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pr__avatar {
+  @include om.avatar;
+}
+.pr__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.pr__title {
+  min-width: 0;
+  font-weight: var(--fw-medium);
+}
+.pr--on .pr__title {
+  font-weight: var(--fw-semibold);
+}
+.pr__sub {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-muted);
+}
+.pr__check {
+  @include om.check;
+}
