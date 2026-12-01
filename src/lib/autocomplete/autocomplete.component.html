@@ -1,5 +1,5 @@
 <div class="ac">
-  <div class="ac__box">
+  <div #box class="ac__box">
     <label class="ac__label" [for]="inputId()">{{ label() }}</label>
     @if (picked() !== null) {
       <span class="ac__picked">
@@ -38,7 +38,18 @@
     }
   </div>
   @if (shown()) {
-    <ul class="ac__list" role="listbox" [id]="listId" [attr.aria-label]="label()">
+    <ul
+      #list
+      class="ac__list"
+      role="listbox"
+      popover="manual"
+      [id]="listId"
+      [attr.aria-label]="label()"
+      [style.top.px]="spot()?.top"
+      [style.left.px]="spot()?.left"
+      [style.width.px]="spot()?.width"
+      [style.max-height.px]="spot()?.maxHeight"
+    >
       @for (option of options(); track $index; let i = $index) {
         <li role="presentation">
           <button
