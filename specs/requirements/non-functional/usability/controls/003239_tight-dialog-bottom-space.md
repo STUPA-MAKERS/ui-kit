@@ -2,7 +2,7 @@
 id: "003239"
 title: A tight dialog without a footer keeps the space at its bottom
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation:
