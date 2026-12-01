@@ -17,7 +17,6 @@ scope:
 `ListGroup` must have the field `tone` with the values `accent` (the default) and `warn`.
 `app-list-detail-screen` must give the tone to the head of the group (`app-list-group` `tone`).
 
-Reason: The page Verweise of the spec explorer shows the references without a spec first, under
-a head in the warning colour.
+Reason: The page Verweise of the spec explorer shows the references without a spec first, under a head in the warning colour.
 
 Test: A unit test of `app-list-detail-screen` with a group of each tone.

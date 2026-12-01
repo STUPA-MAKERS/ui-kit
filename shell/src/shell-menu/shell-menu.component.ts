@@ -72,13 +72,13 @@ let nextId = 0;
 /**
  * One of the two menus of the shell beside each other: "Hilfe" and "Barrierefreiheit"
  * (000647). They share the trigger, the popover and the sheets, so they look and behave the
- * same. §S/framework/shell/002264
+ * same. (spec 002264)
  *
  * "Hilfe" shows the `items` of the app: a route, a link in a new tab with the address as the
  * second line, or a button whose key goes out as `action` (for example "Problem melden").
  *
  * "Barrierefreiheit" has the eye icon. It holds the group "Darstellung" and the link to the
- * accessibility statement (`statement`), which no other place links to (STUPA-Workflow:000496,
+ * accessibility statement (`statement`), which no other place links to (github.com/STUPA-MAKERS/STUPA-Workflow:000496,
  * 002287). "Darstellung" (000593, 000594) has one switch per display setting: the dark theme,
  * less motion, less transparency, more contrast and, last, very high contrast, which also
  * highlights the fields (000598). A switch shows the state in effect, which is the system
@@ -119,10 +119,10 @@ export class ShellMenuComponent {
   readonly items = input<readonly Action[]>([]);
   /**
    * The route of the accessibility statement, or the address of a statement on another site,
-   * which opens in a new tab. §S/framework/shell/002798
+   * which opens in a new tab. (spec 002798)
    */
   readonly statementLink = input<RouteLink | string>({ commands: ['/accessibility'] });
-  /** Show "Barriere melden" after the statement link. §S/framework/shell/002292 */
+  /** Show "Barriere melden" after the statement link. (spec 002292) */
   readonly reportBarrier = input(false);
 
   /** An entry of "Hilfe" without a route or a link was chosen: its key. */

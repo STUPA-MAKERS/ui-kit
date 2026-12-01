@@ -28,7 +28,7 @@ async function setUp(config: FrameworkConfig) {
   return { view, action };
 }
 
-// §S/framework/shell/002263
+// (spec 002263)
 describe('FrameworkShellComponent', () => {
   it('shows the public header without rail and account menu for nobody', async () => {
     const { action } = await setUp({
@@ -62,7 +62,7 @@ describe('FrameworkShellComponent', () => {
     expect(screen.getAllByText('neu').length).toBeGreaterThan(0);
   });
 
-  // §S/framework/shell/002264
+  // (spec 002264)
   it('emits the key of an account item without a route', async () => {
     const config = fullConfig();
     const { action } = await setUp({
@@ -90,7 +90,7 @@ describe('FrameworkShellComponent', () => {
     expect(fixture.nativeElement.querySelector('app-framework-public-header')).not.toBeNull();
   });
 
-  // §NF/accessibility/conformance/000493
+  // (spec 000493)
   it('has no axe violations in the rail frame', async () => {
     const { view } = await setUp(fullConfig());
     expect(await runAxe(view.container)).toHaveNoViolations();

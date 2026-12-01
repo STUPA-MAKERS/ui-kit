@@ -12,9 +12,7 @@ scope:
 
 # The end of a card keeps room above the bottom bar
 
-On a phone, the details column of an open to-do card must end with `var(--space-6)` (32px)
-of free space below its last row. When the column scrolls to its end, the last row (for
-example "Punkt hinzufügen") must not touch the bottom bar.
+On a phone, the details column of an open to-do card must end with `var(--space-6)` (32px) of free space below its last row. When the column scrolls to its end, the last row (for example "Punkt hinzufügen") must not touch the bottom bar.
 
 Reason: A row directly on the bottom bar looks cut and is hard to tap without a tap on the bar.
 

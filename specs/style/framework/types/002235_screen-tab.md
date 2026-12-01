@@ -27,9 +27,7 @@ interface ScreenTab { readonly key: string; readonly label: string; readonly ico
 </app-detail-screen>
 ```
 
-The screen must keep the open tab in the URL (`tab`), render only the open tab, show no count on a
-tab (000560), pack the tabs at the start on a phone (000673) and make the tabs swipeable on a
-phone. A tab without a slot must fail the build of the page in dev mode.
+The screen must keep the open tab in the URL (`tab`), render only the open tab, show no count on a tab (spec 000560), pack the tabs at the start on a phone (spec 000673) and make the tabs swipeable on a phone. A tab without a slot must fail the build of the page in dev mode.
 
 Reason: Tabs as data plus slots keep the tab bar the same and the content free.
 

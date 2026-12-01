@@ -12,5 +12,4 @@ scope:
 
 # All list and detail pages share one geometry
 
-Every page with a list and a detail pane must use the shared layout class, the shared left
-column width and `app-page-header`. The document must not scroll. Each pane must scroll inside.
+Every page with a list and a detail pane must use the shared layout class, the shared left column width and `app-page-header`. The document must not scroll. Each pane must scroll inside.

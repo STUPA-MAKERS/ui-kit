@@ -22,7 +22,7 @@ async function setUp() {
   return { view, action };
 }
 
-// §S/framework/shell/002260
+// (spec 002260)
 describe('FrameworkPublicHeaderComponent', () => {
   it('shows the menus, the language and the actions of the config', async () => {
     const { action } = await setUp();
@@ -32,7 +32,7 @@ describe('FrameworkPublicHeaderComponent', () => {
     expect(action).toHaveBeenCalledWith('signIn');
   });
 
-  // §NF/accessibility/conformance/000493
+  // (spec 000493)
   it('has no axe violations', async () => {
     const { view } = await setUp();
     expect(await runAxe(view.container)).toHaveNoViolations();

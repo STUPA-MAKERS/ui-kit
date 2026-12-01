@@ -4,11 +4,11 @@ import type { IconName } from '../icon/icon.component';
 import type { StatusKind } from '../status-text/status-text.component';
 
 /*
- * The shared view-model types of the screens and the views (specs S/framework/types/002230
+ * The shared view-model types of the screens and the views (spec 002230
  * to 002236). They are plain readonly data: an app maps its API data to them in an adapter.
  */
 
-/** A link that a view model holds. A kit component renders it as `<a href>`. §S/framework/types/002236 */
+/** A link that a view model holds. A kit component renders it as `<a href>`. (spec 002236) */
 export interface RouteLink {
   readonly commands: readonly unknown[];
   readonly query?: Params;
@@ -56,7 +56,7 @@ export interface LangSwitch {
   readonly options: readonly { readonly value: string; readonly label: string }[];
 }
 
-/** The head of a screen. §S/framework/types/002230 */
+/** The head of a screen. (spec 002230) */
 export interface ScreenHead {
   readonly title: string;
   readonly kicker?: string;
@@ -83,7 +83,7 @@ export type ActionPriority = 'head' | 'menu' | 'fab';
 /** The manual override of the ⋮ placement of one action. */
 export type ActionOverflow = 'auto' | 'never' | 'always';
 
-/** An action of a screen, a head, a row, a card or a dialog. §S/framework/types/002231 */
+/** An action of a screen, a head, a row, a card or a dialog. (spec 002231) */
 export interface Action {
   readonly key: string;
   readonly label: string;
@@ -101,14 +101,14 @@ export interface Action {
   readonly overflow?: ActionOverflow;
 }
 
-/** How many head actions stay in the head per width. §S/framework/types/002231 */
+/** How many head actions stay in the head per width. (spec 002231) */
 export interface HeadSlots {
   readonly phone?: number;
   readonly narrow?: number;
   readonly wide?: number;
 }
 
-/** A row of a list screen or a row group. §S/framework/types/002232 */
+/** A row of a list screen or a row group. (spec 002232) */
 export interface ListRow {
   readonly id: string;
   readonly title: string;
@@ -137,7 +137,7 @@ export interface ListGroup {
   readonly rows: readonly ListRow[];
 }
 
-/** The search of a list. §S/framework/types/002233 */
+/** The search of a list. (spec 002233) */
 export interface SearchDef {
   readonly placeholder: string;
   /** The URL parameter, default `q`. */
@@ -151,7 +151,7 @@ export interface FilterOption {
   readonly icon?: IconName;
 }
 
-/** A filter of a list. §S/framework/types/002233 */
+/** A filter of a list. (spec 002233) */
 export interface FilterDef {
   /** Also the URL parameter. */
   readonly key: string;
@@ -162,7 +162,7 @@ export interface FilterDef {
   readonly place?: 'chip' | 'sheet';
 }
 
-/** One sort of a list. §S/framework/types/002233 */
+/** One sort of a list. (spec 002233) */
 export interface SortDef {
   readonly key: string;
   readonly label: string;
@@ -180,7 +180,7 @@ export interface ListQuery {
 /**
  * A side sheet of a detail screen; its content is the slot `screenSheet` with the same key.
  * An edge tab opens it beside the body; on a phone it is a bottom sheet, or it takes the
- * place of the body when `replaces` is true. §S/framework/screens/002241
+ * place of the body when `replaces` is true. (spec 002241)
  */
 export interface SideSheetDef {
   readonly key: string;
@@ -190,7 +190,7 @@ export interface SideSheetDef {
   readonly replaces?: boolean;
 }
 
-/** A tab of a detail screen; its body is the slot with the same key. §S/framework/types/002235 */
+/** A tab of a detail screen; its body is the slot with the same key. (spec 002235) */
 export interface ScreenTab {
   readonly key: string;
   readonly label: string;

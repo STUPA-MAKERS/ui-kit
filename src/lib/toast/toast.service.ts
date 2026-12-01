@@ -116,7 +116,7 @@ export class ToastService {
     return [...top.filter(danger), ...top.filter((t) => !danger(t))];
   });
   /**
-   * The toasts of the stack: all others. A phone shows only the newest one (spec 000563):
+   * The toasts of the stack: all others. A phone shows only the newest one (spec 000562):
    * a new toast replaces the visible one, and each toast was read out when it came.
    */
   readonly stackToasts = computed(() => {

@@ -50,12 +50,12 @@ import { UI_KIT_VOTING_TEXTS } from './voting.texts';
  * - A drawn lot shows the note "Durch Los entschieden".
  * - A first or second Wahlgang without the majority of the members offers the next
  *   Wahlgang to the vote manager ("Zweiter Wahlgang", "Dritter Wahlgang"). The button
- *   creates the draft, and the protokollant opens it (§ 000971).
+ *   creates the draft, and the protokollant opens it (spec 000971).
  *
  * The meeting card, the vote page and the beamer use it. The beamer never gets the
  * actions (`canManage` stays off). In the meeting card (`inCard`) the card states the
  * result: the bars come without the result heading, and a pending lot shows only the
- * tags and the button (§ui-kit:001006).
+ * tags and the button (spec 001006).
  *
  * One button serves both steps, so the focus stays on it and the second click of a double click
  * does not confirm.
@@ -105,11 +105,11 @@ export class ElectionResultViewComponent {
 
   /** The number of this Wahlgang. */
   readonly round = input(1);
-  /** The caller may start the next Wahlgang: the election has none yet (§ 000971). */
+  /** The caller may start the next Wahlgang: the election has none yet (spec 000971). */
   readonly canNextRound = input(false);
   /**
    * The meeting card: no result heading above the bars and no banner text for the lot,
-   * because the status line of the card states the result once (§ui-kit:001006).
+   * because the status line of the card states the result once (spec 001006).
    */
   readonly inCard = input(false);
 

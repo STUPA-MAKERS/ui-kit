@@ -19,7 +19,7 @@ async function setup(inputs: Record<string, unknown> = {}) {
   return { view, send, files };
 }
 
-describe('ChatViewComponent §S/framework/views/002276', () => {
+describe('ChatViewComponent (spec 002276)', () => {
   afterEach(() => localStorage.clear());
 
   it('is a polite log with the messages, the day and the marks of both visibilities', async () => {

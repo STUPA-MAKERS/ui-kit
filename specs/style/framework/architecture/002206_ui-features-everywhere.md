@@ -14,10 +14,7 @@ scope:
 
 # Every UI feature of the kit is on in every app
 
-The shell of the kit must bring every UI and UX feature to every app: the accessibility menu and
-the display settings, toasts, the load bar, skeletons, the update and offline bars, the PWA
-behaviour, the search palette, swipe back, pull to refresh, the long-press selection, the press
-ripple and the motion. An app must not switch off an accessibility feature.
+The shell of the kit must bring every UI and UX feature to every app: the accessibility menu and the display settings, toasts, the load bar, skeletons, the update and offline bars, the PWA behaviour, the search palette, swipe back, pull to refresh, the long-press selection, the press ripple and the motion. An app must not switch off an accessibility feature.
 
 Reason: A user gets the same help in every app, and an app cannot drop a legal accessibility duty.
 

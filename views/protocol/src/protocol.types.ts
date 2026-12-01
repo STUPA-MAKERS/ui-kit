@@ -403,9 +403,9 @@ export interface AgendaItem {
   readonly nonPublic?: boolean;
   /** The done mark ("TOP abhaken"): the time of the tick, or `null`. Set by hand only. */
   readonly doneAt?: string | null;
-  /** The time of the first move of the live meeting to the item (§ 000870), or `null`. */
+  /** The time of the first move of the live meeting to the item (spec 000870), or `null`. */
   readonly startedAt?: IsoDateTime | null;
-  /** The estimated duration in minutes (§ 001140), or `null`. */
+  /** The estimated duration in minutes (spec 001140), or `null`. */
   readonly estimatedMinutes?: number | null;
   readonly stateLabel?: I18nMap | null;
   /** The requested amount of the application, for the decision proposal. */
@@ -438,7 +438,7 @@ export interface Attendance {
   readonly canVote?: boolean;
   /**
    * The end of the late-excuse window: only on the own `absent` row of a closed meeting
-   * while the window is open (§ 000922).
+   * while the window is open (spec 000922).
    */
   readonly lateExcuseUntil?: string | null;
 }
@@ -481,18 +481,18 @@ export interface Protocol {
   /** Redacted public variant for non-public agenda items. Otherwise null. */
   readonly publicPdfUrl: string | null;
   readonly sentAt: IsoDateTime | null;
-  /** The final protocol went out after its last finalization (STUPA-Workflow:003019). */
+  /** The final protocol went out after its last finalization (github.com/STUPA-MAKERS/STUPA-Workflow:003019). */
   readonly isSent?: boolean;
   /** Held back from the public protocol page (only matters for a public gremium). */
   readonly publicWithheld?: boolean;
   /** The gremium publishes its final protocols on the public protocol page. */
   readonly gremiumProtocolsPublic?: boolean;
-  /** The time of the mark "genehmigt", `null` without a mark (§ 000924). */
+  /** The time of the mark "genehmigt", `null` without a mark (spec 000924). */
   readonly approvedAt?: IsoDateTime | null;
   /** The meeting that approved the protocol. */
   readonly approvedMeetingId?: Uuid | null;
   readonly approvedMeetingTitle?: string | null;
   readonly approvedMeetingDate?: string | null;
-  /** The last send of the draft by mail, `null` without a send (§ 000937). */
+  /** The last send of the draft by mail, `null` without a send (spec 000937). */
   readonly draftSentAt?: IsoDateTime | null;
 }

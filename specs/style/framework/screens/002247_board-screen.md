@@ -28,7 +28,7 @@ Outputs: `boardChange`, `action`, and the outputs of the board view.
 
 Behaviour:
 
-- Each board lies on a surface of its own (001442); the head and the tabs are one glass surface on a phone.
+- Each board lies on a surface of its own (spec 001442); the head and the tabs are one glass surface on a phone.
 
 Reason: The board page then needs only data.
 

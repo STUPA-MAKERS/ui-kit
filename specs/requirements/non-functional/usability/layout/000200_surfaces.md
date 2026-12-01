@@ -12,5 +12,4 @@ scope:
 
 # Surfaces step up
 
-Fixed chrome must have its own raised surface. A nested surface must use the surface token one
-step above the token of its parent, for example `--color-surface-2` in `--color-surface-1`.
+Fixed chrome must have its own raised surface. A nested surface must use the surface token one step above the token of its parent, for example `--color-surface-2` in `--color-surface-1`.

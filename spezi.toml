@@ -1,0 +1,21 @@
+forge = "github"
+base_ref = "origin/development"
+code_dirs = ["markdown-editor", "markdown-view", "pwa", "screens", "shell", "showcase", "src", "testing", "views"]
+code_suffixes = [".html", ".js", ".json", ".md", ".py", ".rdb", ".scss", ".ts", ".txt", ".woff2"]
+max_elements = 25
+ste = true
+own = []
+repo = "github.com/STUPA-MAKERS/ui-kit"
+
+[features]
+mcp = true
+agents = true
+claude = true
+ci = true
+skills = true
+
+[upstream."github.com/frederikbeimgraben/spezi"]
+ref = "main"
+
+[upstream."github.com/frederikbeimgraben/spezi-functional"]
+ref = "main"

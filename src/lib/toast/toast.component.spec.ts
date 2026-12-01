@@ -180,7 +180,7 @@ describe('ToastComponent + ToastService', () => {
   });
 });
 
-describe('ToastComponent on a phone (specs 000562-000566)', () => {
+describe('ToastComponent on a phone (spec 000562, 000564, 000565)', () => {
   let restore: () => void;
   beforeEach(() => (restore = matchOnly(MEDIA.phone)));
   afterEach(() => restore());

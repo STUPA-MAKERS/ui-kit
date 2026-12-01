@@ -22,9 +22,9 @@ export interface ProtocolActions {
   readonly canFinalize: boolean;
   /** A writer without the right: the finalize shows disabled, with the missing right. */
   readonly needsRight: boolean;
-  /** "Entwurf senden": a closed meeting, a draft and write access (§ 000925). */
+  /** "Entwurf senden": a closed meeting, a draft and write access (spec 000925). */
   readonly canSendDraft: boolean;
-  /** "Protokoll senden": a final protocol and the right to finalize (STUPA-Workflow:003019). */
+  /** "Protokoll senden": a final protocol and the right to finalize (github.com/STUPA-MAKERS/STUPA-Workflow:003019). */
   readonly canSend: boolean;
   /**
    * A protocol that did not go out since its last finalization, for a holder of the right: the
@@ -33,9 +33,9 @@ export interface ProtocolActions {
   readonly unsent: boolean;
   /** The PDF of the final protocol is stored, so "Senden" works. */
   readonly sendReady: boolean;
-  /** The mark and its removal: a final protocol and the right to finalize (§ 000924). */
+  /** The mark and its removal: a final protocol and the right to finalize (spec 000924). */
   readonly canApprove: boolean;
-  /** "Zurück in Entwurf": a final protocol without the mark and the right (§ 000983). */
+  /** "Zurück in Entwurf": a final protocol without the mark and the right (spec 000983). */
   readonly canReopen: boolean;
   /** A final protocol of a gremium that publishes its protocols. */
   readonly publication: 'public' | 'withheld' | null;
@@ -43,7 +43,7 @@ export interface ProtocolActions {
   readonly canPublish: boolean;
   /** The PDF of a final protocol: the head action, or the first item on a phone. */
   readonly finalPdf: { readonly url: string; readonly label: UiKitTextKey } | null;
-  /** The two PDF links of a draft of a closed meeting (§ 000950). */
+  /** The two PDF links of a draft of a closed meeting (spec 000950). */
   readonly draftPdf: { readonly internal: string; readonly public: string } | null;
 }
 

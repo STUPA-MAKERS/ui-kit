@@ -29,9 +29,7 @@ interface MetaChip { readonly label: string; readonly icon?: IconName; readonly 
 type BackTarget = RouteLink | { readonly action: string };
 ```
 
-The screen must render the title as the one `h1` of the page (000520), set the page title from it
-(000511) and keep the head as far from the top as from the side (001340). The actions of the head
-must come from the `Action[]` of the screen (002219), not from the `ScreenHead`.
+The screen must render the title as the one `h1` of the page (spec 000520), set the page title from it (spec 000511) and keep the head as far from the top as from the side (spec 001340). The actions of the head must come from the `Action[]` of the screen (spec 002219), not from the `ScreenHead`.
 
 Reason: One head type gives every page the same head anatomy.
 

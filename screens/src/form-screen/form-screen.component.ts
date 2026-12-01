@@ -31,7 +31,7 @@ import {
 import { FormComponent, type FormValue } from '../form/form.component';
 import { injectWidthClass } from '../width';
 
-/** The submit button of a form screen. §S/framework/screens/002242 */
+/** The submit button of a form screen. (spec 002242) */
 export interface FormScreenSubmit {
   readonly label: string;
   readonly busy?: boolean;
@@ -43,7 +43,7 @@ export interface FormScreenDiscard {
 }
 
 /**
- * The form screen (§S/framework/screens/002242): the head bar of "Antrag bearbeiten" (001890)
+ * The form screen (spec 002242): the head bar of "Antrag bearbeiten" (001890)
  * with the icon, the title and "Abbrechen", the kit form, and "Speichern" floating at the
  * bottom while there are changes (000198). A navigation away from changes asks first.
  *

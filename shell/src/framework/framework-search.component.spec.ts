@@ -26,7 +26,7 @@ async function setUp() {
   return { component: view.fixture.componentInstance, search, fixture: view.fixture };
 }
 
-// §S/framework/shell/002261
+// (spec 002261)
 describe('FrameworkSearchComponent', () => {
   afterEach(() => jest.useRealTimers());
 
@@ -56,7 +56,7 @@ describe('FrameworkSearchComponent', () => {
     expect(search).not.toHaveBeenCalled();
   });
 
-  // §NF/accessibility/conformance/000493
+  // (spec 000493)
   it('has no axe violations', async () => {
     const { fixture } = await setUp();
     expect(await runAxe(fixture.nativeElement)).toHaveNoViolations();

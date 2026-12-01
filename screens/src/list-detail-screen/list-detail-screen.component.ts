@@ -96,7 +96,7 @@ export class ScreenListHeadDirective {
 
 /**
  * Controls at the end of the line of the filter chips, for example the switch between a
- * drawing and a list. §S/framework/screens/002795
+ * drawing and a list. (spec 002795)
  */
 // eslint-disable-next-line @angular-eslint/directive-selector
 @Directive({ selector: 'ng-template[screenTools]', standalone: true })
@@ -115,7 +115,7 @@ export interface ScopeChip {
   readonly text?: string;
 }
 
-/** The scope of a list: the label of the group and its chips. §S/framework/screens/002795 */
+/** The scope of a list: the label of the group and its chips. (spec 002795) */
 export interface ScreenScope {
   readonly label: string;
   readonly chips: readonly ScopeChip[];
@@ -141,12 +141,12 @@ export interface ListDetailScreenConfig {
   readonly param?: string;
   /**
    * `fill`: the list column takes the width that the detail leaves, for a drawing in the list
-   * column (the page UML of the spec explorer). §S/framework/screens/002795
+   * column (the page UML of the spec explorer). (spec 002795)
    */
   readonly listWidth?: 'normal' | 'wide' | 'fill';
   /**
    * A text button "Zurücksetzen" after the filter chips, while the search or a filter is set;
-   * it clears them all. §S/framework/screens/002796
+   * it clears them all. (spec 002796)
    */
   readonly reset?: boolean;
   /**
@@ -163,7 +163,7 @@ const SKELETON_ROWS = 8;
  * The list/detail screen: the list column with its head, search, filter chips and rows, and
  * the detail of the child route beside it. The app gives data and slots; the screen places
  * every part, keeps the search and the filters in the URL and emits the query.
- * §S/framework/screens/002218 §S/framework/screens/002240
+ * (spec 002218) (spec 002240)
  */
 @Component({
   selector: 'app-list-detail-screen',
@@ -222,7 +222,7 @@ export class ListDetailScreenComponent implements ListPageState {
   /**
    * The chips that pick the source of the whole list, for example the repository and the ref
    * of the spec explorer. They stand above the search as a group with the label; they are not
-   * URL filters, so a change is the output `scopeChange`. §S/framework/screens/002795
+   * URL filters, so a change is the output `scopeChange`. (spec 002795)
    */
   readonly scope = input<ScreenScope | null>(null);
 

@@ -13,7 +13,7 @@ scope:
 
 # The route helpers have fixed signatures
 
-The route helpers (002224) must have these signatures:
+The route helpers (spec 002224) must have these signatures:
 
 ```ts
 type ScreenComponent = Type<unknown> | (() => Promise<Type<unknown>>);   // a loader keeps the chunk lazy
@@ -23,8 +23,7 @@ function screenRoute(o: { path: string; title: string; component: ScreenComponen
   footer?: boolean; canMatch?: CanMatchFn[] }): Route;
 ```
 
-The helpers must load the component lazily, add the empty detail route, set the motion data and
-the title, and move the focus to the `h1` after the navigation (000512).
+The helpers must load the component lazily, add the empty detail route, set the motion data and the title, and move the focus to the `h1` after the navigation (spec 000512).
 
 Reason: Fixed helpers keep every route the same.
 

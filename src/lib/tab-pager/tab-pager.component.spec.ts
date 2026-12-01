@@ -302,7 +302,7 @@ describe('TabPagerComponent', () => {
     }
   });
 
-  /** § NF/accessibility/conformance/000493: paged and plain. */
+  /** (spec 000493): paged and plain. */
   it.each([true, false])('has no axe violations (paged %s)', async (paged) => {
     const view = await setup({ paged });
     expect(await runAxe(view.container)).toHaveNoViolations();

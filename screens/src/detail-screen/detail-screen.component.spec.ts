@@ -68,7 +68,7 @@ async function setUp(inputs: Partial<Record<keyof Host, unknown>> = {}) {
   return { view, host: view.fixture.componentInstance };
 }
 
-// §S/framework/screens/002241 §S/framework/screens/002216
+// (spec 002241) (spec 002216)
 describe('DetailScreenComponent', () => {
   it('shows the head with title, kicker, status and meta chips, and the body', async () => {
     await setUp();
@@ -137,7 +137,7 @@ describe('DetailScreenComponent', () => {
     expect(host.onSheet).toHaveBeenCalledWith('comments', true);
   });
 
-  // §S/framework/screens/002241
+  // (spec 002241)
   it('keeps the comments in the sheet when they do not sit beside the body', async () => {
     const { view } = await setUp({ comments: { open: true, beside: false, label: 'Kommentare' } });
     view.fixture.detectChanges();
@@ -146,7 +146,7 @@ describe('DetailScreenComponent', () => {
     expect(view.container.ownerDocument.querySelector('.ds__thread')).not.toBeNull();
   });
 
-  // §NF/accessibility/conformance/000493
+  // (spec 000493)
   it('has no axe violations', async () => {
     const { view } = await setUp({
       tabs: DETAIL_TABS,

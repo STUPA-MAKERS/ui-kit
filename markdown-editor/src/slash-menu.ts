@@ -3,7 +3,7 @@ import type { IconName } from '@stupa-makers/ui-kit';
 import type { EditorState, Transaction } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
 
-/** One command of the slash menu (§002769). The consumer of the editor runs it. */
+/** One command of the slash menu (spec 002769). The consumer of the editor runs it. */
 export interface SlashCommand {
   readonly id: string;
   readonly icon: IconName;
@@ -39,7 +39,7 @@ export function slashQueryAt(state: EditorState): SlashQuery | null {
   return { from: $from.pos - query.length - 1, query };
 }
 
-/** The commands with a word in their name that starts with `query`, in any case (§002770). */
+/** The commands with a word in their name that starts with `query`, in any case (spec 002770). */
 export function filterSlashCommands(
   commands: readonly SlashCommand[],
   query: string,
@@ -55,7 +55,7 @@ export function filterSlashCommands(
 }
 
 /**
- * The slash menu of the Markdown editor (§002769, §002770).
+ * The slash menu of the Markdown editor (spec 002769, 002770).
  *
  * A typed `/` at the start of a word opens it. The `/` and the text behind it stay in the
  * document and filter the commands. The menu closes when the text fits no command, when

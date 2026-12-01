@@ -12,11 +12,8 @@ scope:
 
 # A count in a button is the count plate of the kit button
 
-A count at the end of a button ("Kommentare 3") must come from the `count` input of the kit
-button. A page must not draw its own count plate inside a button.
+A count at the end of a button ("Kommentare 3") must come from the `count` input of the kit button. A page must not draw its own count plate inside a button.
 
-Reason: Three pages drew the same plate inside the label, and each plate sat on the top of
-the line box, about 1px below the text.
+Reason: Three pages drew the same plate inside the label, and each plate sat on the top of the line box, about 1px below the text.
 
-Test: The unit spec of the kit button checks the plate. A search for a count plate class in
-the app pages finds none.
+Test: The unit spec of the kit button checks the plate. A search for a count plate class in the app pages finds none.

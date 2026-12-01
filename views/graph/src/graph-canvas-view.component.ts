@@ -100,7 +100,7 @@ const ARROWS: Readonly<Record<string, Direction>> = {
 };
 
 /**
- * The drawing of the graph (specs 001426-001430), a copy of the canvas of the app graph page
+ * The drawing of the graph (spec 001426, 001427, 001428, 001429, 001430), a copy of the canvas of the app graph page
  * (S/framework/views/002270): the nodes as buttons over the lines.
  *
  * A small force layout places the nodes (`graph-layout.ts`). New nodes wait in a queue and

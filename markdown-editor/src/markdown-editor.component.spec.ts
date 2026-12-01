@@ -662,7 +662,7 @@ describe('MarkdownEditorComponent', () => {
     expect(md).toBe('**bold**');
   });
 
-  /** § NF/accessibility/conformance/000493: empty, with content and disabled. */
+  /** (spec 000493): empty, with content and disabled. */
   it('has no axe violations in each state', async () => {
     const view = await render(Host);
     expect(await runAxe(view.container)).toHaveNoViolations();

@@ -29,7 +29,7 @@
 .toasts:not(:popover-open) {
   display: none;
 }
-/* The card on every width (specs 000565, 000566, 000568): the selection colour as glass, the
+/* The card on every width (spec 000565): the selection colour as glass, the
    tint of the active item of the navigation; an error is the danger tint. A round tile shows
    the icon, the message is centred, and the action and the close button are round tonal
    icon buttons of 40px. A toast without an action keeps an empty slot of that size, so the
@@ -193,7 +193,7 @@
   }
 }
 
-/* The phone (specs 000562-000564): the card sits at the top, under the top safe area, with a
+/* The phone (spec 000562, 000564): the card sits at the top, under the top safe area, with a
    gutter of 12px on each side. There is no close button: a swipe up or the time closes the
    toast. `touch-action: none` gives the vertical swipe to the toast instead of to the page. */
 @include bp.phone {

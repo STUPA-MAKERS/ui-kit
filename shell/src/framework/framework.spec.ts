@@ -15,7 +15,7 @@ function setUp(config = minimalConfig()): void {
   TestBed.configureTestingModule({ providers: [provideFramework(config)] });
 }
 
-// §S/framework/shell/002260
+// (spec 002260)
 describe('provideFramework', () => {
   it('registers the minimal config with the kit defaults', () => {
     const config = minimalConfig();
@@ -50,7 +50,7 @@ describe('provideFramework', () => {
   });
 });
 
-// §S/framework/texts/002223
+// (spec 002223)
 describe('withTextOverrides', () => {
   const base = {
     lang: signal<'de' | 'en'>('de'),
@@ -75,7 +75,7 @@ describe('withTextOverrides', () => {
   });
 });
 
-// §S/framework/shell/002261
+// (spec 002261)
 describe('frameworkParts', () => {
   it('hides every part whose field or port is missing', () => {
     expect(frameworkParts(minimalConfig())()).toEqual({

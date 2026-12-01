@@ -5,19 +5,16 @@ kind: non-functional
 status: replaced
 owner: frederikbeimgraben
 updated: 2026-11-20
-replaced_by: NF/usability/controls/000564
+replaced_by:
+  - "000564"
 scope:
   - src/lib
 ---
 
 # A load error toast stays until it is closed
 
-The toast of a load error (ui-kit:000576) must not close by its time. It must close when the person
-presses the retry action, swipes it away on a phone (ui-kit:000564) or presses its close button on
-a wide screen (000568). It must also close when the content loads.
+The toast of a load error (spec 000576) must not close by its time. It must close when the person presses the retry action, swipes it away on a phone (spec 000564) or presses its close button on a wide screen (spec 000565). It must also close when the content loads.
 
-Reason: The toast holds the only retry of the page. A toast that closes by its time leaves an
-empty page with no way to load it again.
+Reason: The toast holds the only retry of the page. A toast that closes by its time leaves an empty page with no way to load it again.
 
-Test: A unit test opens a load error toast, advances the clock past the toast time and
-expects the toast to stay.
+Test: A unit test opens a load error toast, advances the clock past the toast time and expects the toast to stay.

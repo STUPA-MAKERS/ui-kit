@@ -30,7 +30,7 @@ const FIELD = read('_field.scss');
 describe('design-system rules in the stylesheets', () => {
   it('draws fields without a shadow at rest; only focus and error draw an inside line', () => {
     const box = block(FIELD, '@mixin box {');
-    // At rest only the edge of a highlighted field (§000598), which is unset otherwise.
+    // At rest only the edge of a highlighted field (spec 000598), which is unset otherwise.
     expect(restingState(box).match(/box-shadow\s*:[^;]*;/g)).toEqual([
       'box-shadow: var(--field-edge, none);',
     ]);

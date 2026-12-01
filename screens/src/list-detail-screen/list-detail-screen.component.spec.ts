@@ -54,7 +54,7 @@ async function setUp(
   return { view, action, query, more };
 }
 
-// §S/framework/screens/002240 §S/framework/screens/002218
+// (spec 002240) (spec 002218)
 describe('ListDetailScreenComponent', () => {
   it('shows the rows with their meta, status and trailing value', async () => {
     await setUp({ state: 'ready', data: LIST_ROWS });
@@ -134,7 +134,7 @@ describe('ListDetailScreenComponent', () => {
     expect(view.container).toBeTruthy();
   });
 
-  // §S/framework/types/002232 §NF/usability/controls/001920
+  // (spec 002232) (spec 001920)
   it('shows a fab action as a FAB that stays in the list pane beside a detail', async () => {
     const add: Action = { key: 'new', label: 'Neuer Antrag', icon: 'plus', priority: 'fab' };
     const { view, action } = await setUp({ state: 'ready', data: LIST_ROWS }, { actions: [add] });
@@ -184,7 +184,7 @@ describe('ListDetailScreenComponent', () => {
     expect(action).toHaveBeenCalledWith({ key: 'archive', ids: ['r-1'] });
   });
 
-  // §NF/accessibility/conformance/000493
+  // (spec 000493)
   it('has no axe violations', async () => {
     const { view } = await setUp({ state: 'ready', data: LIST_GROUPS });
     expect(await runAxe(view.container)).toHaveNoViolations();
@@ -232,7 +232,7 @@ describe('ListDetailScreenComponent', () => {
     expect(screen.queryByRole('button', { name: 'Mehrere auswählen' })).toBeNull();
   });
 
-  // §NF/accessibility/conformance/000493
+  // (spec 000493)
   it('has no axe violations in the selection', async () => {
     const { view } = await setUp({ state: 'ready', data: LIST_GROUPS }, { selection: true });
     await userEvent.click(screen.getByRole('button', { name: 'Mehrere auswählen' }));

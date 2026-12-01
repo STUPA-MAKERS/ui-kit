@@ -12,5 +12,4 @@ scope:
 
 # A tap tints the whole tile
 
-The default tap highlight must be off. A clickable row, card or table row must tint the whole
-tile on press.
+The default tap highlight must be off. A clickable row, card or table row must tint the whole tile on press.

@@ -12,13 +12,8 @@ scope:
 
 # A list page opens no item by itself
 
-A list page with a detail pane must not open an item when the person opens the page without
-an item in the address. The detail pane must show the empty state of 000665. This applies
-also to Abstimmungen and Gremien. The budget page keeps its overview, because the overview is
-not an item of the list.
+A list page with a detail pane must not open an item when the person opens the page without an item in the address. The detail pane must show the empty state of (spec 000665). This applies also to Abstimmungen and Gremien. The budget page keeps its overview, because the overview is not an item of the list.
 
-Reason: Five of the eight list pages open nothing. An item that opens by itself can mark
-something as read that the person did not choose.
+Reason: Five of the eight list pages open nothing. An item that opens by itself can mark something as read that the person did not choose.
 
-Test: A unit test of the pages Abstimmungen and Gremien opens the list route with items and
-expects no navigation to an item.
+Test: A unit test of the pages Abstimmungen and Gremien opens the list route with items and expects no navigation to an item.

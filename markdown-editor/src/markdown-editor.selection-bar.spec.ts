@@ -14,7 +14,7 @@ interface EditorLike {
   };
 }
 
-/** §002780-§002783: a text selection shows the format bar. */
+/** (spec 002780)-(spec 002783): a text selection shows the format bar. */
 describe('MarkdownEditorSelectionBar', () => {
   // jsdom has no layout and no Range.getClientRects, which tiptap reads for the focus and
   // the coordinates of a position.
@@ -134,7 +134,7 @@ describe('MarkdownEditorSelectionBar', () => {
   });
 });
 
-/** §002782: the bar goes below the selection, above it at the bottom of the view. */
+/** (spec 002782): the bar goes below the selection, above it at the bottom of the view. */
 describe('measureSelectionBar', () => {
   const size = { width: 120, height: 40 };
 

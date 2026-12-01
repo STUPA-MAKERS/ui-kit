@@ -1,6 +1,6 @@
 import type { Route } from '@angular/router';
 
-/** The axe tags of the e2e sweep of every app. §NF/accessibility/conformance/000491 */
+/** The axe tags of the e2e sweep of every app. (spec 000491) */
 export const AXE_TAGS: readonly string[] = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 function joinPath(base: string, path: string): string {
@@ -10,7 +10,7 @@ function joinPath(base: string, path: string): string {
 /**
  * Every route path of a router config that shows a page: a route with a component, in the form
  * the config writes it (`applications/:id`). A redirect shows no page of its own.
- * §NF/accessibility/conformance/000491
+ * (spec 000491)
  */
 export function pageRoutes(routes: readonly Route[], base = ''): readonly string[] {
   const all = routes.flatMap((r): readonly string[] => {
@@ -25,7 +25,7 @@ export function pageRoutes(routes: readonly Route[], base = ''): readonly string
 /**
  * The gaps between the page routes of an app and the routes of its axe sweep: `missing` has a
  * page without a check, `unknown` a check without a page. Both must be empty.
- * §NF/accessibility/conformance/000491
+ * (spec 000491)
  */
 export function axeRouteGaps(
   routes: readonly Route[],

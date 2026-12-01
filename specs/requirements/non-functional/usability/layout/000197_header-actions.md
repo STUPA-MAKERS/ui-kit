@@ -12,5 +12,4 @@ scope:
 
 # A header has a title, at most one action and a menu
 
-On the phone, a page header must show the title, at most one primary action and the ⋮ menu for
-the rest.
+On the phone, a page header must show the title, at most one primary action and the ⋮ menu for the rest.

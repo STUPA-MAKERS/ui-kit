@@ -1694,7 +1694,7 @@ describe('DataTableComponent', () => {
     });
   });
 
-  /** § NF/accessibility/conformance/000493: rows, empty, loading and selectable. */
+  /** (spec 000493): rows, empty, loading and selectable. */
   it.each([
     { rows: ROWS, loading: false, selectable: false },
     { rows: [], loading: false, selectable: false },

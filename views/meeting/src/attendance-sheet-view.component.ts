@@ -253,7 +253,7 @@ export class AttendanceSheetViewComponent {
 
   /**
    * The lead sets every row. A closed meeting freezes the own report; the lead still
-   * corrects a row until the protocol is final (§ 000951).
+   * corrects a row until the protocol is final (spec 000951).
    */
   protected readonly lead = computed(() => this.meeting().canControl);
   protected readonly locked = computed(

@@ -25,7 +25,7 @@ describe('EmptyStateComponent', () => {
     expect(screen.getByText('404')).toBeInTheDocument();
   });
 
-  /** § NF/usability/controls/001360: a face, hidden from the screen reader, above a hint. */
+  /** (spec 001360): a face, hidden from the screen reader, above a hint. */
   it('draws the face above the hint, hidden from the screen reader', async () => {
     const { container, fixture } = await render(EmptyStateComponent, {
       inputs: { heading: 'Keine Rechnungen gefunden.' },
@@ -39,8 +39,8 @@ describe('EmptyStateComponent', () => {
     expect(screen.getByText('Keine Rechnungen gefunden.')).toBeInTheDocument();
   });
 
-  /** § NF/usability/controls/001361: the dots never move in step. */
-  /** § NF/usability/controls/001364: the caller names the icon before the hint. */
+  /** (spec 001361): the dots never move in step. */
+  /** (spec 001364): the caller names the icon before the hint. */
   it('shows the icon of the caller before the hint', async () => {
     const { container, rerender } = await render(EmptyStateComponent, {
       inputs: { heading: 'Keine Einträge an diesem Tag.', icon: 'cal' },
@@ -70,7 +70,7 @@ describe('EmptyStateComponent', () => {
     expect(new Set(dots.map((d) => d.style.animationDuration)).size).toBeGreaterThan(10);
   });
 
-  /** § NF/usability/controls/001360: `shape` and `rows` no longer change the look. */
+  /** (spec 001360): `shape` and `rows` no longer change the look. */
   it('draws the same face whatever shape and rows say', async () => {
     const { container } = await render(EmptyStateComponent, {
       inputs: { heading: 'Leer', shape: 'table', rows: 1 },
@@ -148,7 +148,7 @@ describe('EmptyStateComponent', () => {
     expect(container.querySelector('app-empty-state')).toHaveClass('es-host--fill');
   });
 
-  /** § NF/usability/controls/002650: a `fill` state takes the free height below its top. */
+  /** (spec 002650): a `fill` state takes the free height below its top. */
   it('measures the free height below a fill state in its scrolling box', async () => {
     const { fixture } = await render(EmptyStateComponent, {
       inputs: { heading: 'Noch keine Info', fill: true },

@@ -5,7 +5,8 @@ kind: non-functional
 status: replaced
 owner: frederikbeimgraben
 updated: 2026-11-20
-replaced_by: NF/usability/controls/000560
+replaced_by:
+  - "000560"
 scope:
   - src/lib
 ---

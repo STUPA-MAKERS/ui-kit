@@ -12,7 +12,6 @@ scope:
 
 # A status message is announced
 
-A toast, a save result, a load error and a result count must be in a live region. The live
-region must not move the focus.
+A toast, a save result, a load error and a result count must be in a live region. The live region must not move the focus.
 
 Reason: WCAG 4.1.3. A screen reader user does not see a toast.

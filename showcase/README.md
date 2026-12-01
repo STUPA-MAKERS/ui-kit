@@ -1,6 +1,6 @@
 # Showcase
 
-The showcase app of the kit (spec `S/framework/architecture/002209`). It shows every screen,
+The showcase app of the kit (spec 002209). It shows every screen,
 overlay and view with fixture data, in each width, theme and contrast mode. It is not
 published with the package.
 

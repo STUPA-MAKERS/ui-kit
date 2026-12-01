@@ -12,10 +12,7 @@ scope:
 
 # An app has no stylesheet of its own
 
-A consumer app must not have a component stylesheet, a `styles` or `styleUrl` in a component, a
-`style` attribute or a utility class in a template. The global stylesheet of the app must only
-load the styles of the kit and set the brand tokens of 002207. A view that the kit cannot show yet
-must get a kit component first, in a kit pull request that merges before the app pull request.
+A consumer app must not have a component stylesheet, a `styles` or `styleUrl` in a component, a `style` attribute or a utility class in a template. The global stylesheet of the app must only load the styles of the kit and set the brand tokens of (spec 002207). A view that the kit cannot show yet must get a kit component first, in a kit pull request that merges before the app pull request.
 
 Reason: Every style lives in one place, so all apps look the same and an accessibility mode reaches every view.
 

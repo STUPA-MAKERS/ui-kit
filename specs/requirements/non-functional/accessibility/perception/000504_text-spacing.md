@@ -12,7 +12,6 @@ scope:
 
 # User text spacing does not cut text
 
-When a user sets line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing
-0.16 times the font size, no text must be cut or hidden.
+When a user sets line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size, no text must be cut or hidden.
 
 Reason: WCAG 1.4.12.

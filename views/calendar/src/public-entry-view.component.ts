@@ -19,7 +19,7 @@ export type PublicEntry =
   | { readonly kind: 'meeting'; readonly data: PublicMeeting };
 
 /**
- * The dialog of one entry of the public calendar (§ 000730-000732). A public Termin
+ * The dialog of one entry of the public calendar ((spec 000730)-000732). A public Termin
  * shows its time, its place and its description. A public meeting shows its time, its
  * Gremium, the titles of its TOPs that are not internal and, when its public protocol
  * exists, a link to it. The dialog never shows a person. On a phone the kit shows the
