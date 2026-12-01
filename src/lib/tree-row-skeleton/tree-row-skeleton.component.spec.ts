@@ -1,4 +1,5 @@
 import { render } from '@testing-library/angular';
+import { runAxe } from '../../../testing/a11y';
 import { TreeRowSkeletonComponent } from './tree-row-skeleton.component';
 
 describe('TreeRowSkeletonComponent', () => {
@@ -11,6 +12,7 @@ describe('TreeRowSkeletonComponent', () => {
     expect(host.style.getPropertyValue('--tn-depth')).toBe('2');
     expect((host.querySelector('.trs__name .skel-text') as HTMLElement).style.width).toBe('40%');
     expect(host.querySelector('.trs__bar')).toBeNull();
+    expect(await runAxe(container)).toHaveNoViolations();
   });
 
   it('draws the usage bar on request', async () => {
