@@ -109,7 +109,7 @@
 }
 .dialog__body {
   /* The body scrolls in a round frame as wide as the content, and the content cuts hard at
-     its edge (spec 003240, app spec 000193). */
+     its edge (spec 003240, 000193). */
   margin: var(--space-4) var(--space-5);
   border-radius: var(--radius-field);
   overflow-y: auto;
