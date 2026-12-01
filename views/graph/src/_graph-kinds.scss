@@ -52,7 +52,7 @@
   color: #fff;
 }
 
-// The mark of an element that the person does not read (spec 001422): no colour of a kind.
+// The mark of an element that the person does not read: no colour of a kind.
 @mixin mark-muted {
   background: var(--color-surface-2);
   color: var(--color-text-muted);

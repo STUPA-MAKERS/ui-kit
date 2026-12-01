@@ -50,7 +50,7 @@ import { UI_KIT_VOTING_TEXTS } from './voting.texts';
  * - A drawn lot shows the note "Durch Los entschieden".
  * - A first or second Wahlgang without the majority of the members offers the next
  *   Wahlgang to the vote manager ("Zweiter Wahlgang", "Dritter Wahlgang"). The button
- *   creates the draft, and the protokollant opens it (spec 000971).
+ *   creates the draft, and the protokollant opens it.
  *
  * The meeting card, the vote page and the beamer use it. The beamer never gets the
  * actions (`canManage` stays off). In the meeting card (`inCard`) the card states the
@@ -105,7 +105,7 @@ export class ElectionResultViewComponent {
 
   /** The number of this Wahlgang. */
   readonly round = input(1);
-  /** The caller may start the next Wahlgang: the election has none yet (spec 000971). */
+  /** The caller may start the next Wahlgang: the election has none yet. */
   readonly canNextRound = input(false);
   /**
    * The meeting card: no result heading above the bars and no banner text for the lot,

@@ -362,7 +362,7 @@ export class TopSheetViewComponent {
   };
 
   /**
-   * Upload a PDF of the formatted view to the protocol of the meeting (spec 000862). An
+   * Upload a PDF of the formatted view to the protocol of the meeting. An
    * error shows as a toast; the editor then inserts nothing.
    */
   protected readonly documentUpload: MarkdownDocumentUploader = async (file) => {

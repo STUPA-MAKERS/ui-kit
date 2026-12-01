@@ -50,14 +50,14 @@ export interface ProtocolPdfOpen {
  *   "PDF intern" when a public variant exists). On a phone
  *   the head has no action (spec 000197), so the action is the first item of the section.
  * - Draft: "Entwurf senden" sends the PDF with the watermark "Entwurf" to the members,
- *   after a confirmation. The protocol stays a draft (spec 000925). A second send names the
- *   date of the last one in the confirmation (spec 000937). "PDF intern" and "PDF öffentlich"
+ *   after a confirmation. The protocol stays a draft. A second send names the
+ *   date of the last one in the confirmation. "PDF intern" and "PDF öffentlich"
  *   open the draft as a PDF with the watermark "Entwurf". The server renders it for this
- *   read and stores nothing (spec 000950).
+ *   read and stores nothing.
  * - Final: "PDF öffentlich" when an item is non-public. For a holder of `canFinalize`
  *   "Als genehmigt markieren" asks for the meeting that approved the protocol, and with the
- *   mark "Genehmigung entfernen" asks before it removes the mark (spec 000924). Without the
- *   mark "Zurück in Entwurf" asks before it sets the protocol back (spec 000983). After the
+ *   mark "Genehmigung entfernen" asks before it removes the mark. Without the
+ *   mark "Zurück in Entwurf" asks before it sets the protocol back. After the
  *   send "Protokoll senden" sends again; its confirmation names the date of the last send.
  * - Final, gremium publishes its protocols: for a holder of `canFinalize`
  *   "Nicht veröffentlichen" or "Veröffentlichen" (the protocol is held back from the public
@@ -155,7 +155,7 @@ export class ProtocolBarViewComponent {
   private readonly i18n = inject(UI_KIT_INTL);
   /** The confirmation of "Entwurf senden" is open. */
   protected readonly confirmDraft = signal(false);
-  /** The confirmation text: a second send names the date of the last one (spec 000937). */
+  /** The confirmation text: a second send names the date of the last one. */
   protected readonly draftBody = computed(() => {
     const last = this.protocol().draftSentAt;
     return last

@@ -140,7 +140,7 @@ const SELF_CHOICES: readonly { readonly value: Choice; readonly label: UiKitText
  * - A delegate holds the voting right of a member in the meeting. The row says "vertritt
  *   …"; the delegates who are no members follow the members as the section
  *   "Vertretungen". The lead sets their rows and a delegate reports the own row like a
- *   member (spec 003150).
+ *   member.
  *
  * Below the members: the vote transfers of the meeting (the lead revokes one while the
  * meeting is live), the own delegation card and the people who have the meeting open.
@@ -253,7 +253,7 @@ export class AttendanceSheetViewComponent {
 
   /**
    * The lead sets every row. A closed meeting freezes the own report; the lead still
-   * corrects a row until the protocol is final (spec 000951).
+   * corrects a row until the protocol is final.
    */
   protected readonly lead = computed(() => this.meeting().canControl);
   protected readonly locked = computed(
@@ -319,11 +319,11 @@ export class AttendanceSheetViewComponent {
       .map((a) => this.row(a, t));
   });
 
-  /** The rows of the members; a delegate who is a member stays here (spec 003150). */
+  /** The rows of the members; a delegate who is a member stays here. */
   protected readonly memberRows = computed(() =>
     this.rows().filter((r) => !(r.a.isMember === false && isDelegate(r.a))),
   );
-  /** The rows of the delegates who are no members: the section "Vertretungen" (spec 003150). */
+  /** The rows of the delegates who are no members: the section "Vertretungen". */
   protected readonly delegateRows = computed(() =>
     this.rows().filter((r) => r.a.isMember === false && isDelegate(r.a)),
   );

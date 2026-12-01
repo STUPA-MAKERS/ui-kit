@@ -64,7 +64,7 @@ export class StateInspectorViewComponent {
   readonly makeInitial = output<void>();
   readonly editAllowedChange = output<boolean>();
   readonly terminalChange = output<boolean>();
-  /** The flag `Bewilligt` or `Abgelehnt` of a normal state (spec 000571). */
+  /** The flag `Bewilligt` or `Abgelehnt` of a normal state. */
   readonly outcomeChange = output<{ outcome: 'approved' | 'denied'; on: boolean }>();
   /** "Ziel für ersetzte Anträge" (001722) was switched. */
   readonly replacedTargetChange = output<boolean>();

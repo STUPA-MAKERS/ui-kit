@@ -52,7 +52,7 @@
   stroke-linecap: round;
   transition: opacity var(--motion-fast) var(--ease-standard);
 }
-// A relation of the data, not a link that a person made (spec 001424).
+// A relation of the data, not a link that a person made.
 .gc__line--builtin {
   stroke-dasharray: 5 5;
 }

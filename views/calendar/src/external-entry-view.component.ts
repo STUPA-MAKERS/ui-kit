@@ -7,9 +7,9 @@ import { spanText } from './calendar.util';
 import { UI_KIT_CALENDAR_TEXTS } from './calendar.texts';
 
 /**
- * The dialog of one entry of an external calendar (spec 000714): the title, the time, the
+ * The dialog of one entry of an external calendar: the title, the time, the
  * place, the name of the calendar and the description. It is read-only, because the
- * entry belongs to another system (spec 000723). On a phone the kit shows the dialog as a
+ * entry belongs to another system. On a phone the kit shows the dialog as a
  * bottom sheet.
  */
 @Component({

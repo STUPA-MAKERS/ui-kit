@@ -4,7 +4,7 @@ import type { UiKitTextKey } from '@stupa-makers/ui-kit';
 import { dayMonth, isoDay, shortTime, weekdayDate } from './calendar-format';
 import type { CalendarDay } from './calendar-grid.util';
 
-/** The kinds of the filter "Art". An Event counts to the Termine (spec 000737). */
+/** The kinds of the filter "Art". An Event counts to the Termine. */
 export type FilterKind = 'meeting' | 'card' | 'appointment' | 'external';
 export const FILTER_KINDS: readonly FilterKind[] = ['meeting', 'card', 'appointment', 'external'];
 
@@ -36,7 +36,7 @@ export function kindKey(kind: EntryKind): UiKitTextKey {
 
 /**
  * The entries that the filters keep. A picked Gremium keeps only the entries of that
- * Gremium, so an entry without a Gremium shows only when no Gremium is picked (spec 000713).
+ * Gremium, so an entry without a Gremium shows only when no Gremium is picked.
  */
 export function visibleEntries(
   entries: readonly CalendarEntry[],

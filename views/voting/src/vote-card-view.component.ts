@@ -141,7 +141,7 @@ export class VoteCardViewComponent<V extends MeetingVote = MeetingVote> {
    * its agenda item has no prepared or open vote.
    */
   readonly canRepeat = input(false);
-  /** A next Wahlgang continues this election: the card offers no second one (spec 000971). */
+  /** A next Wahlgang continues this election: the card offers no second one. */
   readonly continued = input(false);
 
   readonly close = output<Uuid>();

@@ -53,7 +53,7 @@ export interface CanvasNode {
   readonly title: string;
   /** The accessible name: the kind and the title. */
   readonly name: string;
-  /** An element that the person does not read (spec 001422). */
+  /** An element that the person does not read. */
   readonly muted: boolean;
   /** The neighbours of the node as text for a screen reader (spec 001428); empty without one. */
   readonly near: string;

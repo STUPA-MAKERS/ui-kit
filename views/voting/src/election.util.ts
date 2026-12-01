@@ -202,12 +202,12 @@ export function electionCaption(
   return `${head} · ${seatsText(seats, t)}`;
 }
 
-/** From this Wahlgang on the simple majority elects (spec 000971). */
+/** From this Wahlgang on the simple majority elects. */
 export const SIMPLE_MAJORITY_ROUND = 3;
 
 /**
  * The next Wahlgang that a closed election takes: 2 or 3 after a first or a second
- * Wahlgang without the majority of the members, else `null` (spec 000971).
+ * Wahlgang without the majority of the members, else `null`.
  */
 export function nextRoundOf(
   election: ElectionConfig | null,
