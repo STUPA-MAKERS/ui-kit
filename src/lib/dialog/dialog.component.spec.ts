@@ -234,7 +234,7 @@ describe('DialogComponent', () => {
     expect(pane()).toHaveClass('dialog--tight');
   });
 
-  it('ends a tight dialog without actions with its body (003239)', async () => {
+  it('ends a tight dialog without actions with its body (spec 003239)', async () => {
     await render(
       `<app-dialog heading="X" [open]="true" body="tight"><ng-template dialogBody>B</ng-template></app-dialog>`,
       {
