@@ -29,7 +29,7 @@ import { FOCUS_H1 } from './routes';
  * the session, the entries and the phone bar of the config, the marks of the `navMarks` port
  * (a dot, never a count) and the account menu with the items, the languages, the dark design
  * and sign-out. A part whose field or port is missing does not show.
- * §S/framework/shell/002263 §S/framework/shell/002264
+ * (spec 002263) (spec 002264)
  *
  * An item without a route or a link is emitted as `action` with its key. A route of
  * `screenRoute` with `frame: 'public'` shows the public frame for everybody. After each

@@ -15,8 +15,7 @@ scope:
 
 # The public screen has a fixed interface
 
-`app-public-screen` is a copy of the public pages of STUPA-Workflow (Erklärung zur
-Barrierefreiheit, Öffentliche Protokolle, Beschlüsse). It must have this interface:
+`app-public-screen` is a copy of the public pages of STUPA-Workflow (Erklärung zur Barrierefreiheit, Öffentliche Protokolle, Beschlüsse). It must have this interface:
 
 ```ts
 head: ScreenHead                   // the title is 28 px (000677)
@@ -37,18 +36,11 @@ Outputs: `action: { key }` (a pill button without a route).
 
 Behaviour:
 
-- The public frame of the shell draws the header with its button group (001356) and the footer
-  with the link to the accessibility statement (STUPA-Workflow:000496). The screen draws only
-  the column.
-- The head is the page header of the signed-in pages (`app-page-header`): the crumbs above
-  the title, the lede as its subtitle, the actions as a button group beside the title (under
-  it on a phone).
-- `narrow` is the text column of 45rem, `wide` the list column of 67.5rem; both are centred
-  (000201).
-- A crumb without a link is the current page. An action with a route is a link, else it reports
-  its key.
-- Loading shows `skeletonRows` skeleton rows. Empty shows the frameless kit empty state (001360), with
-  `emptyAction` as its button. A load error is a toast with "Erneut versuchen".
+- The public frame of the shell draws the header with its button group (spec 001356) and the footer with the link to the accessibility statement. The screen draws only the column.
+- The head is the page header of the signed-in pages (`app-page-header`): the crumbs above the title, the lede as its subtitle, the actions as a button group beside the title (under it on a phone).
+- `narrow` is the text column of 45rem, `wide` the list column of 67.5rem; both are centred (spec 000201).
+- A crumb without a link is the current page. An action with a route is a link, else it reports its key.
+- Loading shows `skeletonRows` skeleton rows. Empty shows the frameless kit empty state (spec 001360), with `emptyAction` as its button. A load error is a toast with "Erneut versuchen".
 
 Decisions, each approved on its own card:
 

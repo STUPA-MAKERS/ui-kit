@@ -65,7 +65,7 @@ describe('UiKitIntl', () => {
   });
 });
 
-describe('view texts §S/framework/texts/002237', () => {
+describe('view texts (spec 002237)', () => {
   const key = Object.keys(UI_KIT_GRAPH_TEXTS.de)[0] as keyof typeof UI_KIT_GRAPH_TEXTS.de;
 
   it('keeps the texts of a view out of the core catalogue', () => {

@@ -59,7 +59,7 @@ async function setup() {
   return { fixture, host, opener, show, panel, field, key };
 }
 
-/** §002760: the search window of the kit. */
+/** (spec 002760): the search window of the kit. */
 describe('SearchWindowComponent', () => {
   afterEach(() => document.querySelectorAll('.sw-layer').forEach((n) => n.remove()));
 

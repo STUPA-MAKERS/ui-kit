@@ -173,7 +173,7 @@ describe('CurrencyInputComponent', () => {
     expect(input).toHaveAttribute('placeholder', '0,00');
   });
 
-  /** §NF/accessibility/conformance/000492: the visible label points at the input. */
+  /** (spec 000492): the visible label points at the input. */
   it('links the visible label to the input', async () => {
     const { container } = await render(`<app-currency-input label="Betrag" />`, {
       imports: [CurrencyInputComponent],
@@ -409,7 +409,7 @@ describe('CurrencyInputComponent (EN locale)', () => {
     expect(boxes[1]).not.toHaveClass('cur--lg');
   });
 
-  /** § NF/accessibility/conformance/000493: labelled, with hint, with error, bare. */
+  /** (spec 000493): labelled, with hint, with error, bare. */
   it.each([
     `<app-currency-input label="Betrag" hint="in Euro" [required]="true" />`,
     `<app-currency-input label="Betrag" error="Pflicht" />`,

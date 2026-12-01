@@ -12,11 +12,8 @@ scope:
 
 # An agenda row shows no drag handle
 
-An agenda row must not show a drag handle (the six-dot icon), also not on hover or focus. A
-user who can change the agenda must still move a TOP by a drag on the whole row and by the
-move entries of the row menu.
+An agenda row must not show a drag handle (the six-dot icon), also not on hover or focus. A user who can change the agenda must still move a TOP by a drag on the whole row and by the move entries of the row menu.
 
-Reason: The handle is visual noise next to the TOP number. The whole row is the drag target,
-so the handle adds no function.
+Reason: The handle is visual noise next to the TOP number. The whole row is the drag target, so the handle adds no function.
 
 Test: The agenda pane test finds no `.ap__grip` element while every row can be dragged.

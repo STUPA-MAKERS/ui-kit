@@ -1,6 +1,6 @@
 import { resolveRelativeDate } from './relative-date';
 
-/** §000700 §000702 shortcuts relative to today, month-end stop, left to right. */
+/** (spec 000700) (spec 000702) shortcuts relative to today, month-end stop, left to right. */
 describe('resolveRelativeDate', () => {
   const today = new Date(2026, 10, 11); // 11.11.2026
 

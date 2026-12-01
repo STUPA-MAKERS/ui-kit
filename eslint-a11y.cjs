@@ -1,6 +1,6 @@
 /**
  * The template rules of `@angular-eslint/template/accessibility`, each as an error
- * (§ui-kit:NF/accessibility/conformance/000492). The kit and every app spread them into the
+ * (§NF/accessibility/conformance/000492). The kit and every app spread them into the
  * rules of their `*.html` block: `rules: { ...a11yTemplateRules }`. angular-eslint 22 no
  * longer ships the config inside the plugin, so the rules are listed here.
  */

@@ -15,7 +15,7 @@ async function loaded(route: Route | undefined): Promise<Type<unknown>> {
   return load();
 }
 
-// §S/framework/shell/002262
+// (spec 002262)
 describe('listDetailRoutes', () => {
   const route = listDetailRoutes({
     path: 'applications',

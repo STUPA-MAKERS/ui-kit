@@ -25,7 +25,7 @@ const ROUTES: Routes = [
   },
 ];
 
-// §NF/accessibility/conformance/000491
+// (spec 000491)
 describe('pageRoutes', () => {
   it('lists every route with a page once, without redirects and empty groups', () => {
     expect(pageRoutes(ROUTES)).toEqual(['', 'applications', 'applications/:id', 'group/inner']);

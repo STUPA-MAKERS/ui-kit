@@ -1,6 +1,6 @@
 import type { IconName, PersonRef, RouteLink } from '@stupa-makers/ui-kit';
 
-/** One entry of the activity list. §S/framework/views/002280 */
+/** One entry of the activity list. (spec 002280) */
 export interface ActivityEntry {
   readonly id: string;
   readonly item: { readonly title: string; readonly icon: IconName; readonly link: RouteLink };

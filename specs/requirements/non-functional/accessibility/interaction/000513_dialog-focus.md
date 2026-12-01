@@ -12,8 +12,6 @@ scope:
 
 # A dialog keeps the focus inside
 
-A dialog and a sheet must move the focus into themselves when they open. The focus must not
-leave them while they are open. Escape must close them, and the focus must go back to the
-control that opened them.
+A dialog and a sheet must move the focus into themselves when they open. The focus must not leave them while they are open. Escape must close them, and the focus must go back to the control that opened them.
 
 Reason: WCAG 2.1.2 and 2.4.3.

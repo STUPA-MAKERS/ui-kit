@@ -24,8 +24,7 @@ The kit must provide one screen component for each page pattern of the consumer 
 - `app-public-screen`: a public page with the public header and the footer.
 - `app-status-screen`: error, not found, forbidden and offline.
 
-A dialog and a sheet are overlays, not screens: `app-dialog` and `app-sheet` take the same head,
-body and footer slots on every screen. A new pattern must be added to this list before an app uses it.
+A dialog and a sheet are overlays, not screens: `app-dialog` and `app-sheet` take the same head, body and footer slots on every screen. A new pattern must be added to this list before an app uses it.
 
 Reason: A fixed catalogue stops each app from inventing its own page frame.
 

@@ -12,8 +12,7 @@ scope:
 
 # Less transparency makes the glass surfaces opaque
 
-With `prefers-reduced-transparency: reduce`, or with the switch "Weniger Transparenz" on,
-every frosted surface must be opaque and must show no blur.
+With `prefers-reduced-transparency: reduce`, or with the switch "Weniger Transparenz" on, every frosted surface must be opaque and must show no blur.
 
 Reason: Content that shows through a bar or a sheet makes its text harder to read.
 

@@ -15,8 +15,7 @@ scope:
 
 # The status screen has a fixed interface
 
-`app-status-screen` is a copy of the error pages of STUPA-Workflow (403, 404). It must have
-this interface:
+`app-status-screen` is a copy of the error pages of STUPA-Workflow (403, 404). It must have this interface:
 
 ```ts
 kind: 'not-found' | 'forbidden' | 'error' | 'offline'
@@ -31,12 +30,9 @@ Outputs: `action: { key }` (an action without a route).
 
 Behaviour:
 
-- One block in the middle of the page: the code in large monospace type, the heading with its
-  icon, the text and the actions as one button group (the first filled, the others tonal).
-- The kind sets the code and the icon: `not-found` 404 with the lens, `forbidden` 403 with the
-  lock, `error` 500 with the warning sign, `offline` no code with the crossed-out cloud.
-- The routed page fills the height of the page, so the block stands in the middle of the
-  frame. The shell draws the frame (rail or public bar).
+- One block in the middle of the page: the code in large monospace type, the heading with its icon, the text and the actions as one button group (the first filled, the others tonal).
+- The kind sets the code and the icon: `not-found` 404 with the lens, `forbidden` 403 with the lock, `error` 500 with the warning sign, `offline` no code with the crossed-out cloud.
+- The routed page fills the height of the page, so the block stands in the middle of the frame. The shell draws the frame (rail or public bar).
 - The route sets the page title (`title` of `screenRoute`), as in the app.
 
 Decisions, each approved on its own card:

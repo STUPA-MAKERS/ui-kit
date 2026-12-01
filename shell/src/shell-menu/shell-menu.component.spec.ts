@@ -23,7 +23,7 @@ async function setUp(menu: ShellMenuKind, items: readonly Action[] = [], reportB
   return { view, action };
 }
 
-// §S/framework/shell/002264
+// (spec 002264)
 describe('ShellMenuComponent', () => {
   afterEach(() => localStorage.clear());
 
@@ -80,7 +80,7 @@ describe('ShellMenuComponent', () => {
     expect(action).toHaveBeenCalledWith('report');
   });
 
-  // §S/framework/shell/002292
+  // (spec 002292)
   it('shows "Barriere melden" only when asked, and emits reportBarrier', async () => {
     const { action } = await setUp('a11y', [], true);
     await userEvent.click(screen.getByRole('button', { name: 'Barriere melden' }));
@@ -92,7 +92,7 @@ describe('ShellMenuComponent', () => {
     expect(screen.queryByRole('button', { name: 'Barriere melden' })).toBeNull();
   });
 
-  // §NF/accessibility/conformance/000493
+  // (spec 000493)
   it('has no axe violations in the a11y menu', async () => {
     const { view } = await setUp('a11y', [], true);
     expect(await runAxe(view.container)).toHaveNoViolations();

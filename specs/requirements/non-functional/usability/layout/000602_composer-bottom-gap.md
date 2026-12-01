@@ -12,14 +12,9 @@ scope:
 
 # The comment input has the same gap below as at its side
 
-On a wide screen, the comment input of a chat must end on the inner edge of its pane. The gap
-below the input must be the same as the gap at its start side (32px on a to-do card).
-An overlay of the chat (dialog, side sheet, file viewer) must not take a place in the column
-of the chat.
+On a wide screen, the comment input of a chat must end on the inner edge of its pane. The gap below the input must be the same as the gap at its start side (32px on a to-do card).
+An overlay of the chat (dialog, side sheet, file viewer) must not take a place in the column of the chat.
 
-Reason: An overlay in the column adds one more gap of the column (12px) below the input, so
-the input looks too high in its pane.
+Reason: An overlay in the column adds one more gap of the column (12px) below the input, so the input looks too high in its pane.
 
-Test: The style spec of the chat checks that the overlays are out of the column. Screenshot of
-an open to-do card in "Aufgaben" on a desktop width: the gap below the input and the gap at
-its left side are equal.
+Test: The style spec of the chat checks that the overlays are out of the column. Screenshot of an open to-do card in "Aufgaben" on a desktop width: the gap below the input and the gap at its left side are equal.

@@ -89,19 +89,19 @@ export interface FieldValidation {
   readonly hints?: FieldHints;
   /** `funding`. The value must not be above the cost total (app spec 003004). Unset = on. */
   readonly capAtCost?: boolean;
-  /** `number`. The field holds the number of participants (spec 001631); at most one
+  /** `number`. The field holds the number of participants; at most one
    *  field of a form. The cost line then shows the amount per person. */
   readonly participants?: boolean;
-  /** `budget_select`. The path key of the Kostenstelle whose subtree the picker offers
-   *  (spec 001680). The server sends only the options below it. */
+  /** `budget_select`. The path key of the Kostenstelle whose subtree the picker offers.
+   * The server sends only the options below it. */
   readonly rootPath?: string;
 }
 
-/** How a form rule acts when the answers break it (spec 001671). */
+/** How a form rule acts when the answers break it. */
 export type RuleSeverity = 'block' | 'warn';
 
 /**
- * A rule of a form across fields (spec 001670). `logic` is a JsonLogic expression over
+ * A rule of a form across fields. `logic` is a JsonLogic expression over
  * the answers by key, `amount` and `costTotal`; the answers meet the rule when it gives
  * `true`. `message` is shown when they do not.
  */

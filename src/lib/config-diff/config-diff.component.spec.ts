@@ -103,7 +103,7 @@ describe('ConfigDiffComponent', () => {
     });
   });
 
-  /** § NF/accessibility/conformance/000493: list, compact and no changes. */
+  /** (spec 000493): list, compact and no changes. */
   const axeDiff: ConfigDiffData = {
     added: [{ key: 'field:new', value: 'X' }],
     removed: [{ key: 'field:old', value: { a: 1 } }],

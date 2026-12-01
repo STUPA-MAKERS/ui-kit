@@ -1,5 +1,5 @@
 /**
- * Relative date shortcuts of the date field (specs 000700, 000702): `+1w`, `-1d`, `+1y`,
+ * Relative date shortcuts of the date field (spec 000700, 000702): `+1w`, `-1d`, `+1y`,
  * chains such as `+1m-2d`. Units: `d`/`t` day, `w` week, `m` month, `y`/`j` year. Case and
  * spaces are free. The terms apply from left to right, starting at `today`.
  */

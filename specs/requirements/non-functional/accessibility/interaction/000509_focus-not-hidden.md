@@ -12,7 +12,6 @@ scope:
 
 # Sticky bars do not hide the focus
 
-The header, the bottom bar, a FAB and a sticky head must not hide the focused control. The
-scroll padding of a scroll area must be equal to the height of its sticky bars.
+The header, the bottom bar, a FAB and a sticky head must not hide the focused control. The scroll padding of a scroll area must be equal to the height of its sticky bars.
 
 Reason: WCAG 2.4.11.

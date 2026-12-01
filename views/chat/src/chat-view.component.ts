@@ -162,7 +162,7 @@ function writeStore(key: string, value: string | null): void {
 }
 
 /**
- * The chat view (§S/framework/views/002276): a copy of `app-chat` of STUPA-Workflow, the one
+ * The chat view (spec 002276): a copy of `app-chat` of STUPA-Workflow, the one
  * chat of the app: application comments, the applicant status sheet, ticket notes and card
  * activity.
  *

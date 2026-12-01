@@ -12,7 +12,6 @@ scope:
 
 # Colour is not the only sign of a state
 
-A state, a vote result or a budget warning must show a text or an icon in addition to its
-colour.
+A state, a vote result or a budget warning must show a text or an icon in addition to its colour.
 
 Reason: WCAG 1.4.1. A person who cannot see the colour must still get the state.

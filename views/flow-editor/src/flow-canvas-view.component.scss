@@ -19,8 +19,7 @@
   pointer-events: auto;
 }
 
-// The canvas takes the whole width of the pane; the inspector is a sheet over its right side
-// (spec 003172).
+// The canvas takes the whole width of the pane; the inspector is a sheet over its right side.
 .fc {
   position: relative;
   display: flex;

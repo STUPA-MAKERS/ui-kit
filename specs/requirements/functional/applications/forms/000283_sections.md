@@ -12,5 +12,4 @@ scope:
 
 # Section fields make wizard steps
 
-A field of type `section` must start a new wizard step and must hold no answer. A form without
-a section has one step.
+A field of type `section` must start a new wizard step and must hold no answer. A form without a section has one step.

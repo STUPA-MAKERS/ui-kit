@@ -74,8 +74,8 @@ async function setUp() {
   return view;
 }
 
-// §S/framework/screens/002792 §S/framework/screens/002793 §S/framework/screens/002794
-// §S/framework/screens/002795 §S/framework/screens/002796
+// (spec 002792) (spec 002793) (spec 002794)
+// (spec 002795) (spec 002796)
 describe('ListDetailScreenComponent for the spec explorer', () => {
   it('places the scope above the search and the chips and the tools in the filter line', async () => {
     const view = await setUp();
@@ -137,7 +137,7 @@ describe('ListDetailScreenComponent for the spec explorer', () => {
   });
 });
 
-// §S/framework/screens/002240: a detail route with its own parameter opens on the first load.
+// (spec 002240): a detail route with its own parameter opens on the first load.
 describe('ListDetailScreenComponent with config.param', () => {
   it('reads the open row from the parameter of the config on the first load', async () => {
     @Component({

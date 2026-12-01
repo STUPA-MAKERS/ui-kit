@@ -28,7 +28,7 @@ Outputs: `query`, `nodeOpen: id`, `nodeFocus: id | null`, `more`.
 
 Behaviour:
 
-- The drawing fills the body; the text alternative is a list below it (001428).
+- The drawing fills the body; the text alternative is a list below it (spec 001428).
 
 Reason: The graph page then needs only data.
 

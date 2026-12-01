@@ -5,6 +5,8 @@ kind: non-functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-11-20
+replaces:
+  - "000528"
 implementation: null
 scope:
   - src/lib
@@ -12,8 +14,7 @@ scope:
 
 # A pressed segment ripples only inside its segment
 
-The ripple of a pressed segment of a segmented control (001314) must stay inside that segment
-and inside the rounded track. The control must not shrink.
+The ripple of a pressed segment of a segmented control (spec 001314) must stay inside that segment and inside the rounded track. The control must not shrink.
 
 Reason: A ripple that crosses into the next segment reads as a press on two choices.
 

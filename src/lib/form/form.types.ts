@@ -2,14 +2,14 @@ import { InjectionToken } from '@angular/core';
 
 import type { SelectOption } from '../select/select.component';
 
-/** One option of a tree select; a node with children is a group. §S/framework/forms/002255 */
+/** One option of a tree select; a node with children is a group. (spec 002255) */
 export interface TreeOption {
   readonly value: string;
   readonly label: string;
   readonly children?: readonly TreeOption[];
 }
 
-/** The fields every kind has. §S/framework/forms/002255 */
+/** The fields every kind has. (spec 002255) */
 export interface FieldBase {
   readonly key: string;
   readonly label: string;
@@ -70,7 +70,7 @@ export type RepeatFieldDef = FieldBase & {
 };
 export type DisplayFieldDef = FieldBase & { readonly kind: 'display'; readonly text: string };
 
-/** One field of a form, of a fixed kind. §S/framework/forms/002255 */
+/** One field of a form, of a fixed kind. (spec 002255) */
 export type FieldDef =
   | TextFieldDef
   | NumberFieldDef
@@ -83,16 +83,16 @@ export type FieldDef =
   | RepeatFieldDef
   | DisplayFieldDef;
 
-/** One section of a form; a wizard shows each section as a step. §S/framework/forms/002255 */
+/** One section of a form; a wizard shows each section as a step. (spec 002255) */
 export interface FormSection {
   readonly key: string;
   readonly label?: string;
-  /** Each field emits `commit` when the person leaves it (§S/framework/forms/002256). */
+  /** Each field emits `commit` when the person leaves it (spec 002256). */
   readonly autosave?: boolean;
   readonly fields: readonly FieldDef[];
 }
 
-/** A form, built by `app-form` of `/screens`. §S/framework/forms/002222 */
+/** A form, built by `app-form` of `/screens`. (spec 002222) */
 export interface FormDef {
   readonly sections: readonly FormSection[];
 }

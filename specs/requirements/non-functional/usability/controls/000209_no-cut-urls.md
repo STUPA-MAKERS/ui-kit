@@ -12,5 +12,4 @@ scope:
 
 # URLs, IBANs and e-mail addresses are never cut
 
-A URL, an IBAN and an e-mail address must wrap and stay selectable. They must never be cut with
-an ellipsis. A URL must be a real link that opens in a new tab with `rel="noopener"`.
+A URL, an IBAN and an e-mail address must wrap and stay selectable. They must never be cut with an ellipsis. A URL must be a real link that opens in a new tab with `rel="noopener"`.

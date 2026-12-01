@@ -2,11 +2,11 @@
  * The global rules of the display settings (`display-settings.scss`), read as text,
  * because jsdom computes no colours.
  *
- * - §000595 more contrast: text 7:1 to every surface of its theme, edges 4.5:1.
- * - §000598 highlighted fields: black on yellow at 7:1 or more.
- * - §000614 to §000623: the forms of a control in very high contrast, the focus of a script and
+ * - (spec 000595) more contrast: text 7:1 to every surface of its theme, edges 4.5:1.
+ * - (spec 000598) highlighted fields: black on yellow at 7:1 or more.
+ * - (spec 000614) to (spec 000623): the forms of a control in very high contrast, the focus of a script and
  *   the motion of a script.
- * - §000219, §000596: every style reads the attribute of the setting, no stylesheet asks
+ * - (spec 000219), (spec 000596): every style reads the attribute of the setting, no stylesheet asks
  *   the media query itself, because a media query cannot follow the choice of a person.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -58,7 +58,7 @@ const THEMES = {
   },
 };
 
-describe('moreContrast (§000595)', () => {
+describe('moreContrast (spec 000595)', () => {
   for (const [theme, { block, surfaces }] of Object.entries(THEMES)) {
     describe(theme, () => {
       const text = [
@@ -89,7 +89,7 @@ describe('moreContrast (§000595)', () => {
   });
 });
 
-describe('highlightedFields (§000598)', () => {
+describe('highlightedFields (spec 000598)', () => {
   it('sets black text, label and mark on yellow, with a black edge', () => {
     const yellow = DISPLAY.match(/--field-bg: (#[0-9a-f]{6});/)![1];
     for (const token of ['--field-text', '--field-label', '--check-mark', '--field-danger']) {
@@ -111,7 +111,7 @@ describe('highlightedFields (§000598)', () => {
   });
 });
 
-describe('highlightedButtons (§000598)', () => {
+describe('highlightedButtons (spec 000598)', () => {
   it('makes every button with a surface black on yellow with the field edge', () => {
     const button = readFileSync(join(STYLES, '../lib/button/button.component.scss'), 'utf8');
     expect(button).toMatch(
@@ -130,7 +130,7 @@ describe('highlightedButtons (§000598)', () => {
   });
 });
 
-describe('highlightedOwnChecks (§000598)', () => {
+describe('highlightedOwnChecks (spec 000598)', () => {
   it.each(['filter-select/filter-select.component.scss', 'data-table/data-table.component.scss'])(
     '%s draws its own check box from the check tokens',
     (file) => {
@@ -142,7 +142,7 @@ describe('highlightedOwnChecks (§000598)', () => {
   );
 });
 
-describe('highlightedRing (§000598)', () => {
+describe('highlightedRing (spec 000598)', () => {
   it('covers the outer rim of every yellow surface with a black ring', () => {
     expect(DISPLAY).toMatch(
       /\.sp,[\s\S]*?input\[type='radio'\] \{\s*outline: 2px solid var\(--field-text\);\s*outline-offset: -2px;/,
@@ -154,7 +154,7 @@ describe('highlightedRing (§000598)', () => {
   });
 });
 
-describe('highlightedChosenRow (§000598)', () => {
+describe('highlightedChosenRow (spec 000598)', () => {
   it.each([
     ['select/select.component.scss', ".sel__option[aria-selected='true']"],
     ['filter-select/filter-select.component.scss', ".fs__option[aria-selected='true']"],
@@ -165,7 +165,7 @@ describe('highlightedChosenRow (§000598)', () => {
   });
 });
 
-describe('highlightedCurrentRow (§000598)', () => {
+describe('highlightedCurrentRow (spec 000598)', () => {
   it('paints the current list row and a selected table row black on yellow', () => {
     const li = readFileSync(join(STYLES, '../lib/list-item/list-item.component.scss'), 'utf8');
     expect(li).toMatch(/\.li--on \{[^}]*@include f\.highlight-chosen;/);
@@ -176,7 +176,7 @@ describe('highlightedCurrentRow (§000598)', () => {
   });
 });
 
-describe('highlightedFocus (§000598)', () => {
+describe('highlightedFocus (spec 000598)', () => {
   it('draws the focus as a black inner ring with a yellow ring outside it', () => {
     expect(DISPLAY).toMatch(/--field-focus: inset 0 0 0 3px #000000, 0 0 0 3px #ffe600;/);
     expect(DISPLAY).toMatch(/outline: 3px solid #ffe600 !important;/);
@@ -186,7 +186,7 @@ describe('highlightedFocus (§000598)', () => {
   });
 });
 
-describe('highlightedToasts (§000598)', () => {
+describe('highlightedToasts (spec 000598)', () => {
   it('makes the toast card and the toast bar black on yellow with the black edge', () => {
     const toast = readFileSync(join(STYLES, '../lib/toast/toast.component.scss'), 'utf8');
     expect(toast).toMatch(
@@ -201,7 +201,7 @@ describe('highlightedToasts (§000598)', () => {
   });
 });
 
-describe('highlightedRowMenu (§000598)', () => {
+describe('highlightedRowMenu (spec 000598)', () => {
   it('makes the row menu black on yellow and the open button yellow on black', () => {
     const rm = readFileSync(join(STYLES, '../lib/row-menu/row-menu.component.scss'), 'utf8');
     expect(rm).toMatch(
@@ -232,7 +232,7 @@ describe('listItemTrail', () => {
   });
 });
 
-describe('highlightedPicked (§000598)', () => {
+describe('highlightedPicked (spec 000598)', () => {
   it('draws the choice of an autocomplete black in a highlighted field', () => {
     const ac = readFileSync(join(STYLES, '../lib/autocomplete/autocomplete.component.scss'), 'utf8');
     expect(ac).toMatch(/\.ac__picked \{[^}]*color: var\(--field-text, var\(--color-text\)\);/);
@@ -241,7 +241,7 @@ describe('highlightedPicked (§000598)', () => {
   });
 });
 
-describe('lessTransparency (§000596)', () => {
+describe('lessTransparency (spec 000596)', () => {
   it('makes the glass solid and removes the blur', () => {
     expect(DISPLAY).toMatch(/--glass-tint: 100%;/);
     expect(DISPLAY).toMatch(/backdrop-filter: none !important;/);
@@ -258,7 +258,7 @@ function scssFiles(dir: string): string[] {
   });
 }
 
-describe('settingsFollowChoice (§000219, §000594)', () => {
+describe('settingsFollowChoice (spec 000219, 000594)', () => {
   it('no stylesheet asks a system media query of a display setting', () => {
     const files = [...scssFiles(join(STYLES, '..')), ...scssFiles(join(STYLES, '../../shell'))];
     const offenders = files.filter((f) =>
@@ -274,7 +274,7 @@ describe('settingsFollowChoice (§000219, §000594)', () => {
   });
 });
 
-describe('highlightedTagsAndBars (§000598)', () => {
+describe('highlightedTagsAndBars (spec 000598)', () => {
   it('draws the white edge around the track of a segmented control (000615)', () => {
     const rule = /\n {2}\.seg \{([^}]*)\}/.exec(DISPLAY)?.[1] ?? '';
     expect(rule).toMatch(/outline: var\(--vh-edge\);\s*outline-offset: -2px;/);
@@ -311,7 +311,7 @@ describe('highlightedTagsAndBars (§000598)', () => {
   });
 });
 
-describe('ringInside (§000598)', () => {
+describe('ringInside (spec 000598)', () => {
   it('keeps the ring inside the box, so a scroll container does not cut it', () => {
     const field = readFileSync(join(STYLES, '_field.scss'), 'utf8');
     expect(field).not.toContain('outline-offset: -1px');
@@ -319,7 +319,7 @@ describe('ringInside (§000598)', () => {
   });
 });
 
-describe('veryHighContrast (§000605)', () => {
+describe('veryHighContrast (spec 000605)', () => {
   const start = DISPLAY.indexOf(":root[data-theme][data-very-high-contrast='on']");
   const block = DISPLAY.slice(start, DISPLAY.indexOf('}', start));
   const rules = DISPLAY.slice(DISPLAY.indexOf('@include d.on(veryHigh)'));
@@ -422,7 +422,7 @@ function controlRule(selector: string): string {
   return m[1];
 }
 
-describe('everyControlShowsYellow (§000614)', () => {
+describe('everyControlShowsYellow (spec 000614)', () => {
   it('gives a link and a button without a look of its own yellow text', () => {
     expect(CONTROLS).toMatch(
       /:is\(a\[href\], button, summary, \[role='button'\], \[role='link'\]\) \{\s*color: var\(--vh-press, var\(--vh-hi\)\);/,
@@ -442,7 +442,7 @@ describe('everyControlShowsYellow (§000614)', () => {
   });
 });
 
-describe('chosenIsYellowFill (§000615)', () => {
+describe('chosenIsYellowFill (spec 000615)', () => {
   const CHOICES: readonly (readonly [string, string])[] = [
     ['.seg__opt', '.seg__opt--on'],
     ['.chip', '.chip.on'],
@@ -466,7 +466,7 @@ describe('chosenIsYellowFill (§000615)', () => {
   });
 });
 
-describe('veryHighTabBar (§001980)', () => {
+describe('veryHighTabBar (spec 001980)', () => {
   it('gives each tab yellow text without an edge or a fill', () => {
     expect(controlRule('.tabs__tab')).toContain('@include vh.text;');
     const choice = CONTROLS.slice(CONTROLS.indexOf('  .seg__opt,'), CONTROLS.indexOf('@include vh.fill;'));
@@ -496,7 +496,7 @@ describe('veryHighTabBar (§001980)', () => {
   });
 });
 
-describe('navigationYellowText (§000616)', () => {
+describe('navigationYellowText (spec 000616)', () => {
   it('gives the entries of the rail and of the bottom bar yellow text without an edge', () => {
     const body = controlRule('.rail__item');
     expect(body).toMatch(/color: var\(--vh-hi\) !important;/);
@@ -509,7 +509,7 @@ describe('navigationYellowText (§000616)', () => {
   });
 });
 
-describe('menusBlackYellowRows (§000617)', () => {
+describe('menusBlackYellowRows (spec 000617)', () => {
   it('makes every menu black with the white edge', () => {
     const body = controlRule('.rm__menu');
     expect(body).toMatch(/background: var\(--vh-bg\) !important;/);
@@ -527,7 +527,7 @@ describe('menusBlackYellowRows (§000617)', () => {
   });
 });
 
-describe('rowTitleYellow (§000619)', () => {
+describe('rowTitleYellow (spec 000619)', () => {
   it('makes the title of a list row and of a table row yellow', () => {
     expect(controlRule('.li__title')).toMatch(/color: var\(--vh-hi\) !important;/);
     expect(CONTROLS).toContain('tr.dt__row--clickable > td:first-child');
@@ -538,7 +538,7 @@ describe('rowTitleYellow (§000619)', () => {
   });
 });
 
-describe('switchOffEdgeOnFill (§000620)', () => {
+describe('switchOffEdgeOnFill (spec 000620)', () => {
   it('fills the box only when on', () => {
     const start = DISPLAY.indexOf(":root[data-theme][data-very-high-contrast='on']");
     const tokens = DISPLAY.slice(start, DISPLAY.indexOf('\n}', start));
@@ -563,7 +563,7 @@ describe('switchOffEdgeOnFill (§000620)', () => {
   });
 });
 
-describe('disabledSwitchShowsState (§003020)', () => {
+describe('disabledSwitchShowsState (spec 003020)', () => {
   const sw = readFileSync(join(STYLES, '../lib/switch/switch.component.scss'), 'utf8');
   const veryHigh = sw.slice(sw.indexOf('@include d.host-on(veryHigh)'));
   const token = (css: string, name: string) =>
@@ -582,7 +582,7 @@ describe('disabledSwitchShowsState (§003020)', () => {
   });
 });
 
-describe('textOnYellowIsBlack (§000621)', () => {
+describe('textOnYellowIsBlack (spec 000621)', () => {
   it('a fill turns the texts, the icons and the edges inside it black', () => {
     expect(FORMS).toMatch(/@mixin fill \{\s*@include ink\(var\(--vh-bg\), var\(--vh-bg\)\);/);
     expect(FORMS).toContain('--vh-press: #{$press};');
@@ -597,7 +597,7 @@ describe('textOnYellowIsBlack (§000621)', () => {
   });
 });
 
-describe('noRingOnScriptFocus (§000622)', () => {
+describe('noRingOnScriptFocus (spec 000622)', () => {
   it('the focus rules of the highlighted fields and of very high contrast exclude a script focus', () => {
     const rules = [...DISPLAY.matchAll(/:focus-visible:not\(([^{]*)\) \{/g)].map((m) => m[1]);
     expect(rules.length).toBe(2);
@@ -609,7 +609,7 @@ describe('noRingOnScriptFocus (§000622)', () => {
   });
 });
 
-describe('scriptsReadMotionSetting (§000623)', () => {
+describe('scriptsReadMotionSetting (spec 000623)', () => {
   const files = [...sources(join(STYLES, '..'), '.ts'), ...sources(join(STYLES, '../../shell'), '.ts')];
 
   it('no script reads the system motion setting itself', () => {

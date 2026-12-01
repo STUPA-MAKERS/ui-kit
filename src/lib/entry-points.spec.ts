@@ -34,7 +34,7 @@ function entryPoints(dir: string, rel: string): readonly string[] {
   return [...here, ...children];
 }
 
-describe('entry points §S/framework/packages/002214', () => {
+describe('entry points (spec 002214)', () => {
   it('has exactly the entry points of the spec table', () => {
     expect([...entryPoints(ROOT, '.')].sort()).toEqual(EXPECTED);
   });

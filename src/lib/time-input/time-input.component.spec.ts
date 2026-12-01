@@ -131,7 +131,7 @@ describe('TimeInputComponent (24h, #time-input)', () => {
     expect(onTouched).toHaveBeenCalled();
   });
 
-  /** § NF/accessibility/conformance/000493: empty, filled and after invalid text. */
+  /** (spec 000493): empty, filled and after invalid text. */
   it('has no axe violations in each state', async () => {
     const view = await setup();
     expect(await runAxe(view.container)).toHaveNoViolations();

@@ -498,7 +498,7 @@ describe('DialogComponent', () => {
 });
 
 describe('DialogComponent head', () => {
-  /** § NF/usability/layout/001341: the capitals of the title sit as far from the top as from the side. */
+  /** (spec 001341): the capitals of the title sit as far from the top as from the side. */
   it('sets the top padding of the head from the side distance less the 12px above the capitals', () => {
     // jsdom applies no component styles, so this reads the SCSS.
     const scss = readFileSync(join(__dirname, 'dialog.component.scss'), 'utf8');

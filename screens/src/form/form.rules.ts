@@ -126,7 +126,7 @@ export function validIban(raw: string): boolean {
 
 /**
  * The first error of a field, or `null`: required, then format, then limits. The kit checks
- * these itself (§S/framework/forms/002256).
+ * these itself (spec 002256).
  */
 export function fieldError(field: FieldDef, v: unknown): FieldError | null {
   if (field.kind === 'display' || field.visible === false || field.disabled) return null;

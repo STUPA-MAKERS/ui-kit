@@ -12,5 +12,4 @@ scope:
 
 # The phone layout does not change the desktop
 
-Phone styles must be only additive `max-width` queries. Every page must have a usable phone
-layout, except the beamer view.
+Phone styles must be only additive `max-width` queries. Every page must have a usable phone layout, except the beamer view.

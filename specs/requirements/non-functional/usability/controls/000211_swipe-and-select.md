@@ -12,5 +12,4 @@ scope:
 
 # A swipe never deletes
 
-A swipe on a list row must not delete. A long press starts the multi-select. The select bar
-shows below the filters.
+A swipe on a list row must not delete. A long press starts the multi-select. The select bar shows below the filters.

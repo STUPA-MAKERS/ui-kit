@@ -57,7 +57,7 @@ const PAN_LABEL = {
  *
  * The view draws what the app computes and reports each press; the app owns the graph, the
  * layout, the zoom and the selection. The canvas takes the whole width; the app opens the
- * inspector in an `app-side-sheet` (spec 003172). Slot: `[canvasState]` covers the canvas while
+ * inspector in an `app-side-sheet`. Slot: `[canvasState]` covers the canvas while
  * it loads or failed.
  */
 @Component({

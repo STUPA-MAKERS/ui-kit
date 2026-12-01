@@ -41,7 +41,7 @@ describe('ThemeService', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   });
 
-  it('shows the dark theme while very high contrast is on and keeps the preference (§000606)', () => {
+  it('shows the dark theme while very high contrast is on and keeps the preference (spec 000606)', () => {
     localStorage.setItem(KEY, 'light');
     const svc = service();
     svc.init();
@@ -179,7 +179,7 @@ describe('ThemeService', () => {
       expect(metas.map((m) => m.getAttribute('content'))).toEqual([THEME_COLOR.dark, THEME_COLOR.dark]);
     });
 
-    it('colours the bars black while very high contrast is on, in every theme (§000411)', () => {
+    it('colours the bars black while very high contrast is on, in every theme (spec 000411)', () => {
       const svc = service();
       svc.init();
       svc.setPreference('light');
@@ -228,7 +228,7 @@ describe('ThemeService', () => {
       expect(link.getAttribute('href')).toBe('manifest.webmanifest');
     });
 
-    it('links the black manifest while very high contrast is on (§000411)', () => {
+    it('links the black manifest while very high contrast is on (spec 000411)', () => {
       const svc = service();
       svc.init();
       const display = TestBed.inject(DisplaySettingsService);

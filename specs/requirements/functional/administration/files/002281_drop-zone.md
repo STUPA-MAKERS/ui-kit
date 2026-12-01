@@ -12,8 +12,7 @@ scope:
 
 # A drop target accepts files by drag and drop
 
-A component that takes files must accept them by drag and drop through `appFileDrop` and
-`app-drop-overlay`.
+A component that takes files must accept them by drag and drop through `appFileDrop` and `app-drop-overlay`.
 
 Reason: A person who drags a file onto the page expects the page to take it.
 

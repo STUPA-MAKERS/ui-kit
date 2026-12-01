@@ -45,15 +45,11 @@ Outputs: `action: { key }`, `tabChange: string`, `sheetChange: { key, open }`.
 
 Behaviour:
 
-- The head has icon buttons and a ⋮ menu (000670); the status is a chip and the meta a list of
-  chips.
-- A side sheet opens beside the body on a wide screen and as a bottom sheet on a phone; an edge
-  tab at the end edge opens it (001801).
-- On a phone an open sheet can take the place of the body (001461) when its def says `replaces`.
-- The comments open from a head button and sit beside the fields on a wide screen (000215).
-  With `beside: false` they open in a side sheet on each screen, as the comments of an Antrag
-  (000131). In the sheet the thread fills the sheet and the field for a new comment stays at
-  its foot.
+- The head has icon buttons and a ⋮ menu (spec 000670); the status is a chip and the meta a list of chips.
+- A side sheet opens beside the body on a wide screen and as a bottom sheet on a phone; an edge tab at the end edge opens it (spec 001801).
+- On a phone an open sheet can take the place of the body (spec 001461) when its def says `replaces`.
+- The comments open from a head button and sit beside the fields on a wide screen (spec 000215).
+  With `beside: false` they open in a side sheet on each screen, as the comments of an Antrag (spec 000131). In the sheet the thread fills the sheet and the field for a new comment stays at its foot.
 
 Reason: Every detail of every app then has the same head, tabs and sheets.
 

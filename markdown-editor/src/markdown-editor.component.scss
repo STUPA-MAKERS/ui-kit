@@ -175,7 +175,7 @@ app-markdown-editor {
   padding: var(--space-2) 0;
 }
 
-/* The slash menu (§002769): the option list of the kit at the caret, in the top layer. The
+/* The slash menu (spec 002769): the option list of the kit at the caret, in the top layer. The
    focus stays in the text, so the marked command shows as the active row. */
 .mde__slash {
   @include om.menu;

@@ -12,5 +12,4 @@ scope:
 
 # Search runs as you type
 
-A search field must search as you type, with a debounce of 250 ms. There must be no search
-button.
+A search field must search as you type, with a debounce of 250 ms. There must be no search button.

@@ -12,5 +12,4 @@ scope:
 
 # Components use semantic colour tokens
 
-A component must use only semantic tokens (`--color-*`), never primitives (`--c-*`). A new
-colour must start as a primitive and must get a mapping per theme.
+A component must use only semantic tokens (`--color-*`), never primitives (`--c-*`). A new colour must start as a primitive and must get a mapping per theme.

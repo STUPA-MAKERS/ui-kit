@@ -14,7 +14,7 @@ scope:
 
 # A field of a form is a FieldDef of a fixed kind
 
-A `FormDef` (002222) must have this type:
+A `FormDef` (spec 002222) must have this type:
 
 ```ts
 interface FormDef { readonly sections: readonly FormSection[]; }
@@ -25,7 +25,7 @@ type FieldDef =
   | Base & { kind: 'number' | 'money'; min?: number; max?: number; step?: number; currency?: string }
   | Base & { kind: 'date' | 'date-range' | 'time'; min?: string; max?: string; shortcuts?: boolean } // 000700
   | Base & { kind: 'select' | 'multi-select'; options: readonly SelectOption[]; search?: boolean }
-  | Base & { kind: 'tree-select'; tree: readonly TreeOption[]; leavesOnly?: boolean }         // STUPA-Workflow:001031
+  | Base & { kind: 'tree-select'; tree: readonly TreeOption[]; leavesOnly?: boolean }         // github.com/STUPA-MAKERS/STUPA-Workflow:001031
   | Base & { kind: 'checkbox' | 'switch' }
   | Base & { kind: 'file'; accept?: string; maxBytes?: number; multiple?: boolean }             // through the upload port
   | Base & { kind: 'markdown'; tools?: readonly string[] }
@@ -36,14 +36,9 @@ interface Base { readonly key: string; readonly label: string; readonly required
   readonly visible?: boolean; readonly disabled?: boolean; readonly lang?: string; readonly width?: 'full' | 'half'; }
 ```
 
-The types are in core; `app-form` is in `/screens`, because a Markdown field needs `/markdown-editor`
-(002215). A multi-select is a group of check boxes under its label, and a tree select is a select
-with the options indented by depth. A file field uploads through the upload port of the app (002260)
-and keeps `{ url, name }` for each file.
+The types are in core; `app-form` is in `/screens`, because a Markdown field needs `/markdown-editor` (spec 002215). A multi-select is a group of check boxes under its label, and a tree select is a select with the options indented by depth. A file field uploads through the upload port of the app (spec 002260) and keeps `{ url, name }` for each file.
 
-The kit must show the label above each field, a form error as a text next to the field (000519),
-no helper text (000206), and a required mark that is not colour alone (000502). A button beside a
-field must be as high as the field (001910).
+The kit must show the label above each field, a form error as a text next to the field (spec 000519), no helper text (spec 000206), and a required mark that is not colour alone (spec 000502). A button beside a field must be as high as the field (spec 001910).
 
 Reason: A fixed set of field kinds keeps every field the same in every form.
 

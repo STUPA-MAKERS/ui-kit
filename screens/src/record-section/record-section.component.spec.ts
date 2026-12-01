@@ -155,7 +155,7 @@ describe('RecordSectionComponent', () => {
   });
 });
 
-// §S/framework/screens/002792 §S/framework/screens/002793
+// (spec 002792) (spec 002793)
 describe('RecordSectionComponent rows of the spec explorer', () => {
   it('links a row to another site with the icon ext and shows code in the monospace font', async () => {
     const view = await render(Host, { providers: [provideRouter([])] });

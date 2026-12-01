@@ -51,7 +51,7 @@ export interface WizardStep {
   readonly sections: readonly string[];
 }
 
-/** A group of options of the choice step (STUPA-Workflow:001181, 002282). */
+/** A group of options of the choice step (github.com/STUPA-MAKERS/STUPA-Workflow:001181, 002282). */
 export interface WizardChoiceGroup {
   readonly key: string;
   /** Without a label the options stand alone. */
@@ -130,7 +130,7 @@ interface ReviewSection {
 }
 
 /**
- * The wizard screen (§S/framework/screens/002243), the frame of "Antrag stellen": the title
+ * The wizard screen (spec 002243), the frame of "Antrag stellen": the title
  * and the stepper on the left, the sheet of the step with "Schritt n von m" and its title,
  * the kit form of the step's sections, and Zurück, Weiter and the submit button in the
  * footer of the sheet. A choice step can come first, a summary last. Weiter checks the

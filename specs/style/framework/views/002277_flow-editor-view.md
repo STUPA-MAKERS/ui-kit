@@ -22,8 +22,7 @@ scope:
 
 # The flow editor views take the inspectors, the transition lists and the guard editor
 
-`/views/flow-editor` must export copies of these parts of the Ablauf editor of STUPA-Workflow,
-with the same behaviour:
+`/views/flow-editor` must export copies of these parts of the Ablauf editor of STUPA-Workflow, with the same behaviour:
 
 | Kit view | Copy of | Shows |
 |---|---|---|
@@ -34,31 +33,18 @@ with the same behaviour:
 | `app-guard-editor-view` | `app-guard-editor` | the conditions of a transition: groups, operators, values |
 | `app-flow-color-view` | `app-flow-color` | the colour row of a state, a group or a transition |
 
-The library entry `@stupa-makers/ui-kit` must also export the multilingual text field
-(`app-i18n-input`), the content language switch (`app-content-lang-switch`) and the content
-language state (`ContentLangState`, `fallbackChain`, `langFieldLabel`, `setI18n`). The token
-`CONTENT_LANGUAGES` gives the languages, the current language and the name of a language; its
-default is German and English. The app provides its own languages.
+The library entry `@stupa-makers/ui-kit` must also export the multilingual text field (`app-i18n-input`), the content language switch (`app-content-lang-switch`) and the content language state (`ContentLangState`, `fallbackChain`, `langFieldLabel`, `setI18n`). The token `CONTENT_LANGUAGES` gives the languages, the current language and the name of a language; its default is German and English. The app provides its own languages.
 
-View models: the flow types of STUPA-Workflow (`StateDef`, `TransitionDef`, `FlowGroup`, `Guard`,
-`I18nMap`), with the same fields, so the app passes its API objects as they are. The guard helpers
-(`flow-guard.util`) move with them. The inputs and outputs are those of the app components.
+View models: the flow types of STUPA-Workflow (`StateDef`, `TransitionDef`, `FlowGroup`, `Guard`, `I18nMap`), with the same fields, so the app passes its API objects as they are. The guard helpers (`flow-guard.util`) move with them. The inputs and outputs are those of the app components.
 
-The canvas, the page, the toolbar, the save, the version list and the transition detail stay in
-the app. The views have no head: the app shows them in its side sheet, which carries the title
-and the actions ("Status löschen", "Übergang löschen", "Auflösen") beside the close button (app
-spec 003172). The transition detail uses the kit guard editor and the kit inspector styles.
+The canvas, the page, the toolbar, the save, the version list and the transition detail stay in the app. The views have no head: the app shows them in its side sheet, which carries the title and the actions ("Status löschen", "Übergang löschen", "Auflösen") beside the close button (app spec 003172). The transition detail uses the kit guard editor and the kit inspector styles.
 
-App parts: the views know no route, no permission and no server. The app gives the options
-(states, kinds, Gremien, roles) as inputs and applies each output to its draft.
+App parts: the views know no route, no permission and no server. The app gives the options (states, kinds, Gremien, roles) as inputs and applies each output to its draft.
 
-Texts: the views read their texts through `UI_KIT_INTL` (`admin.flow.*`, `admin.common.label`),
-so an app can map them to its own catalogue.
+Texts: the views read their texts through `UI_KIT_INTL` (`admin.flow.*`, `admin.common.label`), so an app can map them to its own catalogue.
 
 Behaviour: every rule of the app components stays (000571).
 
-Reason: The Ablauf editor then needs only data, and another app gets the same inspectors and the
-same multilingual field.
+Reason: The Ablauf editor then needs only data, and another app gets the same inspectors and the same multilingual field.
 
-Test: The specs of the app components run against the views; unit tests and a jest-axe test of
-each view with the fixtures of `/testing`.
+Test: The specs of the app components run against the views; unit tests and a jest-axe test of each view with the fixtures of `/testing`.

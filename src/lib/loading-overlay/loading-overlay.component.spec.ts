@@ -5,7 +5,7 @@ import { UI_KIT_LOADING } from '../loading/loading.token';
 import { LoadingOverlayComponent } from './loading-overlay.component';
 
 describe('LoadingOverlayComponent', () => {
-  /** § NF/accessibility/conformance/000493: hidden and shown; shown is a polite status. */
+  /** (spec 000493): hidden and shown; shown is a polite status. */
   it.each([false, true])('has no axe violations (visible %s)', async (visible) => {
     const { container } = await render(LoadingOverlayComponent, {
       providers: [{ provide: UI_KIT_LOADING, useValue: { visible: signal(visible) } }],

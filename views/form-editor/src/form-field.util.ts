@@ -135,7 +135,7 @@ export function fundingProblem(
 
 /**
  * The problem of the field for the number of participants, or null. Mirrors
- * `validate_definition` (spec 001631): at most one field of a form has the switch.
+ * `validate_definition`: at most one field of a form has the switch.
  */
 export function participantsProblem(
   fields: readonly FormFieldDef[],

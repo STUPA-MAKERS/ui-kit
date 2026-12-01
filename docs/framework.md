@@ -6,10 +6,10 @@ section names them.
 ## Goal
 
 An app is configuration, adapters and routes. Everything a person sees comes from the kit: the
-shell, the screens, the controls and the domain views. An app has no stylesheet (002205), so all
-apps have the same structure, look and UI and UX features (002200, 002206).
+shell, the screens, the controls and the domain views. An app has no stylesheet (spec 002205), so all
+apps have the same structure, look and UI and UX features (spec 002200, 002206).
 
-## Layers (002214, 002215)
+## Layers (spec 002214, 002215)
 
 ```mermaid
 flowchart BT
@@ -43,16 +43,16 @@ flowchart LR
   cfg["provideFramework(): brand, nav, menus, languages, texts, ports"] --> shell["kit shell"]
 ```
 
-- **Config** (002207, 002225, 002226): one `provideFramework()` with brand, navigation, menus,
+- **Config** (spec 002207, 002225, 002226): one `provideFramework()` with brand, navigation, menus,
   languages, text overrides and the ports `session`, `search`, `avatar`, `navMarks`,
   `upload`, `live`.
-- **Routes** (002224): `listDetailRoutes()` and `screenRoute()` set the title, the motion and the
+- **Routes** (spec 002224): `listDetailRoutes()` and `screenRoute()` set the title, the motion and the
   focus.
-- **Page wiring** (002200, 002217): one component per route. Its template is one screen with data
+- **Page wiring** (spec 002200, 002217): one component per route. Its template is one screen with data
   bindings and slots that hold only kit components.
-- **Adapters** (002204, 002228): pure functions from the API data to the view models of the kit.
+- **Adapters** (spec 002204, 002228): pure functions from the API data to the view models of the kit.
 
-## How a screen is filled (002216 to 002221)
+## How a screen is filled (spec 002216, 002217, 002218, 002219, 002220, 002221)
 
 - The frame is data: `ScreenHead`, `Action[]`, `ScreenTab[]`, `FilterDef[]`, `SortDef[]`,
   `ListRow[]`, `LoadState<T>`.
@@ -64,51 +64,51 @@ flowchart LR
 - The list/detail screen keeps the open row, the search, the filters, the sort and the tab in the
   URL.
 
-## Forms (002222)
+## Forms (spec 002222)
 
 `app-form` renders a `FormDef`: sections and fields of fixed kinds. The app computes visibility
 and the disabled state and gives the server errors by field key. A wizard uses the sections as
 steps.
 
-## Domain views (002203, 002227)
+## Domain views (spec 002203, 002227)
 
 Each view has a contract spec (inputs, outputs, texts, states) before it is built. The first
-contracts are in 002227.
+contracts are in (spec 002227).
 
-## Texts and themes (002208, 002223, 002207)
+## Texts and themes (spec 002208, 002223, 002207)
 
 Content texts come from the app through inputs. Control texts have `kit.*` keys with DE and EN,
 and an app overrides them through `provideFramework()`, also from its admin page for UI texts.
 The kit owns the light and dark themes and the accessibility modes; an app sets only the accent
 colour and the logos.
 
-## Tests and the showcase (002209, 002228, 002229)
+## Tests and the showcase (spec 002209, 002228, 002229)
 
 The kit tests every component with the fixtures of `/testing` in the themes and in very high
 contrast, and shows every screen and view in the showcase. An app tests its adapters and its
 route wiring. A change of a public kit API ships with the pull request of every consumer.
 
-## Migration (002210 to 002213)
+## Migration (spec 002210, 002211, 002213)
 
 The specs of look and behaviour moved from STUPA-Workflow to `specs/requirements/` with their
 numbers; a mixed spec was split into a kit spec and an app spec that names it. The style lines of an app may
-only fall until they reach zero (002213). The order: shell config and screens on every page
+only fall until they reach zero (spec 002213). The order: shell config and screens on every page
 first, then the domain views one by one, then the Spec-Explorer as the second app.
 
 ## Contracts
 
 | Part | Specs |
 | --- | --- |
-| Shared types | 002230 `ScreenHead`, 002231 `Action`, 002232 `ListRow`, 002233 `FilterDef`/`SortDef`/`SearchDef`, 002234 `LoadState`, 002235 `ScreenTab`, 002236 `RouteLink` |
-| Screens | 002240 list/detail, 002241 detail, 002242 form, 002243 wizard, 002244 settings, 002245 public, 002246 status, 002247 board, 002248 calendar, 002249 graph, 002250 editor |
-| Overlays | 002251 dialog, 002252 sheets, 002253 toasts |
-| Forms | 002255 `FormDef`/`FieldDef`, 002256 form behaviour |
-| Shell | 002260 `FrameworkConfig`, 002261 `FrameworkPorts`, 002262 route helpers, 002263 frames, 002264 menus |
-| Views | 002270 graph, 002271 board, 002272 calendar, 002273 protocol, 002274 voting, 002275 meeting, 002276 chat, 002277 flow editor, 002278 form editor, 002279 plan table, 002280 activity |
+| Shared types | (spec 002230) `ScreenHead`, (spec 002231) `Action`, (spec 002232) `ListRow`, (spec 002233) `FilterDef`/`SortDef`/`SearchDef`, (spec 002234) `LoadState`, (spec 002235) `ScreenTab`, (spec 002236) `RouteLink` |
+| Screens | (spec 002240) list/detail, (spec 002241) detail, (spec 002242) form, (spec 002243) wizard, (spec 002244) settings, (spec 002245) public, (spec 002246) status, (spec 002247) board, (spec 002248) calendar, (spec 002249) graph, (spec 002250) editor |
+| Overlays | (spec 002251) dialog, (spec 002252) sheets, (spec 002253) toasts |
+| Forms | (spec 002255) `FormDef`/`FieldDef`, (spec 002256) form behaviour |
+| Shell | (spec 002260) `FrameworkConfig`, (spec 002261) `FrameworkPorts`, (spec 002262) route helpers, (spec 002263) frames, (spec 002264) menus |
+| Views | (spec 002270) graph, (spec 002271) board, (spec 002272) calendar, (spec 002273) protocol, (spec 002274) voting, (spec 002275) meeting, (spec 002276) chat, (spec 002277) flow editor, (spec 002278) form editor, (spec 002279) plan table, (spec 002280) activity |
 
 ## Example: the Anträge list after the move
 
-Route (002262):
+Route (spec 002262):
 
 ```ts
 listDetailRoutes({
@@ -117,7 +117,7 @@ listDetailRoutes({
 });
 ```
 
-Page wiring (002200, 002240): the whole template of the list page.
+Page wiring (spec 002200, 002240): the whole template of the list page.
 
 ```html
 <app-list-detail-screen
@@ -127,7 +127,7 @@ Page wiring (002200, 002240): the whole template of the list page.
   (query)="query.set($event)" (action)="onAction($event)" (more)="more()" />
 ```
 
-Adapter (002204): pure and tested in the app.
+Adapter (spec 002204): pure and tested in the app.
 
 ```ts
 export const toRow = (a: ApplicationSummary, t: Translate): ListRow => ({
@@ -138,7 +138,7 @@ export const toRow = (a: ApplicationSummary, t: Translate): ListRow => ({
 });
 ```
 
-Actions (002231): the app gives only what and how important.
+Actions (spec 002231): the app gives only what and how important.
 
 ```ts
 actions = computed<Action[]>(() => [

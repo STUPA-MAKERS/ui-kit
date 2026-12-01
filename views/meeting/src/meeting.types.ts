@@ -400,9 +400,9 @@ export interface AgendaItem {
   readonly nonPublic?: boolean;
   /** The done mark ("TOP abhaken"): the time of the tick, or `null`. Set by hand only. */
   readonly doneAt?: string | null;
-  /** The time of the first move of the live meeting to the item (§ 000870), or `null`. */
+  /** The time of the first move of the live meeting to the item, or `null`. */
   readonly startedAt?: IsoDateTime | null;
-  /** The estimated duration in minutes (§ 001140), or `null`. */
+  /** The estimated duration in minutes, or `null`. */
   readonly estimatedMinutes?: number | null;
   readonly stateLabel?: I18nMap | null;
   /** The requested amount of the application, for the decision proposal. */
@@ -435,7 +435,7 @@ export interface Attendance {
   readonly canVote?: boolean;
   /**
    * The end of the late-excuse window: only on the own `absent` row of a closed meeting
-   * while the window is open (§ 000922).
+   * while the window is open.
    */
   readonly lateExcuseUntil?: string | null;
   /**

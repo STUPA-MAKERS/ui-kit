@@ -14,12 +14,12 @@ scope:
 
 # The ports have fixed types
 
-`FrameworkPorts` (002225) must have this type:
+`FrameworkPorts` (spec 002225) must have this type:
 
 ```ts
 interface FrameworkPorts {
   readonly session: { readonly frame: Signal<'rail' | 'public' | 'pending'>; readonly person: Signal<PersonRef | null>; logout(): void };
-  readonly search?: (q: string) => Observable<readonly SearchHit[]>;    // 2 characters and more (STUPA-Workflow:000329)
+  readonly search?: (q: string) => Observable<readonly SearchHit[]>;    // 2 characters and more (github.com/STUPA-MAKERS/STUPA-Workflow:000329)
   readonly avatar?: (person: PersonRef) => string | null;
   readonly navMarks?: Signal<Record<string, 'new' | 'warn' | null>>;    // never a count
   readonly upload?: (file: File) => Promise<{ readonly url: string; readonly name: string }>;
@@ -31,9 +31,7 @@ interface SearchHit { readonly kind: string; readonly title: string; readonly su
 
 A port that the app leaves out must hide the part that needs it.
 
-A mark of `navMarks` must show as a dot of 8 px on the top right corner of the icon of the
-entry, in the rail and in the phone bar, never between the icon and the label. A screen reader
-reads the mark as text after the label.
+A mark of `navMarks` must show as a dot of 8 px on the top right corner of the icon of the entry, in the rail and in the phone bar, never between the icon and the label. A screen reader reads the mark as text after the label.
 
 Reason: Fixed port types keep the shell free of app code.
 

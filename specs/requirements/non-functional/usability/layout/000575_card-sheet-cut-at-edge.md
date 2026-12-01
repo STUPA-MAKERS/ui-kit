@@ -5,16 +5,15 @@ kind: non-functional
 status: replaced
 owner: frederikbeimgraben
 updated: 2026-11-20
-replaced_by: NF/usability/layout/000193
+replaced_by:
+  - "000193"
 scope:
   - shell
 ---
 
 # The details of a card cut at the lower screen edge
 
-On a wider screen, the details column of a to-do card in the side sheet beside the board must
-run to the lower edge of the sheet. Its content must cut hard at that edge and must not fade
-there. The upper end of the column still fades (ui-kit:000193).
+On a wider screen, the details column of a to-do card in the side sheet beside the board must run to the lower edge of the sheet. Its content must cut hard at that edge and must not fade there. The upper end of the column still fades (spec 000193).
 
 Reason: The lower edge of the sheet is the edge of the screen, which is a real line.
 

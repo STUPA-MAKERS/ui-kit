@@ -15,6 +15,4 @@ scope:
 A TOP that links an Antrag must show the Antrag as the first row of its to-do list, as a card.
 The title of such a TOP must be renamable.
 
-In the follow view of a member, the linked rows (the Antrag, the Haushaltsplan and the to-dos)
-must stand above the title of the TOP, in a live and in a closed meeting, on a desktop and on a
-phone. On the meeting page they are in the side sheet "Verknüpft" (spec 001800).
+In the follow view of a member, the linked rows (the Antrag, the Haushaltsplan and the to-dos) must stand above the title of the TOP, in a live and in a closed meeting, on a desktop and on a phone. On the meeting page they are in the side sheet "Verknüpft" (spec 001800).

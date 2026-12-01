@@ -14,7 +14,7 @@ scope:
 
 # The Action type has a fixed set of fields
 
-An `Action` (002219) must have this type:
+An `Action` (spec 002219) must have this type:
 
 ```ts
 interface Action {
@@ -40,19 +40,14 @@ The kit must place actions so:
 
 | Priority | Wide (≥ 1200 px) | Narrow | Phone (< 768 px) |
 | --- | --- | --- | --- |
-| `head` | icon button in the head button group | icon button in the head button group | the first one in the head (000197), the rest in ⋮ |
+| `head` | icon button in the head button group | icon button in the head button group | the first one in the head (spec 000197), the rest in ⋮ |
 | `menu` | ⋮ menu | ⋮ menu | ⋮ menu |
-| `fab` | FAB, more than one as a FAB group (STUPA-Workflow:001982) | FAB | FAB that folds on scroll (000567) |
+| `fab` | FAB, more than one as a FAB group | FAB | FAB that folds on scroll (spec 000567) |
 
-Every screen must take an optional input `headSlots: HeadSlots` that overrides how many `head`
-actions stay in the head at each width; the rest goes into the ⋮ menu. An action with `overflow:
-'never'` must stay in the head at every width and counts against the slots; an action with
-`overflow: 'always'` must go into the ⋮ menu at every width. Without an override the table above
-applies.
+Every screen must take an optional input `headSlots: HeadSlots` that overrides how many `head` actions stay in the head at each width; the rest goes into the ⋮ menu. An action with `overflow:
+'never'` must stay in the head at every width and counts against the slots; an action with `overflow: 'always'` must go into the ⋮ menu at every width. Without an override the table above applies.
 
-A `danger` action must stand last in its menu section and be red (000400). An action with
-`confirm.word` must ask the person to type the word (STUPA-Workflow:000303). A view must show an action in one
-place only (000671).
+A `danger` action must stand last in its menu section and be red (spec 000400). An action with `confirm.word` must ask the person to type the word. A view must show an action in one place only (spec 000671).
 
 Reason: A fixed type lets the kit apply every button and menu rule without the app.
 

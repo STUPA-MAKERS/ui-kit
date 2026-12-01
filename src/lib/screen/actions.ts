@@ -32,7 +32,7 @@ function dangerLast(actions: readonly Action[]): readonly Action[] {
 }
 
 /**
- * Places the actions of a screen for a width. §S/framework/types/002231
+ * Places the actions of a screen for a width. (spec 002231)
  *
  * A `head` action stays in the head while slots are left; `overflow: 'never'` keeps it there
  * and counts against the slots, `overflow: 'always'` sends any action to the ⋮ menu. A `fab`

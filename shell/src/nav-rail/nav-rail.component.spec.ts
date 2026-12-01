@@ -161,7 +161,7 @@ describe('NavRailComponent', () => {
     expect(main.scrollTop).toBe(0);
   });
 
-  /** § 003133: the rail shows the short label and keeps the full one as the tooltip. */
+  /** (spec 003133): the rail shows the short label and keeps the full one as the tooltip. */
   it('shows the rail label of an entry and the full label as its title', async () => {
     const nav = NAV.map((i) =>
       i.key === 'tickets' ? { ...i, label: 'Veranstaltungen', railLabel: 'Events' } : i,

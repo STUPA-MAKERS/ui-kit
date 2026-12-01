@@ -108,7 +108,7 @@ const ROOMY_PX = 760;
  *
  * The back button shows only when `head.back` is set: inside the list/detail screen the
  * layout brings the way back itself.
- * §S/framework/screens/002241 §S/framework/screens/002216
+ * (spec 002241) (spec 002216)
  */
 @Component({
   selector: 'app-detail-screen',

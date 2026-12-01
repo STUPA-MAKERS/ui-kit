@@ -63,7 +63,7 @@ describe('protocolActions', () => {
     expect(ids(meeting(), p, true, false)).toEqual(['protocol.send', 'protocol.approve', 'protocol.reopen', 'protocol.withhold']);
   });
 
-  /** STUPA-Workflow:003019 (sendFinal): finalize and send are two actions. */
+  /** github.com/STUPA-MAKERS/STUPA-Workflow:003019 (sendFinal): finalize and send are two actions. */
   it('puts the PDF and "Senden" in the head of a final protocol that did not go out', () => {
     const p = protocol({ status: 'final', isFinal: true, isSent: false, pdfUrl: '/x.pdf' });
     const a = protocolActions(meeting(), p, true);

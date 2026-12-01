@@ -66,7 +66,7 @@ import {
 /** The value of a form: one entry for each field key. */
 export type FormValue = Record<string, unknown>;
 
-/** A field left by the person in a section with `autosave`. §S/framework/forms/002256 */
+/** A field left by the person in a section with `autosave`. (spec 002256) */
 export interface FormCommit {
   readonly key: string;
   readonly value: unknown;
@@ -84,10 +84,10 @@ const INPUT_TYPE: Partial<Record<FieldDef['kind'], string>> = {
 };
 
 /**
- * The form of the kit (§S/framework/forms/002222): it builds every field of a `FormDef` from
+ * The form of the kit (spec 002222): it builds every field of a `FormDef` from
  * the fields of the kit, on Angular signal forms. The app gives the definition, the value and
  * the server errors by field key; the form checks required, limits and formats itself and
- * reports the value, `valid` and `dirty` (§S/framework/forms/002256).
+ * reports the value, `valid` and `dirty` (spec 002256).
  *
  * ```html
  * <app-form #f [form]="def()" [value]="value()" [errors]="errors()"

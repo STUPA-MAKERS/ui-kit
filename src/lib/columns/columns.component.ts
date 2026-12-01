@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
  * Two columns of a detail body that wrap below each other when they do not fit: the main
  * column (`[main]`, 1.4 parts, at least 22.5rem) and the side column (`[side]`, 1 part, at
  * least 20rem), for example the rule text and its references in the spec explorer. Each column
- * stacks its sections. §S/framework/screens/002797
+ * stacks its sections. (spec 002797)
  *
  * ```html
  * <app-columns>
