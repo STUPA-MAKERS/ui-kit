@@ -110,7 +110,8 @@
 .dialog__body {
   /* The body scrolls in a round frame as wide as the content, and the content cuts hard at
      its edge (spec 003244, 000193). */
-  margin: var(--space-4) var(--space-5);
+  margin: 0 var(--space-5) var(--space-4);
+  padding-top: var(--space-4);
   border-radius: var(--radius-field);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -120,6 +121,7 @@
 /* A pick dialog: the search and the list sit directly under the head and above the footer (app spec 002905). */
 .dialog--tight .dialog__body {
   margin-block: 0;
+  padding-top: 0;
 }
 /* Without a footer the body is the last part: it keeps the space of the footer below it (spec 003239). */
 .dialog--tight .dialog__body:last-child {
@@ -186,7 +188,7 @@
     padding: calc(var(--space-4) - 12px) var(--space-2) var(--space-2) var(--space-4);
   }
   .dialog__body {
-    margin: var(--space-4);
+    margin: 0 var(--space-4) var(--space-4);
   }
   .dialog--tight .dialog__body:last-child {
     margin-bottom: var(--space-4);
