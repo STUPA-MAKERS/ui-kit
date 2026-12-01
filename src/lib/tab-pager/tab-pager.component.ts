@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import { motionReduced } from '../gesture/gesture';
 import { TabsComponent, type TabItem } from '../tabs/tabs.component';
+import { StuckHeads } from '../sticky-bar/stuck-heads';
 import { TabPageDirective } from './tab-page.directive';
 
 /** The pager counts as at a page within this share of a page (a fractional screen width). */
@@ -81,12 +82,11 @@ export class TabPagerComponent {
 
   /** The bar sticks under the head bar of the page now (`tp__bar--stuck`). */
   private stuck = false;
+  private readonly heads = inject(StuckHeads);
 
   /**
-   * While the tab line sticks under the head bar (a phone), the two are one pane of glass:
-   * the head bar stretches its glass over the tab line (`--ld-bar-extend` on the root) and
-   * the tab line drops its own glass and sits above it. Two glass layers side by side blur
-   * different parts of the page, so they would meet in a visible edge.
+   * While the tab line sticks under the head bar, both are solid in the colour
+   * of the page (`tp__bar--stuck`), so they read as one head (app spec 002010).
    */
   private watchStuck(): void {
     if (typeof window === 'undefined') return;
@@ -98,9 +98,8 @@ export class TabPagerComponent {
       const stuck = style.position === 'sticky' && !Number.isNaN(top) && top > 0 && el.getBoundingClientRect().top <= top + 0.5 && window.scrollY > 0;
       if (stuck === this.stuck) return;
       this.stuck = stuck;
+      this.heads.tab(stuck);
       el.classList.toggle('tp__bar--stuck', stuck);
-      if (stuck) document.documentElement.style.setProperty('--ld-bar-extend', `${el.offsetHeight}px`);
-      else document.documentElement.style.removeProperty('--ld-bar-extend');
     };
     this.zone.runOutsideAngular(() => {
       window.addEventListener('scroll', check, { passive: true });
@@ -113,7 +112,8 @@ export class TabPagerComponent {
   }
 
   private unstick(): void {
-    if (this.stuck && typeof document !== 'undefined') document.documentElement.style.removeProperty('--ld-bar-extend');
+    this.bar()?.nativeElement.classList.remove('tp__bar--stuck');
+    if (this.stuck) this.heads.tab(false);
     this.stuck = false;
   }
 
@@ -192,6 +192,17 @@ export class TabPagerComponent {
         { injector: this.injector },
       );
       onCleanup(() => ref.destroy());
+    });
+
+    // The scroll of the pager is a DOM listener: a template listener would run the change
+    // detection of the app on every scroll event of a swipe (app spec 002160). The tab
+    // changes at the half way through a signal, which runs it once.
+    effect((onCleanup) => {
+      const pager = this.pager()?.nativeElement;
+      if (!pager) return;
+      const scrolled = (): void => this.onScroll();
+      pager.addEventListener('scroll', scrolled, { passive: true });
+      onCleanup(() => pager.removeEventListener('scroll', scrolled));
     });
 
     // The height of the pager follows the active page while its content grows or shrinks.

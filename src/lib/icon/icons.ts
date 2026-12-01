@@ -1,6 +1,6 @@
 // The icon set of the design system: line icons on a 24px grid, drawn with
 // `stroke="currentColor"`. The shapes come from the design mockups. The inventory icons
-// (cloud-off, mappin, package, printer, qr, reload, reset, scan, shapes, template, warehouse, wrench) follow Lucide (ISC).
+// (cloud-off, mappin, package, printer, qr, reload, reset, scan, shapes, sigma, template, warehouse, wrench) follow Lucide (ISC).
 
 /** One element of an icon: a path, circle, rect or ellipse with its attributes. */
 export interface IconShape {
@@ -21,6 +21,7 @@ export interface IconShape {
 /** Every icon name of the kit. */
 export type IconName =
   | 'alert'
+  | 'alignLeft'
   | 'archive'
   | 'arrow'
   | 'back'
@@ -87,6 +88,7 @@ export type IconName =
   | 'menu'
   | 'minus'
   | 'monitor'
+  | 'network'
   | 'moon'
   | 'more'
   | 'package'
@@ -113,6 +115,7 @@ export type IconName =
   | 'shapes'
   | 'shield'
   | 'shieldok'
+  | 'sigma'
   | 'sort'
   | 'square'
   | 'sun'
@@ -159,6 +162,7 @@ export type IconName =
 /** Shapes per drawing. */
 const SHAPES: Record<string, readonly IconShape[]> = {
   alert: [{ t: 'path', d: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z' }, { t: 'path', d: 'M12 9v4M12 17h.01' }],
+  alignLeft: [{ t: 'path', d: 'M4 6h16M4 10h10M4 14h16M4 18h10' }],
   archive: [{ t: 'rect', x: '3', y: '4', width: '18', height: '5', rx: '1' }, { t: 'path', d: 'M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9' }, { t: 'path', d: 'M10 13h4' }],
   arrow: [{ t: 'path', d: 'M5 12h14M13 6l6 6-6 6' }],
   back: [{ t: 'path', d: 'M19 12H5M11 18l-6-6 6-6' }],
@@ -227,6 +231,7 @@ const SHAPES: Record<string, readonly IconShape[]> = {
   monitor: [{ t: 'rect', x: '2', y: '3', width: '20', height: '14', rx: '2' }, { t: 'path', d: 'M8 21h8M12 17v4' }],
   moon: [{ t: 'path', d: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' }],
   more: [{ t: 'circle', cx: '12', cy: '5', r: '1.3' }, { t: 'circle', cx: '12', cy: '12', r: '1.3' }, { t: 'circle', cx: '12', cy: '19', r: '1.3' }],
+  network: [{ t: 'rect', x: '16', y: '16', width: '6', height: '6', rx: '1' }, { t: 'rect', x: '2', y: '16', width: '6', height: '6', rx: '1' }, { t: 'rect', x: '9', y: '2', width: '6', height: '6', rx: '1' }, { t: 'path', d: 'M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8' }],
   package: [{ t: 'path', d: 'M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z' }, { t: 'path', d: 'M12 22V12' }, { t: 'path', d: 'm3.3 7 7.7 4.73a2 2 0 0 0 2 0L20.7 7' }, { t: 'path', d: 'm7.5 4.27 9 5.15' }],
   palette: [{ t: 'circle', cx: '12', cy: '12', r: '9' }, { t: 'circle', cx: '7.5', cy: '10.5', r: '1' }, { t: 'circle', cx: '12', cy: '7.5', r: '1' }, { t: 'circle', cx: '16.5', cy: '10.5', r: '1' }, { t: 'path', d: 'M12 21a3 3 0 0 1 0-6h2a3 3 0 0 0 3-3' }],
   pie: [{ t: 'path', d: 'M21 12A9 9 0 1 1 12 3v9z' }, { t: 'path', d: 'M15 3.5A9 9 0 0 1 20.5 9H15z' }],
@@ -252,6 +257,7 @@ const SHAPES: Record<string, readonly IconShape[]> = {
   // centroid sits on the middle of the box. At full size the centroid was 1.8 units right
   // of and above the middle, and the plane looked raised next to a label.
   send: [{ t: 'path', d: 'M19.5 4.5 9.6 14.4' }, { t: 'path', d: 'M19.5 4.5 13.2 22.5l-3.6-8.1-8.1-3.6z' }],
+  sigma: [{ t: 'path', d: 'M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2' }],
   shapes: [{ t: 'path', d: 'M8.3 10a.7.7 0 0 1-.63-1.08L11.4 3a.7.7 0 0 1 1.2-.04L16.3 8.9a.7.7 0 0 1-.57 1.1z' }, { t: 'rect', x: '3', y: '14', width: '7', height: '7', rx: '1' }, { t: 'circle', cx: '17.5', cy: '17.5', r: '3.5' }],
   shield: [{ t: 'path', d: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z' }],
   shieldok: [{ t: 'path', d: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z' }, { t: 'path', d: 'm9 12 2 2 4-4' }],
@@ -311,6 +317,7 @@ export function iconShapes(name: string): readonly IconShape[] | null {
 /** All icon names, for a gallery or a test. */
 export const ICON_NAMES: readonly IconName[] = [
   'alert',
+  'alignLeft',
   'archive',
   'arrow',
   'back',
@@ -376,6 +383,7 @@ export const ICON_NAMES: readonly IconName[] = [
   'menu',
   'minus',
   'monitor',
+  'network',
   'moon',
   'more',
   'package',
@@ -401,6 +409,7 @@ export const ICON_NAMES: readonly IconName[] = [
   'shapes',
   'shield',
   'shieldok',
+  'sigma',
   'sort',
   'square',
   'sun',

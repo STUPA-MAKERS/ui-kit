@@ -4,6 +4,7 @@ export {
   UI_KIT_FORMAT_LOCALES,
   DefaultUiKitIntl,
   provideUiKit,
+  registerUiKitTexts,
   uiKitIntlFromLang,
 } from './intl';
 export type {
@@ -12,6 +13,20 @@ export type {
   UiKitMessages,
   UiKitOptions,
   UiKitTextKey,
+  UiKitTexts,
+  UiKitCoreTextKey,
+  UiKitActivityTextKey,
+  UiKitBoardTextKey,
+  UiKitCalendarTextKey,
+  UiKitChatTextKey,
+  UiKitFlowEditorTextKey,
+  UiKitFormEditorTextKey,
+  UiKitGraphTextKey,
+  UiKitMeetingTextKey,
+  UiKitPlanTableTextKey,
+  UiKitProtocolTextKey,
+  UiKitUmlTextKey,
+  UiKitVotingTextKey,
   UiLang,
 } from './intl';
 export { UiKitTranslatePipe } from './translate.pipe';

@@ -4,9 +4,12 @@ import {
   DefaultUiKitIntl,
   UI_KIT_FORMAT_LOCALES,
   UI_KIT_INTL,
+  UI_KIT_DEFAULT_MESSAGES,
   provideUiKit,
+  registerUiKitTexts,
   uiKitIntlFromLang,
 } from './intl';
+import { UI_KIT_GRAPH_TEXTS } from '../../../views/graph/src/graph.texts';
 
 describe('UiKitIntl', () => {
   it('maps each language to its format locale (EN is en-GB, not en-US)', () => {
@@ -56,11 +59,33 @@ describe('UiKitIntl', () => {
       readonly lang = signal('en' as const);
     }
     TestBed.configureTestingModule({
-      providers: [
-        provideUiKit({ intl: () => uiKitIntlFromLang(inject(AppLang).lang) }),
-        AppLang,
-      ],
+      providers: [provideUiKit({ intl: () => uiKitIntlFromLang(inject(AppLang).lang) }), AppLang],
     });
     expect(TestBed.inject(UI_KIT_INTL).translate('dialog.close')).toBe('Close');
+  });
+});
+
+describe('view texts §S/framework/texts/002237', () => {
+  const key = Object.keys(UI_KIT_GRAPH_TEXTS.de)[0] as keyof typeof UI_KIT_GRAPH_TEXTS.de;
+
+  it('keeps the texts of a view out of the core catalogue', () => {
+    expect(key in UI_KIT_DEFAULT_MESSAGES.de).toBe(false);
+    expect(Object.keys(UI_KIT_GRAPH_TEXTS.en).sort()).toEqual(
+      Object.keys(UI_KIT_GRAPH_TEXTS.de).sort(),
+    );
+  });
+
+  it('translates the texts of a view once the view registered them', () => {
+    const intl = uiKitIntlFromLang(signal('en' as const));
+    expect(registerUiKitTexts(UI_KIT_GRAPH_TEXTS)).toBe(UI_KIT_GRAPH_TEXTS);
+    expect(intl.translate(key)).toBe(UI_KIT_GRAPH_TEXTS.en[key]);
+  });
+
+  it('lets an override of the app win over a registered text', () => {
+    registerUiKitTexts(UI_KIT_GRAPH_TEXTS);
+    const intl = uiKitIntlFromLang(signal('en' as const), {
+      en: { [key]: 'Own' },
+    });
+    expect(intl.translate(key)).toBe('Own');
   });
 });

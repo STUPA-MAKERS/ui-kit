@@ -19,7 +19,7 @@
       [attr.aria-keyshortcuts]="searchKeys"
       (click)="search.emit()"
     >
-      <span class="rail__ind"><app-icon name="search" [size]="22" /></span>
+      <span class="rail__ind" data-press-surface><app-icon name="search" [size]="22" /></span>
       <span class="rail__label">{{ 'shell.search' | uiKitT }}</span>
     </button>
   }
@@ -33,15 +33,16 @@
         routerLinkActive="is-active"
         ariaCurrentWhenActive="page"
         [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+        [attr.title]="item.railLabel && item.railLabel !== item.label ? item.label : null"
         (isActiveChange)="$event && reveal(entry)"
       >
-        <span class="rail__ind">
+        <span class="rail__ind" data-press-surface>
           <app-icon [name]="item.icon" [size]="22" />
           @if (mark(); as m) {
             <ng-container *ngTemplateOutlet="m; context: { $implicit: item.key, part: 'visual' }" />
           }
         </span>
-        <span class="rail__label">{{ item.label }}</span>
+        <span class="rail__label">{{ item.railLabel ?? item.label }}</span>
         @if (mark(); as m) {
           <ng-container *ngTemplateOutlet="m; context: { $implicit: item.key, part: 'text' }" />
         }
@@ -56,7 +57,7 @@
         [attr.aria-controls]="'rail-group-' + group.key"
         (click)="toggle(group.key, sub)"
       >
-        <span class="rail__ind"><app-icon [name]="group.icon" [size]="22" /></span>
+        <span class="rail__ind" data-press-surface><app-icon [name]="group.icon" [size]="22" /></span>
         <span class="rail__label">{{ group.label }}</span>
         <app-icon class="rail__chev" name="down" [size]="14" />
       </button>
@@ -76,10 +77,11 @@
             routerLinkActive="is-active"
             ariaCurrentWhenActive="page"
             [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            [attr.title]="item.railLabel && item.railLabel !== item.label ? item.label : null"
             (isActiveChange)="$event && activeInGroup(group.key, entry)"
           >
-            <span class="rail__ind"><app-icon [name]="item.icon" [size]="22" /></span>
-            <span class="rail__label">{{ item.label }}</span>
+            <span class="rail__ind" data-press-surface><app-icon [name]="item.icon" [size]="22" /></span>
+            <span class="rail__label">{{ item.railLabel ?? item.label }}</span>
           </a>
         }
       </div>
@@ -97,9 +99,10 @@
       routerLinkActive="is-active"
       ariaCurrentWhenActive="page"
       [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+      [attr.title]="item.railLabel && item.railLabel !== item.label ? item.label : null"
     >
-      <span class="rail__ind"><app-icon [name]="item.icon" [size]="22" /></span>
-      <span class="rail__label">{{ item.label }}</span>
+      <span class="rail__ind" data-press-surface><app-icon [name]="item.icon" [size]="22" /></span>
+      <span class="rail__label">{{ item.railLabel ?? item.label }}</span>
     </a>
   }
 

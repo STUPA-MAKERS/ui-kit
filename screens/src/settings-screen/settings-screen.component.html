@@ -1,0 +1,175 @@
+<section class="sts">
+  <app-page-header [flush]="true" [title]="head().title">
+    @if (dirty()) {
+      <app-button actions variant="text" [disabled]="!!save()?.busy" (click)="discarded.emit()">{{
+        intl.translate('settings.discard')
+      }}</app-button>
+    }
+  </app-page-header>
+
+  @if (notice(); as n) {
+    <app-note [kind]="n.kind" icon="alert" role="alert">{{ n.text }}</app-note>
+  }
+
+  @switch (state().state) {
+    @case ('loading') {
+      @if (skeleton(); as sk) {
+        <app-skeleton [variant]="sk.variant" [count]="sk.count" [label]="intl.translate('loading')" />
+      } @else {
+        <div class="sts__groups" aria-hidden="true">
+          @for (group of stateGroups(); track group.key) {
+            <ng-container
+              *ngTemplateOutlet="block; context: { $implicit: group, body: skeletonOf(group.key) ?? skeletonRows }"
+            />
+          }
+        </div>
+        <span class="sr-only" role="status">{{ intl.translate('loading') }}</span>
+      }
+    }
+    @case ('forbidden') {
+      @if (forbidden()) {
+        <app-note kind="warn" icon="lock" role="alert">{{ forbidden() }}</app-note>
+      }
+    }
+    @case ('error') {
+      @if (state(); as s) {
+        @if (s.state === 'error') {
+          <app-empty-state icon="alert" fill [heading]="s.message" />
+        }
+      }
+    }
+    @case ('ready') {
+      @if (empty(); as e) {
+        @if (!stateGroups().length) {
+          <app-empty-state [icon]="e.icon" fill [heading]="e.heading" />
+        }
+      }
+      <div class="sts__groups">
+        @for (group of stateGroups(); track group.key) {
+          <ng-container *ngTemplateOutlet="block; context: { $implicit: group, body: slotOf(group.key) ?? rows, foot: true }" />
+        }
+      </div>
+    }
+  }
+
+  @for (group of alwaysGroups(); track group.key) {
+    <ng-container *ngTemplateOutlet="block; context: { $implicit: group, body: slotOf(group.key) ?? rows, foot: true }" />
+  }
+
+  @if (dirty()) {
+    <app-fab
+      icon="check"
+      [label]="intl.translate('settings.save')"
+      [loading]="!!save()?.busy"
+      [disabled]="!!save()?.disabled"
+      (activate)="onSave()"
+    />
+  }
+</section>
+
+<ng-template #block let-group let-body="body" let-foot="foot">
+  @if (group.label) {
+    <app-section class="sts__sec" [level]="2" [heading]="group.label">
+      <ng-container *ngTemplateOutlet="footed; context: { $implicit: group, body, foot }" />
+    </app-section>
+  } @else {
+    <ng-container *ngTemplateOutlet="footed; context: { $implicit: group, body, foot }" />
+  }
+</ng-template>
+
+<ng-template #footed let-group let-body="body" let-foot="foot">
+  @if (foot && group.foot) {
+    <div class="sts__footed">
+      <ng-container *ngTemplateOutlet="body; context: { $implicit: group }" />
+      <p class="sts__foot">{{ group.foot }}</p>
+    </div>
+  } @else {
+    <ng-container *ngTemplateOutlet="body; context: { $implicit: group }" />
+  }
+</ng-template>
+
+<ng-template #rows let-group>
+  <div class="rowgroup rowgroup--settings">
+    @for (row of $any(group).rows; track row.key) {
+      @switch (row.control) {
+        @case ('switch') {
+          <app-switch
+            class="sts__row"
+            [checked]="row.value === true"
+            [disabled]="!!row.disabled"
+            [hint]="row.meta ?? ''"
+            (checkedChange)="toggle(row, $event)"
+            >{{ row.label }}</app-switch
+          >
+        }
+        @case ('link') {
+          @if (row.link; as l) {
+            <a
+              class="sts__row sts__line sts__press"
+              [routerLink]="$any(l.commands)"
+              [queryParams]="l.query"
+              [fragment]="l.fragment"
+              [attr.aria-disabled]="row.disabled ? 'true' : null"
+            >
+              <ng-container *ngTemplateOutlet="text; context: { $implicit: row }" />
+              <app-icon class="sts__chevron" name="chevron-right" [size]="18" />
+            </a>
+          }
+        }
+        @case ('value') {
+          <div class="sts__row sts__line">
+            <ng-container *ngTemplateOutlet="text; context: { $implicit: row }" />
+            <span class="sts__value">{{ row.value }}</span>
+          </div>
+        }
+        @case ('action') {
+          <button
+            type="button"
+            class="sts__row sts__line sts__press"
+            [class.sts__danger]="row.action?.kind === 'danger'"
+            [disabled]="!!row.disabled || !!row.action?.disabled"
+            (click)="run(row)"
+          >
+            <ng-container *ngTemplateOutlet="text; context: { $implicit: row }" />
+            @if (row.action?.icon; as icon) {
+              <app-icon class="sts__chevron" [name]="icon" [size]="18" />
+            }
+          </button>
+        }
+      }
+    }
+  </div>
+</ng-template>
+
+<ng-template #text let-row>
+  <span class="sts__text">
+    <span class="sts__label">{{ $any(row).label }}</span>
+    @if ($any(row).meta; as meta) {
+      <span class="sts__meta">{{ meta }}</span>
+    }
+  </span>
+</ng-template>
+
+<ng-template #skeletonRows let-group>
+  <div class="rowgroup rowgroup--settings">
+    @for (row of $any(group).rows; track row.key) {
+      <div class="sts__line">
+        <span class="sts__label">{{ row.label }}</span>
+        @if (row.control === 'switch') {
+          <span class="skel-box sts__skelSwitch skel-in"></span>
+        }
+      </div>
+    }
+  </div>
+</ng-template>
+
+@if (asking(); as a) {
+  <app-confirm-dialog
+    [open]="true"
+    [title]="a.confirm?.title ?? a.label"
+    [body]="a.confirm?.text ?? ''"
+    [confirmLabel]="a.confirm?.confirmLabel ?? a.label"
+    (confirm)="confirmed()"
+    (cancel)="cancelled()"
+  />
+}

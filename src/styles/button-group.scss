@@ -32,15 +32,38 @@
 }
 
 // A group of small buttons (`size="sm"`, inside a list row or a card) is as high as a small button.
-.btn-grp:has(.btn--sm) {
+// A confirm row (`btn-grp--main`: a dialog footer, the actions at the end of a sheet, a popover
+// or an inline form) is not: see below.
+.btn-grp:not(.btn-grp--main):has(.btn--sm) {
   --btn-grp-h: var(--control-height-sm);
 }
-.btn-grp.btn-grp .btn--sm {
+.btn-grp.btn-grp:not(.btn-grp--main) .btn--sm {
   padding: 0 var(--space-3);
   font-size: 0.8125rem;
 }
-.btn-grp.btn-grp .btn--icon.btn--sm {
+.btn-grp.btn-grp:not(.btn-grp--main) .btn--icon.btn--sm {
   width: 40px;
+  padding: 0;
+}
+
+// Every confirm row has buttons of one size, the control height (40px), in every dialog, sheet
+// and popover (app spec 001960). The group sets the height, the padding and the font of its
+// buttons, so a button with `size="sm"` or `size="lg"` in it, a block button and a copy button
+// are exactly as high as the others. The rule weighs more than the size classes of
+// `app-button`, and a page cannot lower it with `--button-height`.
+.btn-grp--main.btn-grp--main {
+  --btn-grp-h: var(--control-height);
+}
+.btn-grp--main.btn-grp--main :is(.btn, .rm__trigger) {
+  --btn-h: var(--control-height);
+  height: var(--control-height);
+  font-size: var(--fs-body);
+}
+.btn-grp--main.btn-grp--main :is(.btn--sm, .btn--lg):not(.btn--icon) {
+  padding: 0 var(--space-4);
+}
+.btn-grp--main.btn-grp--main :is(.btn--sm, .btn--lg).btn--icon {
+  width: 48px;
   padding: 0;
 }
 
@@ -60,8 +83,9 @@
 // follows right after it. So a button between two other controls (a language switch, a
 // search field) is a pill of its own, and a block behind `@if` that renders nothing leaves
 // no gap in the shape. The hosts are the elements that hold a button: `app-button`,
-// `a[appButton]` (`.btn-link`), `app-row-menu` and a segment of the page (`.btn-grp__seg`).
-$-host: ':is(app-button, a.btn-link, app-row-menu, .btn-grp__seg)';
+// `a[appButton]` (`.btn-link`), `app-row-menu`, `app-move-buttons` and a segment of the page
+// (`.btn-grp__seg`).
+$-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__seg)';
 .btn-grp #{$-host} {
   --btn-grp-s: var(--btn-grp-in);
   --btn-grp-e: var(--btn-grp-in);
@@ -73,12 +97,37 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, .btn-grp__seg)';
   --btn-grp-e: var(--btn-grp-out);
 }
 
+// The pair of `app-move-buttons` (a host without a box) joins the group like two buttons: its
+// first button rounds its start only at the start of the group, its last button its end only at
+// the end. The group class is doubled, because the rules above weigh three classes.
+.btn-grp.btn-grp app-move-buttons > app-button:first-child {
+  --btn-grp-s: var(--btn-grp-in);
+}
+.btn-grp.btn-grp app-move-buttons:not(#{$-host} + *) > app-button:first-child {
+  --btn-grp-s: var(--btn-grp-out);
+}
+.btn-grp.btn-grp app-move-buttons > app-button:last-child {
+  --btn-grp-e: var(--btn-grp-in);
+}
+.btn-grp.btn-grp app-move-buttons:not(:has(+ #{$-host})) > app-button:last-child {
+  --btn-grp-e: var(--btn-grp-out);
+}
+
 // A segment that holds a button and a mark on it (a count badge) is an element of the page
 // with the class `btn-grp__seg`. It takes part in the shape like a button, and the button in
 // it takes the radius of the segment.
 .btn-grp .btn-grp__seg.btn-grp__seg > :is(app-button, a.btn-link, app-row-menu) {
   --btn-grp-s: inherit;
   --btn-grp-e: inherit;
+}
+// A segment may hold several buttons (the PDF and "Senden" of the protocol head). They touch
+// like the buttons of the group: only the first takes the start of the segment and only the
+// last its end.
+.btn-grp .btn-grp__seg.btn-grp__seg > :is(app-button, a.btn-link, app-row-menu) + :is(app-button, a.btn-link, app-row-menu) {
+  --btn-grp-s: var(--btn-grp-in);
+}
+.btn-grp .btn-grp__seg.btn-grp__seg > :is(app-button, a.btn-link, app-row-menu):has(+ :is(app-button, a.btn-link, app-row-menu)) {
+  --btn-grp-e: var(--btn-grp-in);
 }
 
 // A page may wrap its head actions in an element of its own (a toolbar with a language switch
@@ -117,7 +166,41 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, .btn-grp__seg)';
   width: 48px;
   padding: 0;
   aspect-ratio: auto;
-  --icon-size: 20px;
+}
+
+// One icon size (18px, 16px in a group of small buttons) and one colour for every button of the group
+// (app spec 002570). A button with only an icon drew its glyph larger (20px) than the
+// leading icon of a button with a label (16px), the trigger of a row menu has its own 19px,
+// and a page can give an icon a `size`. The size of the group therefore goes on the button,
+// which places a leading icon by it (three group classes: the size classes of the button tie
+// with two), and on every icon in it. That one is `!important`, because the `size` of an
+// icon is an inline style on its host.
+.btn-grp {
+  --btn-grp-icon: 18px;
+}
+// A group of small buttons draws its icons at 16px, the leading icon of a small button: an
+// 18px glyph beside the 13px label of a small button looked too large.
+.btn-grp:not(.btn-grp--main):has(.btn--sm) {
+  --btn-grp-icon: 16px;
+}
+.btn-grp.btn-grp.btn-grp :is(.btn, .rm__trigger) {
+  --icon-size: var(--btn-grp-icon);
+}
+.btn-grp.btn-grp :is(.btn, .rm__trigger) app-icon {
+  --icon-size: var(--btn-grp-icon) !important;
+}
+
+// A text button with only an icon is a grey glyph outside a group (`.btn--text.btn--icon`
+// in the button). Its rules carry the attribute of the encapsulation and tie with the
+// rules of the group, so the group names that look here and gives it the colour of the
+// group, also on hover and when it is pressed.
+.btn-grp.btn-grp .btn--text.btn--icon {
+  color: var(--color-on-accent-container);
+}
+@media (hover: hover) {
+  .btn-grp.btn-grp .btn--text.btn--icon:hover:not(:disabled) {
+    color: var(--color-on-accent-container);
+  }
 }
 @media (hover: hover) {
   .btn-grp.btn-grp :is(.btn, .rm__trigger):hover:not(:disabled) {
@@ -164,14 +247,20 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, .btn-grp__seg)';
 }
 
 // Selected: an open menu, an open sheet or a pressed toggle. The accent fill, and the button
-// rounds all four corners.
-.btn-grp.btn-grp :is(.btn[aria-pressed='true'], .btn[aria-expanded='true'], .rm__trigger--on) {
+// rounds all four corners. The group class stands three times, because the pressed icon
+// button of `button.component.scss` (accent text, scoped by Angular) weighs as much as two
+// classes and an attribute, and its accent icon on the accent fill is almost invisible.
+.btn-grp.btn-grp.btn-grp
+  :is(.btn[aria-pressed='true'], .btn[aria-expanded='true'], .rm__trigger--on) {
   border-radius: var(--btn-grp-out);
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
+.btn-grp.btn-grp .btn--text.btn--icon[aria-pressed='true']:not(:disabled) {
+  color: var(--color-on-accent);
+}
 @media (hover: hover) {
-  .btn-grp.btn-grp
+  .btn-grp.btn-grp.btn-grp
     :is(.btn[aria-pressed='true'], .btn[aria-expanded='true'], .rm__trigger--on):hover:not(
       :disabled
     ) {
@@ -247,4 +336,14 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, .btn-grp__seg)';
     outline-offset: -2px !important;
     box-shadow: none !important;
   }
+}
+
+// The back button of a head (`<app-button class="btn-back">`): a circle as high as the group,
+// not the wider pill of an icon button, so every back button has the same circle as the back
+// button of a phone detail bar (`.ld__back`, app spec 002012). Four classes win over the
+// pill of the icon button above.
+.btn-grp.btn-grp.btn-grp .btn-back .btn {
+  width: var(--btn-grp-h);
+  min-width: 0;
+  border-radius: 50%;
 }

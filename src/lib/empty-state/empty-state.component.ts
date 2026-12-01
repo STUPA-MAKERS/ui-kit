@@ -1,12 +1,45 @@
 import {
+  afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
+  ElementRef,
+  inject,
   input,
   numberAttribute,
 } from '@angular/core';
 import { IconComponent, type IconName } from '../icon/icon.component';
+
+/** The nearest box above `el` that scrolls up and down by itself, or null for the page. */
+function scrollBox(el: HTMLElement): HTMLElement | null {
+  const up = el.parentElement;
+  if (!up || up === document.body || up === document.documentElement) return null;
+  const y = getComputedStyle(up).overflowY;
+  return y === 'auto' || y === 'scroll' ? up : scrollBox(up);
+}
+
+/** A length of a computed style in px (0 when it is not set). */
+function px(el: Element, prop: string): number {
+  return parseFloat(getComputedStyle(el).getPropertyValue(prop)) || 0;
+}
+
+/**
+ * The free height below the top of `el`, in px: down to the bottom of the content box of the
+ * box that scrolls it, or, when the page scrolls, down to the bottom of the screen above the
+ * bottom bar and the padding of the main area. Scroll offsets do not change it.
+ */
+function freeHeight(el: HTMLElement): number {
+  const top = el.getBoundingClientRect().top;
+  const box = scrollBox(el);
+  if (box) {
+    const offset = top - box.getBoundingClientRect().top + box.scrollTop;
+    return box.clientHeight - px(box, 'padding-bottom') - offset;
+  }
+  const inset = px(el, '--app-bottom-inset') + px(el, '--main-pad-bottom');
+  return globalThis.innerHeight - inset - (top + globalThis.scrollY);
+}
 
 /**
  * The dots around the face of an empty list: centre, radius, and the periods and delays of
@@ -68,9 +101,10 @@ export type EmptyStateShape =
  * list: a detail pane with nothing open, a missing record (`code`), a page the reader has
  * no access to.
  *
- * Set `fill` when the empty state is the whole page or pane. The host then takes the free
- * height of its flex-column parent and centres in it. Without it, the block keeps its own
- * height, for a card, a tab or a dialog.
+ * Set `fill` when the empty state is the whole page or pane, the content of a tab or of a
+ * side pane. The host then takes the free height of its flex-column parent and centres in it;
+ * in a tab panel or a side pane the kit passes that height down (002650). Without it, the
+ * block keeps its own height, for a card, a section or a dialog.
  */
 @Component({
   selector: 'app-empty-state',
@@ -127,4 +161,33 @@ export class EmptyStateComponent {
   protected readonly face = computed(() => !this.plain());
 
   protected readonly dots = FACE_DOTS;
+
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+
+  protected readonly artKind = computed<'code' | 'plain' | 'face' | null>(() =>
+    this.code()
+      ? 'code'
+      : this.plain()
+      ? 'plain'
+      : this.face()
+      ? 'face'
+      : null,
+  );
+
+  constructor() {
+    // A `fill` state takes at least the free height below its own top and centres in it, so a
+    // page, a pane or a tab with nothing in it shows the state in the middle of the free area,
+    // whatever boxes stand between them (002650, 002405).
+    const measure = (): void => {
+      const el = this.host.nativeElement;
+      if (!this.fill()) {
+        el.style.removeProperty('--es-free');
+        return;
+      }
+      el.style.setProperty('--es-free', `${Math.max(0, Math.floor(freeHeight(el)))}px`);
+    };
+    afterRenderEffect({ read: measure });
+    globalThis.addEventListener?.('resize', measure);
+    inject(DestroyRef).onDestroy(() => globalThis.removeEventListener?.('resize', measure));
+  }
 }

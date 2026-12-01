@@ -17,7 +17,12 @@ import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UI_KIT_INTL } from '../intl/intl';
 import { UiKitTranslatePipe } from '../intl/translate.pipe';
-import { anchorOutOfView, placeBelow, showInTopLayer, watchAnchoredPopover } from '../popover/anchored-popover';
+import {
+  anchorOutOfView,
+  placeBelow,
+  showInTopLayer,
+  watchAnchoredPopover,
+} from '../popover/anchored-popover';
 import { ButtonComponent } from '../button/button.component';
 import { CurrencyInputComponent } from '../currency-input/currency-input.component';
 import { DatepickerComponent } from '../datepicker/datepicker.component';
@@ -25,7 +30,8 @@ import { FocusDialogDirective } from '../focus/focus-dialog.directive';
 import { IconComponent } from '../icon/icon.component';
 import { MEDIA } from '../breakpoints/breakpoints';
 import { mediaQuery } from '../signals/media-query';
-import { SideSheetComponent } from '../side-sheet/side-sheet.component';
+import { LayerSheetComponent } from '../layer-sheet/layer-sheet.component';
+import { SheetBodyDirective } from '../side-sheet/side-sheet.component';
 import { TruncatedDirective } from '../truncated/truncated.directive';
 
 /** What a range chip filters: an amount in `currency` or a date (ISO `YYYY-MM-DD`). */
@@ -68,7 +74,8 @@ export interface RangeValue {
     FormsModule,
     IconComponent,
     NgTemplateOutlet,
-    SideSheetComponent,
+    LayerSheetComponent,
+    SheetBodyDirective,
     UiKitTranslatePipe,
   ],
   templateUrl: './range-chip.component.html',
@@ -89,7 +96,7 @@ export class RangeChipComponent {
   /** "Anwenden" or "Zurücksetzen" set a new range. */
   readonly applied = output<RangeValue>();
 
-  /** A phone shows the sheet, whose buttons have the full size; the popover keeps small ones. */
+  /** A phone shows the sheet, a wide screen the popover. */
   protected readonly phone = mediaQuery(MEDIA.phone);
 
   protected readonly open = signal(false);
@@ -99,7 +106,6 @@ export class RangeChipComponent {
 
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   private readonly pop = viewChild<ElementRef<HTMLElement>>('pop');
-  private readonly layer = viewChild<ElementRef<HTMLElement>>('layer');
   private readonly injector = inject(Injector);
   /** The pending step after the next render (top layer, focus). */
   private rendered: AfterRenderRef | null = null;
@@ -163,9 +169,7 @@ export class RangeChipComponent {
     this.draftTo.set(this.to());
     this.open.set(true);
     if (this.phone()) {
-      // The sheet renders in the next change detection; then it goes to the top layer.
-      // The sheet moves the focus into itself.
-      this.afterRender(() => showInTopLayer(this.layer()?.nativeElement));
+      // The sheet goes to the top layer and moves the focus into itself.
       return;
     }
     this.placeBelow();
@@ -262,7 +266,8 @@ export class RangeChipComponent {
   }
 
   private stopTracking(): void {
-    if (this.frame !== null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(this.frame);
+    if (this.frame !== null && typeof cancelAnimationFrame === 'function')
+      cancelAnimationFrame(this.frame);
     this.frame = null;
   }
 
@@ -297,12 +302,14 @@ export class RangeChipComponent {
     if (top !== pos.top || left !== pos.left) this.position.set({ top, left });
   }
 
-
   private format(value: string): string {
     if (this.kind() === 'amount') {
       const n = Number(value);
       if (!Number.isFinite(n)) return value;
-      return n.toLocaleString(this.i18n.formatLocale(), { style: 'currency', currency: this.currency() });
+      return n.toLocaleString(this.i18n.formatLocale(), {
+        style: 'currency',
+        currency: this.currency(),
+      });
     }
     const [y, m, d] = value.split('-').map(Number);
     if (!y || !m || !d) return value;

@@ -45,7 +45,7 @@
 .dialog__footer {
   @include glass-content;
 }
-.dialog--form {
+.dialog--md {
   max-width: 40rem;
 }
 .dialog--lg {
@@ -113,6 +113,10 @@
   overflow-y: auto;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+}
+/* A pick dialog: the search and the list sit directly under the head and above the footer (app spec 002905). */
+.dialog--tight .dialog__body {
+  padding-block: 0;
 }
 .dialog__footer {
   display: flex;

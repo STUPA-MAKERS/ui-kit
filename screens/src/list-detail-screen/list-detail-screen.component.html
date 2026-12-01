@@ -1,0 +1,273 @@
+<div
+  class="lds"
+  [class.lds--split]="split()"
+  [class.lds--wide]="config().listWidth === 'wide'"
+  [class.lds--fill]="config().listWidth === 'fill'"
+>
+  <app-list-detail
+    [detailOpen]="paneOpen()"
+    [barTitle]="!!config().barTitle"
+    (back)="back()"
+  >
+    <section list class="ld-pane lds__pane" [attr.aria-labelledby]="titleId">
+      <app-page-header [pane]="true" [titleId]="titleId" [title]="head().title">
+        @if (placed().head.length || menu().length || (selection() && !selectInMenu())) {
+          <ng-container ngProjectAs="[actions]">
+            @if (selection() && !selectInMenu()) {
+              <app-button
+                variant="text"
+                [iconOnly]="true"
+                [ariaLabel]="'screen.select' | uiKitT"
+                [ariaPressed]="selecting()"
+                (click)="toggleSelecting()"
+                ><app-icon name="boxok"
+              /></app-button>
+            }
+            @for (a of placed().head; track a.key) {
+              <app-button
+                variant="text"
+                [iconOnly]="true"
+                [ariaLabel]="a.label"
+                [disabled]="!!a.disabled"
+                [loading]="!!a.busy"
+                (click)="run(a)"
+                ><app-icon [name]="a.icon ?? 'plus'"
+              /></app-button>
+            }
+            @if (menu().length) {
+              <app-row-menu
+                [label]="'rowMenu.trigger' | uiKitT"
+                [sections]="menu()"
+                (selected)="run($event)"
+              />
+            }
+          </ng-container>
+        }
+      </app-page-header>
+
+      @if (search() || filters().length || selecting() || scope() || chipsSlot() || toolsSlot()) {
+        <app-sticky-bar class="ld-pane__filters">
+          @if (scope(); as sc) {
+            <div class="lds__chips" role="group" [attr.aria-label]="sc.label">
+              @for (c of sc.chips; track c.key) {
+                <app-filter-select
+                  [label]="c.label"
+                  [icon]="c.icon ?? null"
+                  [options]="c.options"
+                  [value]="c.value"
+                  [text]="c.text ?? null"
+                  [active]="true"
+                  (valueChange)="scopeChange.emit({ key: c.key, value: $event })"
+                />
+              }
+            </div>
+          }
+          @if (search(); as s) {
+            <app-search-pill
+              [size]="width() === 'phone' ? 'md' : 'lg'"
+              [placeholder]="s.placeholder"
+              [label]="s.placeholder"
+              [clearable]="true"
+              [value]="searchText()"
+              (valueChange)="setSearch($event)"
+            />
+          }
+          @if (filters().length || chipsSlot() || toolsSlot() || showReset()) {
+            <div
+              class="lds__chips"
+              [attr.role]="filtersLabel() ? 'group' : null"
+              [attr.aria-label]="filtersLabel()"
+            >
+              @for (f of filters(); track f.key) {
+                @if (f.kind === 'multi') {
+                  <app-filter-select
+                    [label]="f.label"
+                    [options]="f.options ?? []"
+                    [multiple]="true"
+                    [values]="filterValues(f)"
+                    (valuesChange)="setFilter(f, $event)"
+                    filled
+                  />
+                } @else {
+                  <app-filter-select
+                    [label]="f.label"
+                    [options]="f.options ?? []"
+                    [value]="filterValue(f)"
+                    (valueChange)="setFilter(f, $event)"
+                    filled
+                  />
+                }
+              }
+              @if (chipsSlot(); as chips) {
+                <ng-container [ngTemplateOutlet]="chips.template" />
+              }
+              @if (showReset()) {
+                <app-button variant="text" size="sm" (click)="reset()">{{
+                  'screen.reset' | uiKitT
+                }}</app-button>
+              }
+              @if (toolsSlot(); as tools) {
+                <span class="lds__tools"><ng-container [ngTemplateOutlet]="tools.template" /></span>
+              }
+            </div>
+          }
+          @if (selecting()) {
+            <app-selection-bar
+              inline
+              [count]="selectedCount()"
+              [allSelected]="allSelected()"
+              [clearLabel]="'screen.selectStop' | uiKitT"
+              (selectAll)="toggleAll($event)"
+              (cleared)="stopSelecting()"
+            >
+              @for (a of selection()?.actions ?? []; track a.key) {
+                <app-button
+                  variant="text"
+                  [iconOnly]="true"
+                  [ariaLabel]="a.label"
+                  [disabled]="!selectedCount() || !!a.disabled"
+                  [loading]="!!a.busy"
+                  (click)="runSelected(a)"
+                  ><app-icon [name]="a.icon ?? 'check'"
+                /></app-button>
+              }
+            </app-selection-bar>
+          }
+        </app-sticky-bar>
+      }
+
+      @if (bodySlot(); as body) {
+        <div class="lds__body"><ng-container [ngTemplateOutlet]="body.template" /></div>
+      } @else {
+      <div class="lds__scroll">
+        @if (listHeadSlot(); as h) {
+          <ng-container [ngTemplateOutlet]="h.template" />
+        }
+        @switch (rows().state) {
+          @case ('loading') {
+            @if (groups().length) {
+              <ng-container [ngTemplateOutlet]="list" />
+            } @else {
+              <app-skeleton
+                variant="items"
+                [count]="skeletonRows"
+                [grouped]="!split()"
+                [label]="'loading' | uiKitT"
+              />
+            }
+          }
+          @case ('empty') {
+            @if (rows(); as r) {
+              @if (r.state === 'empty') {
+                <app-empty-state [icon]="r.icon" [heading]="r.heading" />
+              }
+            }
+          }
+          @case ('error') {
+            @if (rows(); as r) {
+              @if (r.state === 'error') {
+                <app-empty-state icon="alert" [heading]="r.message" />
+              }
+            }
+          }
+          @default {
+            <ng-container [ngTemplateOutlet]="list" />
+          }
+        }
+      </div>
+      }
+
+      @for (a of placed().fab; track a.key) {
+        <app-fab
+          [label]="a.label"
+          [icon]="a.icon ?? 'plus'"
+          [contained]="split()"
+          [disabled]="!!a.disabled"
+          [loading]="!!a.busy"
+          (activate)="run(a)"
+        />
+      }
+    </section>
+
+    <div detail class="lds__detail"><router-outlet /></div>
+  </app-list-detail>
+</div>
+
+<ng-template #list>
+  @for (group of groups(); track group.key) {
+    <app-list-group [label]="group.label || null" [tone]="group.tone ?? 'accent'">
+      <div class="lds__rows" [class.rowgroup]="!split()" role="list">
+        @for (row of group.rows; track row.id) {
+          <app-list-item
+            role="listitem"
+            [title]="row.title"
+            [sub]="row.status && !rowSlot() ? null : (row.meta?.join(' · ') ?? null)"
+            [link]="!selecting() && row.link ? $any(row.link.commands) : null"
+            [href]="!selecting() ? (row.href ?? null) : null"
+            [code]="row.code === 'meta' ? 'sub' : (row.code ?? null)"
+            linkQueryParamsHandling="preserve"
+            [selected]="!selecting() && row.id === selectedId()"
+            [checked]="selecting() && isSelected(row)"
+            appLongPress
+            [appLongPressOff]="!canSelect(row)"
+            (appLongPress)="pressRow(row)"
+            (activate)="activateRow(row)"
+          >
+            @if (selecting() && canSelect(row)) {
+              <app-checkbox
+                lead
+                [ngModel]="isSelected(row)"
+                (ngModelChange)="toggleRow(row, $event)"
+                ><span class="sr-only">{{
+                  'screen.selectRow' | uiKitT: { title: row.title }
+                }}</span></app-checkbox
+              >
+            }
+            @if (rowSlot(); as slot) {
+              <span sub class="lds__slot"
+                ><ng-container
+                  [ngTemplateOutlet]="slot.template"
+                  [ngTemplateOutletContext]="{ $implicit: row }"
+              /></span>
+            }
+            @if (!selecting() && leadPerson(row); as person) {
+              <app-avatar lead [name]="person.name" size="sm" [decorative]="true" />
+            }
+            @if (!selecting() && !row.avatar && row.icon) {
+              <app-icon lead [name]="row.icon" />
+            }
+            @if (!rowSlot() && row.href && !row.status && !row.trailing) {
+              <app-icon trail name="ext" [size]="16" />
+            }
+            @if (!rowSlot() && row.status; as st) {
+              <span sub
+                ><app-meta-line
+                  ><app-status-text [kind]="st.kind">{{ st.label }}</app-status-text>
+                  @for (part of row.meta ?? []; track $index) {
+                    <span [class.mono]="row.code === 'meta'">{{ part }}</span>
+                  }
+                </app-meta-line></span
+              >
+            }
+            @if (!rowSlot() && row.trailing) {
+              <span trail class="lds__trailing mono num">{{ row.trailing }}</span>
+            }
+            @if (!selecting() && row.actions?.length) {
+              <app-row-menu
+                menu
+                [sections]="rowMenu(row)"
+                [label]="('rowMenu.trigger' | uiKitT) + ': ' + row.title"
+                (selected)="runRow(row, $event)"
+              />
+            }
+          </app-list-item>
+        }
+      </div>
+    </app-list-group>
+  }
+  @if (rows().state === 'ready' && $any(rows()).more) {
+    <div class="lds__more">
+      <app-button variant="outlined" (click)="more.emit()">{{ 'screen.more' | uiKitT }}</app-button>
+    </div>
+  }
+</ng-template>

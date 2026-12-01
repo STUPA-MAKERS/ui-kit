@@ -272,9 +272,11 @@ describe('motion and list pane partials', () => {
     for (const name of ['pop-in', 'pop-out', 'rise-in', 'fade-in', 'fade-out', 'expand-in', 'expand-out']) {
       expect(motion).toContain(`.motion-${name} {`);
     }
-    for (const kind of ['section', 'push', 'pop']) {
+    for (const kind of ['push', 'pop']) {
       expect(motion).toContain(`:root[data-motion='${kind}']::view-transition-new(root)`);
     }
+    // A switch of section has no transition (app spec 002162).
+    expect(motion).not.toContain("data-motion='section'");
     expect(motion).toContain(':root[data-motion] .frame__rail {');
     expect(motion).toContain(':root[data-motion] .bb {');
   });
@@ -284,16 +286,6 @@ describe('motion and list pane partials', () => {
     expect(motion).toMatch(/::view-transition-old\(rail\),\n::view-transition-old\(bottom-bar\) \{\n {2}display: none;/);
     expect(motion).toMatch(/::view-transition-new\(rail\),[^{]*\{\n {2}animation: none;/);
     expect(motion).toMatch(/:root\[data-motion\] \.frame__rail \{\n {2}background: var\(--color-bg\);/);
-  });
-
-  it('keeps the bottom bar opaque while the page moves: no backdrop, no see-through', () => {
-    expect(read('motion.scss')).not.toContain('::view-transition-group(bottom-bar) {');
-    const bar = block(
-      read('../../shell/src/bottom-bar/bottom-bar.component.scss'),
-      ':host-context([data-motion]) .bb::before {',
-    );
-    expect(bar).toContain('backdrop-filter: none;');
-    expect(bar).toMatch(/color-mix\(in srgb, var\(--color-surface-3\) var\(--glass-tint, 60%\), var\(--color-bg\)\)/);
   });
 
   it('times every motion with the tokens, never a literal duration', () => {
@@ -326,6 +318,22 @@ describe('motion and list pane partials', () => {
       const value = new RegExp(`${rule}: [^;]+;`);
       expect(title.match(value)?.[0]).toBe(item.match(value)?.[0]);
     }
+  });
+
+  it('keeps the switch of a settings row with a choice at the end edge on a narrow row', () => {
+    const rowgroup = read('rowgroup.scss');
+    const row = block(rowgroup, '.rowgroup__setting {');
+    expect(row).toMatch(/display: grid;/);
+    expect(row).toMatch(/grid-template-columns: minmax\(0, 1fr\) auto auto;/);
+    expect(row).toMatch(/container-type: inline-size;/);
+    const toggle = block(rowgroup, '.rowgroup__setting > app-switch {');
+    expect(toggle).toMatch(/grid-row: 1;/);
+    expect(toggle).toMatch(/grid-column: 3;/);
+    const narrow = rowgroup.slice(rowgroup.indexOf('@container (max-width: 32rem) {'));
+    expect(narrow).toMatch(
+      /\.rowgroup__setting > :not\(\.rowgroup__label, app-switch\) \{[^}]*grid-row: 2;[^}]*grid-column: 1 \/ 3;/,
+    );
+    expect(narrow).not.toMatch(/app-switch \{[^}]*grid-row: 2/);
   });
 });
 
@@ -364,7 +372,92 @@ describe('StickyBarCut', () => {
 
   it('draws round inner corners below the bar, not a fade', () => {
     expect(scss).not.toMatch(/linear-gradient\(to bottom, var\(--stb-bg/);
-    expect(scss).toMatch(/:host::after \{[^}]*radial-gradient\(\s*circle at 100% 100%/);
-    expect(scss).toMatch(/:host::after \{[^}]*radial-gradient\(\s*circle at 0 100%/);
+    expect(scss).toMatch(/:host::after \{[^}]*@include bar-corners\(/);
+    const corners = block(read('_frosted.scss'), '@mixin bar-corners($radius, $color) {');
+    expect(corners).toMatch(/radial-gradient\(\s*circle at 100% 100%/);
+    expect(corners).toMatch(/radial-gradient\(circle at 0 100%/);
+  });
+});
+
+/**
+ * Bars and heads that content scrolls under are solid (app 002010): no blur, no tint, no
+ * shadow. They keep the colour they sit on, also scrolled. Only a floating
+ * box (`frosted-pop`) keeps the glass.
+ */
+describe('SolidBars', () => {
+  const BARS = [
+    '../../shell/src/bottom-bar/bottom-bar.component.scss',
+    '../lib/sticky-bar/sticky-bar.component.scss',
+    '../lib/list-detail/list-detail-bar.component.scss',
+    '../lib/list-group/list-group.component.scss',
+    '../lib/tab-pager/tab-pager.component.scss',
+    'list-detail.scss',
+  ];
+
+  it('has no glass, no fade of glass and no shadow in a bar', () => {
+    for (const path of BARS) {
+      const scss = read(path);
+      expect(scss).not.toMatch(/backdrop-filter/);
+      expect(scss).not.toMatch(/frosted\(|frosted-rest|glass-corners|glass-top-fade/);
+      expect(scss).not.toMatch(/box-shadow: var\(--shadow/);
+      expect(scss).toMatch(/@include bar\(/);
+    }
+  });
+
+  it('keeps the colour of a scrolled bar and ends it in a hairline, white in very high contrast', () => {
+    const mixin = block(read('_frosted.scss'), '@mixin bar($color, $scrolled: false) {');
+    expect(mixin).toMatch(/background: var\(--bar-scrolled, #\{\$color\}\);\s*box-shadow: var\(--bar-edge, inset 0 calc\(-1 \* var\(--border-width\)\) 0 var\(--color-border\)\);/);
+    expect(mixin).not.toMatch(/--color-bar/);
+    for (const path of BARS.slice(1)) expect(read(path)).toMatch(/\$scrolled: true/);
+  });
+
+  it('defines the bar colour per theme as surface 3', () => {
+    const tokens = read('tokens.scss');
+    expect(tokens).toContain('--color-bar: var(--c-light-c3);');
+    expect(tokens).toContain('--color-bar: var(--c-dark-c3);');
+  });
+});
+
+/**
+ * A head is opaque in every state, also before the script notes the scroll (002420). The
+ * browser check of the app (`e2e/07-opaque-heads.spec.ts`) reads the computed colours.
+ */
+describe('OpaqueBeforeScript', () => {
+  const HEADS = [
+    '../lib/sticky-bar/sticky-bar.component.scss',
+    '../lib/list-detail/list-detail-bar.component.scss',
+    '../lib/list-group/list-group.component.scss',
+    '../lib/tab-pager/tab-pager.component.scss',
+    '../../shell/src/bottom-bar/bottom-bar.component.scss',
+  ];
+
+  it('gives no state that the script sets a transparent background', () => {
+    for (const path of HEADS) {
+      const scss = read(path);
+      const states = scss.match(/[^{};/]*(--stuck|--scrolled|--under|--condensed)[^{};]*\{[^}]*\}/g) ?? [];
+      for (const rule of states) expect(rule).not.toMatch(/background(-color)?:\s*transparent/);
+    }
+  });
+
+  it('keeps the phone search bar solid at rest, with the page header above it', () => {
+    const bar = read('../lib/sticky-bar/sticky-bar.component.scss');
+    const phone = block(bar, '@include bp.phone {');
+    expect(phone).toMatch(/:host \{[^}]*@include bar\(var\(--stb-bg, var\(--color-bg\)\)\);\s*\}/);
+    expect(phone).not.toMatch(/background: transparent/);
+    expect(bar).toContain('z-index: calc(var(--z-sticky) - 2);');
+    expect(read('../lib/list-group/list-group.component.scss')).toContain('z-index: calc(var(--z-sticky) - 3);');
+    expect(read('base.scss')).toMatch(
+      /app-page-header:has\(\+ app-sticky-bar:not\(\.stb--off\)\) \{\s*position: relative;\s*z-index: calc\(var\(--z-sticky\) - 1\);/,
+    );
+  });
+
+  it('passes the free height of a tab panel or a side pane down to a `fill` empty state (002650)', () => {
+    const ld = read('list-detail.scss');
+    const panel = block(ld, ":is([role='tabpanel'], .ss__body):not([hidden]):has(app-empty-state.es-host--fill) {");
+    expect(panel).toMatch(/display: flex;/);
+    expect(panel).toMatch(/flex-direction: column;/);
+    const between = block(ld, ":is([role='tabpanel'], .ss__body) :not([hidden]):has(app-empty-state.es-host--fill) {");
+    expect(between).toMatch(/flex: 1 0 auto;/);
+    expect(between).toMatch(/flex-direction: column;/);
   });
 });

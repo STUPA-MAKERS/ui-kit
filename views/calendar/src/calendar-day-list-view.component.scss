@@ -1,0 +1,34 @@
+@use '../../../src/styles/list-pane' as lp;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+/* `fill`: the view is at least as high as its pane and grows in a flex column, so the empty
+   state centres in the free height (002650). */
+:host(.cal-day--fill) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-height: 100%;
+}
+.cal__lead {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+.cal__sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.cal__rows {
+  @include lp.stack;
+}
+// The row lies on surface 2, so the lead icon takes surface 3 to stand out.
+.cal__rowIcon {
+  background: var(--color-surface-3);
+}

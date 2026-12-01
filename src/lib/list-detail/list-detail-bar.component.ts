@@ -11,6 +11,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { frameReader } from '../util/frame-read';
+import { StuckHeads } from '../sticky-bar/stuck-heads';
 import { NgTemplateOutlet } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { UiKitTranslatePipe } from '../intl/translate.pipe';
@@ -45,12 +47,15 @@ import { ListDetailNav } from './list-detail-nav';
     class: 'ld__bar',
     '[class.ld__bar--condensed]': 'nav.condensed() || title() !== null || nav.task() !== null',
     '[class.ld__bar--under]': 'under()',
+    '[class.ld__bar--covered]': 'heads.tabBar()',
   },
   templateUrl: './list-detail-bar.component.html',
   styleUrl: './list-detail-bar.component.scss',
 })
 export class ListDetailBarComponent {
   protected readonly nav = inject(ListDetailNav);
+  /** A tab line sticks right under the bar (`ld__bar--covered`, `base.scss`). */
+  protected readonly heads = inject(StuckHeads);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly backButton = viewChild<ElementRef<HTMLButtonElement>>('backButton');
 
@@ -69,27 +74,31 @@ export class ListDetailBarComponent {
 
   /**
    * The page or a panel around the bar has scrolled, so content runs under the bar: only
-   * then is the bar glass (`ld__bar--under`). At rest the glass would blur the content
-   * below the bar into it.
+   * then does the bar end in a hairline at its foot (`ld__bar--under`).
+   * It keeps the page colour in every state. `<html>` carries `data-ld-bar-under` meanwhile,
+   * so a head below the bar (the format bar of the TOP sheet) takes the scrolled look without
+   * a `:has()` at the page root (app spec 002406).
    */
   protected readonly under = signal(false);
 
   constructor() {
     this.nav.barBottom = () => this.host.getBoundingClientRect().bottom;
-    let frame = 0;
-    const check = () => {
-      frame = 0;
-      this.under.set(scrolledAround(this.host));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check);
-    };
+    // With the other reads of the frame, before their writes (app spec 002161).
+    const check = frameReader(
+      () => scrolledAround(this.host),
+      (under) => {
+        this.under.set(under);
+        markUnder(under);
+      },
+    );
+    const onScroll = (): void => check.schedule();
     window.addEventListener('scroll', onScroll, { capture: true, passive: true });
-    frame = requestAnimationFrame(check);
+    check.schedule();
     inject(DestroyRef).onDestroy(() => {
       this.nav.barBottom = () => 0;
+      markUnder(false);
       window.removeEventListener('scroll', onScroll, { capture: true });
-      if (frame) cancelAnimationFrame(frame);
+      check.cancel();
     });
   }
 
@@ -97,6 +106,11 @@ export class ListDetailBarComponent {
   focus(): void {
     this.backButton()?.nativeElement.focus();
   }
+}
+
+/** Set or remove `data-ld-bar-under` on `<html>`. */
+function markUnder(under: boolean): void {
+  document.documentElement.toggleAttribute('data-ld-bar-under', under);
 }
 
 /** The document or an element around `el` has scrolled away from its top. */

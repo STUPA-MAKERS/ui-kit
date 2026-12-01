@@ -5,6 +5,7 @@ const angular = require('@angular-eslint/eslint-plugin');
 const angularTemplate = require('@angular-eslint/eslint-plugin-template');
 const templateParser = require('@angular-eslint/template-parser');
 const functionalPlugin = require('eslint-plugin-functional');
+const { a11yTemplateRules } = require('./eslint-a11y.cjs');
 
 const functional = functionalPlugin.default ?? functionalPlugin;
 
@@ -17,7 +18,7 @@ module.exports = tseslint.config(
     extends: [eslint.configs.recommended, ...tseslint.configs.recommended],
     plugins: { '@angular-eslint': angular },
     languageOptions: {
-      parserOptions: { project: ['tsconfig.lib.json', 'tsconfig.spec.json'] },
+      parserOptions: { project: ['tsconfig.lib.json', 'tsconfig.spec.json', 'showcase/tsconfig.app.json'] },
     },
     rules: {
       '@angular-eslint/directive-selector': [
@@ -42,6 +43,8 @@ module.exports = tseslint.config(
       'markdown-editor/**/*.ts',
       'markdown-view/**/*.ts',
       'pwa/**/*.ts',
+      'screens/**/*.ts',
+      'views/**/*.ts',
     ],
     ignores: ['**/*.spec.ts', 'testing/**'],
     plugins: { functional },
@@ -68,20 +71,44 @@ module.exports = tseslint.config(
     rules: {
       '@angular-eslint/template/eqeqeq': 'error',
       '@angular-eslint/template/banana-in-box': 'error',
-      // § NF/accessibility/conformance/000492: every accessibility rule as an error.
-      // angular-eslint 22 no longer ships the config inside the plugin, so the rules of its
-      // accessibility config are listed here.
-      '@angular-eslint/template/alt-text': 'error',
-      '@angular-eslint/template/click-events-have-key-events': 'error',
-      '@angular-eslint/template/elements-content': 'error',
-      '@angular-eslint/template/interactive-supports-focus': 'error',
-      '@angular-eslint/template/label-has-associated-control': 'error',
-      '@angular-eslint/template/mouse-events-have-key-events': 'error',
-      '@angular-eslint/template/no-autofocus': 'error',
-      '@angular-eslint/template/no-distracting-elements': 'error',
-      '@angular-eslint/template/role-has-required-aria': 'error',
-      '@angular-eslint/template/table-scope': 'error',
-      '@angular-eslint/template/valid-aria': 'error',
+      // §NF/accessibility/conformance/000492: the accessibility preset of the kit.
+      ...a11yTemplateRules,
+    },
+  },
+  // §S/framework/packages/002215: an entry point imports only the layers below it.
+  ...[
+    { files: ['src/**/*.ts'], banned: ['@stupa-makers/ui-kit/*'] },
+    {
+      files: ['markdown-view/**/*.ts', 'markdown-editor/**/*.ts', 'pwa/**/*.ts'],
+      banned: ['@stupa-makers/ui-kit/shell', '@stupa-makers/ui-kit/screens', '@stupa-makers/ui-kit/views/*'],
+    },
+    { files: ['shell/**/*.ts'], banned: ['@stupa-makers/ui-kit/screens', '@stupa-makers/ui-kit/views/*'] },
+    { files: ['screens/**/*.ts'], banned: ['@stupa-makers/ui-kit/shell', '@stupa-makers/ui-kit/views/*'] },
+    { files: ['views/**/*.ts'], banned: ['@stupa-makers/ui-kit/shell', '@stupa-makers/ui-kit/views/*'] },
+  ].map(({ files, banned }) => ({
+    files,
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: banned, message: 'An entry point imports only the layers below it (002215).' },
+            { group: ['**/testing/**', '**/testing'], message: 'Only a test imports /testing (002215).' },
+            { group: ['../../*/src/*', '../../../*/src/*'], message: 'Import another entry point by its package name (002215).' },
+          ],
+        },
+      ],
+    },
+  })),
+  // The showcase app is not part of the package, so its selectors carry its own prefix (002209).
+  {
+    files: ['showcase/**/*.ts'],
+    rules: {
+      '@angular-eslint/component-selector': [
+        'error',
+        { type: 'element', prefix: 'sc', style: 'kebab-case' },
+      ],
     },
   },
 );

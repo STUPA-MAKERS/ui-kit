@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  afterRenderEffect,
   ElementRef,
   type OnDestroy,
   ViewEncapsulation,
@@ -13,6 +14,8 @@ import {
   viewChild,
 } from '@angular/core';
 import {
+  ButtonComponent,
+  ButtonGroupComponent,
   IconComponent,
   RowMenuComponent,
   UiKitTranslatePipe,
@@ -20,6 +23,9 @@ import {
   type RowMenuSection,
   type UiKitTextKey,
   UI_KIT_INTL,
+  placeBelow,
+  showInTopLayer,
+  watchAnchoredPopover,
 } from '@stupa-makers/ui-kit';
 import { Editor } from '@tiptap/core';
 import type { EditorView } from '@tiptap/pm/view';
@@ -28,7 +34,7 @@ import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from 'tiptap-markdown';
 import { AutoBlackout } from './auto-blackout.extension';
 import { Blackout, BlackoutBlock, inBlackoutBlock } from './blackout.extension';
-import type { KnownName } from './known-names';
+import type { KnownName } from '@stupa-makers/ui-kit';
 import { TimeNote } from './time-note.extension';
 import {
   DOCUMENT_UPLOAD_TYPES,
@@ -47,12 +53,21 @@ import {
   isMediaImageSrc,
   stripForeignImages,
 } from './media.extension';
+import {
+  SELECTION_TOOLS,
+  type SelectionBarPlace,
+  measureSelectionBar,
+} from './selection-bar';
+import { SlashMenu, type SlashCommand } from './slash-menu';
 import { type TableControls, appendToTable, measureTableControls } from './table-controls';
 import {
   VoteCallout,
   type VoteCalloutResolver,
   type VoteCalloutView,
 } from './vote-callout.extension';
+
+/** How often the open slash menu reads the place of the caret again. */
+const SLASH_FOLLOW_MS = 100;
 
 // A formula with an error shows the source in red instead of failing the render.
 const KATEX_OPTIONS = { throwOnError: false };
@@ -189,6 +204,11 @@ function setAttr(el: HTMLElement, name: string, value: string | null): void {
  * edge of its row, each with a menu (insert before, insert after, delete), a bar below
  * the table that adds a row, a bar at its end that adds a column, and the table menu
  * above that bar (delete the table).
+ *
+ * With `selectionBar`, a text selection shows a small format bar (`selection-bar.ts`):
+ * Fett, Kursiv and Schwärzung below the selection, or above it at the bottom of the
+ * visible area. The bar waits while a pointer drags the selection. Alt+F10 moves the
+ * focus into the bar, the arrow keys move between its buttons, Esc hides it.
  */
 @Component({
   selector: 'app-markdown-editor',
@@ -198,7 +218,7 @@ function setAttr(el: HTMLElement, name: string, value: string | null): void {
   // scope attribute never reaches them. Every rule is prefixed with `.mde__host` or
   // the element name instead.
   encapsulation: ViewEncapsulation.None,
-  imports: [IconComponent, RowMenuComponent, UiKitTranslatePipe],
+  imports: [ButtonComponent, ButtonGroupComponent, IconComponent, RowMenuComponent, UiKitTranslatePipe],
   // The controls of a table are placed against the editor element.
   host: {
     '(focusin)': 'focusWithin.set(true)',
@@ -255,8 +275,21 @@ export class MarkdownEditorComponent implements OnDestroy {
    * each typed character, so a list that loads later takes effect. `null` turns it off.
    */
   readonly knownNames = input<(() => readonly KnownName[]) | null>(null);
+  /**
+   * The commands of the slash menu (§002769). A typed `/` at the start of a word shows
+   * them at the cursor, and a run emits `slashCommand`. Without commands `/` is plain text.
+   */
+  readonly slashCommands = input<readonly SlashCommand[]>([]);
+  /**
+   * Show the format bar at a text selection (app specs 002780-002783): Fett, Kursiv and
+   * Schwärzung below the selection, above it at the bottom of the visible area. Alt+F10
+   * moves the focus into the bar, Esc hides it.
+   */
+  readonly selectionBar = input<boolean>(false);
   /** A click, Enter or Space on the badge of an embedded PDF. */
   readonly documentOpen = output<MarkdownDocumentRef>();
+  /** The person ran a slash command. The cursor stays where the slash text was. */
+  readonly slashCommand = output<string>();
 
   /** Emittiert das serialisierte Markdown bei jeder Änderung. */
   readonly valueChange = output<string>();
@@ -282,6 +315,44 @@ export class MarkdownEditorComponent implements OnDestroy {
     this.editable() && this.focusWithin() ? this.tablePlace() : null,
   );
 
+  /** Where the format bar of the selection goes; `null` without a text selection. */
+  private readonly selectionPlace = signal<SelectionBarPlace | null>(null);
+  /** A pointer drags a selection: the bar waits for the release (002782). */
+  private readonly pointerDown = signal(false);
+  /** Esc hid the bar; a new selection shows it again. */
+  private readonly barDismissed = signal(false);
+  /** The selection the bar was last placed for, to see a new selection. */
+  private lastSelection = '';
+  /** The size of the bar as it rendered last, for the flip and the clamp. */
+  private barSize = { width: 136, height: 48 };
+  /** The format bar of the selection, while it shows. */
+  protected readonly selectionBarPlace = computed(() =>
+    this.selectionBar() &&
+    this.editable() &&
+    this.focusWithin() &&
+    !this.pointerDown() &&
+    !this.barDismissed()
+      ? this.selectionPlace()
+      : null,
+  );
+  protected readonly selectionTools = SELECTION_TOOLS;
+  private readonly selectionBarEl = viewChild<ElementRef<HTMLElement>>('selectionBar');
+
+  /** The slash menu (§002769): its state follows the transactions of the editor. */
+  protected readonly slash = new SlashMenu(
+    () => this.slashCommands(),
+    (id) => this.slashCommand.emit(id),
+  );
+  /** The slash menu, while it shows. */
+  protected readonly slashMenu = computed(() =>
+    this.editable() && this.focusWithin() ? this.slash.state() : null,
+  );
+  /** The ID of the list box, one per editor on the page. */
+  protected readonly slashId = `mde-slash-${Math.random().toString(36).slice(2, 10)}`;
+  /** Counts the scrolls and resizes while the slash menu is open. */
+  private readonly slashScrolled = signal(0);
+  private readonly slashList = viewChild<ElementRef<HTMLElement>>('slashList');
+
   private readonly intl = inject(UI_KIT_INTL);
   protected readonly columnMenu = computed(() => this.menuOf(COLUMN_ITEMS));
   protected readonly rowMenu = computed(() => this.menuOf(ROW_ITEMS));
@@ -300,8 +371,34 @@ export class MarkdownEditorComponent implements OnDestroy {
   constructor() {
     // A wide table scrolls sideways in its wrapper. A scroll does not bubble, so the
     // listener catches it on the way down.
-    const onScroll = (): void => this.placeTableControls();
+    const onScroll = (): void => {
+      this.placeTableControls();
+      this.placeSelectionBar();
+    };
     this.frame.nativeElement.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    // The bar of a selection shows when the pointer that drags the selection is released,
+    // also outside the editor.
+    const doc = this.frame.nativeElement.ownerDocument;
+    doc.addEventListener('pointerup', this.onPointerUp, { passive: true });
+    doc.addEventListener('pointercancel', this.onPointerUp, { passive: true });
+    // The buttons of the bar are not in the Tab order (002783): Alt+F10 reaches them. The
+    // size of the rendered bar corrects its place at the edges.
+    afterRenderEffect(() => {
+      const bar = this.selectionBarEl()?.nativeElement;
+      if (!bar) return;
+      bar.querySelectorAll('button').forEach((button) => (button.tabIndex = -1));
+      const size = { width: bar.offsetWidth, height: bar.offsetHeight };
+      if (size.width === this.barSize.width && size.height === this.barSize.height) return;
+      this.barSize = size;
+      this.placeSelectionBar();
+    });
+    // A press outside the slash menu closes it, and a scroll places it at the caret again.
+    watchAnchoredPopover({
+      isOpen: () => this.slash.state() !== null,
+      inside: () => [this.slashList()?.nativeElement],
+      close: () => this.slash.close(),
+      follow: () => this.slashScrolled.update((n) => n + 1),
+    });
     // Editor lazy aufbauen, sobald das Host-Element existiert, und auf
     // docKey/disabled reagieren.
     effect(() => {
@@ -358,6 +455,14 @@ export class MarkdownEditorComponent implements OnDestroy {
           editorProps: {
             transformPastedHTML: (html) => stripForeignImages(html),
             handlePaste: (_view, event) => this.onPasteFiles(event),
+            handleKeyDown: (view, event) =>
+              this.slash.onKeyDown(view, event) || this.onSelectionKey(event),
+            handleDOMEvents: {
+              pointerdown: (_view, event) => {
+                if (event.button === 0) this.pointerDown.set(true);
+                return false;
+              },
+            },
             handleDrop: (view, event, _slice, moved) => this.onDropFiles(view, event, moved),
           },
           content: this.value(),
@@ -366,13 +471,19 @@ export class MarkdownEditorComponent implements OnDestroy {
             if (this.emitting) return;
             this.valueChange.emit(this.toMarkdown(editor));
           },
-          onTransaction: ({ editor }) => this.readFormats(editor),
+          onTransaction: ({ editor, transaction }) => {
+            this.readFormats(editor);
+            this.slash.onTransaction(editor.view, transaction);
+          },
         });
         this.loadedKey = key;
         this.editable.set(!disabled);
         this.ensureTrailingLine();
         if (typeof ResizeObserver !== 'undefined') {
-          this.resize = new ResizeObserver(() => this.placeTableControls());
+          this.resize = new ResizeObserver(() => {
+            this.placeTableControls();
+            this.placeSelectionBar();
+          });
           this.resize.observe(this.editor.view.dom);
         }
         return;
@@ -408,6 +519,44 @@ export class MarkdownEditorComponent implements OnDestroy {
   }
 
   /**
+   * The slash menu goes into the top layer and below the caret, or above it when it does
+   * not fit below. It runs after the render, so the place follows the height of the list,
+   * and again after a scroll: the editor scrolls the caret into view after a key press.
+   */
+  private readonly slashPlace = afterRenderEffect((onCleanup) => {
+    this.slashScrolled();
+    const menu = this.slashMenu();
+    const el = this.slashList()?.nativeElement;
+    const view = this.editor?.view;
+    const dom = view?.dom;
+    if (dom) {
+      setAttr(dom, 'aria-controls', menu ? this.slashId : null);
+      setAttr(dom, 'aria-activedescendant', menu ? `${this.slashId}-${menu.active}` : null);
+    }
+    if (!menu || !el || !view) return;
+    showInTopLayer(el);
+    const place = (): void => {
+      const { left, top, bottom } = view.coordsAtPos(menu.from);
+      const at = placeBelow({ left, right: left, top, bottom } as DOMRect, el.getBoundingClientRect(), {
+        gap: 6,
+      });
+      el.style.setProperty('left', `${at.left}px`);
+      el.style.setProperty('top', `${at.top}px`);
+    };
+    place();
+    // The text can move without a scroll or a resize, for example when a line above it
+    // changes its height, so the menu follows the caret while it is open.
+    const timer = setInterval(place, SLASH_FOLLOW_MS);
+    onCleanup(() => clearInterval(timer));
+  });
+
+  /** Run the command of a pressed row of the slash menu. */
+  protected runSlash(id: string): void {
+    const view = this.editor?.view;
+    if (view) this.slash.pick(view, id);
+  }
+
+  /**
    * A card reads the resolver when it renders. A new resolver (for example after a vote
    * closed) renders the cards on screen again; the document does not change.
    */
@@ -422,9 +571,17 @@ export class MarkdownEditorComponent implements OnDestroy {
    * read-only editor does nothing.
    */
   toggleFormat(format: MarkdownFormat): void {
+    this.runFormat(format, true);
+  }
+
+  /**
+   * Switch a format; `focus` moves the focus to the text first. A button of the format
+   * bar keeps the focus where it is, so a keyboard user stays in the bar (002783).
+   */
+  private runFormat(format: MarkdownFormat, focus: boolean): void {
     const editor = this.editor;
     if (!editor || !editor.isEditable) return;
-    const chain = editor.chain().focus();
+    const chain = focus ? editor.chain().focus() : editor.chain();
     switch (format) {
       case 'heading':
         chain.toggleHeading({ level: 2 }).run();
@@ -545,6 +702,93 @@ export class MarkdownEditorComponent implements OnDestroy {
     const next = event.relatedTarget as Node | null;
     if (next && this.frame.nativeElement.contains(next)) return;
     this.focusWithin.set(false);
+    this.pointerDown.set(false);
+    this.slash.close();
+  }
+
+  /** A button of the format bar: switch its format on the selection (002781). */
+  protected onSelectionTool(format: MarkdownFormat): void {
+    this.runFormat(format, false);
+  }
+
+  /**
+   * Keys in the text for the format bar (002783): Esc hides the bar, Alt+F10 moves the
+   * focus to its first button.
+   */
+  private onSelectionKey(event: KeyboardEvent): boolean {
+    if (!this.selectionBarPlace()) return false;
+    if (event.key === 'Escape') {
+      this.barDismissed.set(true);
+      return true;
+    }
+    if (event.key === 'F10' && event.altKey) {
+      this.selectionButtons()[0]?.focus();
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Keys in the format bar (002783): the arrow keys, Home and End move the focus between
+   * the buttons, Esc hides the bar and returns to the text with the same selection.
+   */
+  protected onSelectionBarKey(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.editor?.commands.focus();
+      this.barDismissed.set(true);
+      return;
+    }
+    const buttons = this.selectionButtons();
+    const at = buttons.indexOf(event.target as HTMLButtonElement);
+    const n = buttons.length;
+    const moves: Record<string, number> = {
+      ArrowRight: (at + 1) % n,
+      ArrowDown: (at + 1) % n,
+      ArrowLeft: (at - 1 + n) % n,
+      ArrowUp: (at - 1 + n) % n,
+      Home: 0,
+      End: n - 1,
+    };
+    const next = moves[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    buttons[next]?.focus();
+  }
+
+  /** The buttons of the format bar, in their order. */
+  private selectionButtons(): HTMLButtonElement[] {
+    const bar = this.selectionBarEl()?.nativeElement;
+    return bar ? Array.from(bar.querySelectorAll('button')) : [];
+  }
+
+  /** The pointer that dragged a selection is released: the bar may show. */
+  private readonly onPointerUp = (): void => {
+    if (!this.pointerDown()) return;
+    this.pointerDown.set(false);
+    this.placeSelectionBar();
+  };
+
+  /** Measure where the format bar of the selection goes (002782). */
+  private placeSelectionBar(): void {
+    const editor = this.editor;
+    if (!editor || !this.selectionBar()) {
+      if (this.selectionPlace()) this.selectionPlace.set(null);
+      return;
+    }
+    const { from, to } = editor.state.selection;
+    const key = `${from}:${to}`;
+    if (key !== this.lastSelection) {
+      this.lastSelection = key;
+      if (this.barDismissed()) this.barDismissed.set(false);
+    }
+    const next = measureSelectionBar(editor, this.frame.nativeElement, this.barSize);
+    const prev = this.selectionPlace();
+    if (prev === next) return;
+    if (prev && next && prev.left === next.left && prev.top === next.top && prev.above === next.above) {
+      return;
+    }
+    this.selectionPlace.set(next);
   }
 
   /** Measure where the controls of the table at the cursor go. */
@@ -705,6 +949,7 @@ export class MarkdownEditorComponent implements OnDestroy {
   /** Read the formats at the cursor into `activeFormats`. */
   private readFormats(editor: Editor): void {
     this.placeTableControls();
+    this.placeSelectionBar();
     const inTable = editor.isActive('table');
     if (inTable !== this.inTable()) this.inTable.set(inTable);
     const next = new Set(
@@ -735,6 +980,9 @@ export class MarkdownEditorComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    const doc = this.frame.nativeElement.ownerDocument;
+    doc.removeEventListener('pointerup', this.onPointerUp);
+    doc.removeEventListener('pointercancel', this.onPointerUp);
     this.resize?.disconnect();
     this.resize = null;
     this.editor?.destroy();

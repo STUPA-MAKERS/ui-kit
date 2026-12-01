@@ -10,11 +10,14 @@ import {
   inject,
   input,
   output,
+  effect,
   signal,
+  untracked,
 } from '@angular/core';
 import { MEDIA } from '../breakpoints/breakpoints';
 import { ButtonComponent } from '../button/button.component';
 import { IconComponent, type IconName } from '../icon/icon.component';
+import { reducedMotion } from '../motion/motion';
 import { mediaQuery } from '../signals/media-query';
 import { FabGroupComponent } from './fab-group.component';
 
@@ -31,6 +34,27 @@ export const FAB_LINK = new InjectionToken<FabLink>('FAB_LINK');
 
 /** How far (px) a scroll area must be down before a phone fab folds. */
 export const FAB_FOLD_SCROLL_PX = 8;
+
+/** The side of a folded fab: a square. */
+const FAB_FOLDED_PX = 56;
+
+/** The size of an unfolded fab, read while it is unfolded. */
+interface FabGeometry {
+  readonly width: number;
+  /** The padding before the icon. */
+  readonly padStart: number;
+  /** The padding before the icon that centres it in the folded square. */
+  readonly foldedPadStart: number;
+  readonly duration: number;
+  readonly easing: string;
+}
+
+/** A CSS time such as `200ms` or `0.2s` in milliseconds. */
+function cssMs(value: string): number {
+  const v = parseFloat(value);
+  if (Number.isNaN(v)) return 0;
+  return value.trim().endsWith('ms') ? v : v * 1000;
+}
 
 /** How long a fab shown again waits for the leaving sheet of its form to drop the focus. */
 const FAB_FOCUS_WAIT_MS = 1000;
@@ -66,8 +90,8 @@ export class FabFocusReturn {
  *   padding of a sheet, so the button clears its round corner, and `--pane-foot-gap`
  *   replaces the gutter below it.
  * - `contained`: absolute at the bottom end of the nearest positioned ancestor, for a list
- *   pane beside a detail pane (`.ld-pane` is positioned). A glass column reaches down to the
- *   bottom edge of the screen, so the button adds its `--ld-pane-drop` to the gap below it.
+ *   pane beside a detail pane (`.ld-pane` is positioned). A list column with a head over
+ *   its rows reaches down to the bottom edge of the screen, so the button adds its `--ld-pane-drop` to the gap below it.
  *
  * The button floats over the content, so the end of what scrolls below it keeps room for
  * it: a list pane pads its end by `calc(56px + var(--space-6))` (see `frame` of
@@ -80,6 +104,17 @@ export class FabFocusReturn {
  * shrinks to a 56px square with its icon in `--motion-base` and gets the label back at the
  * top. Any scroll area that scrolls vertically counts, so a list pane folds it too; a row
  * that scrolls only sideways does not. The label stays the accessible name.
+ *
+ * The fold runs between two measured sizes (app spec 002407): the width of the button goes
+ * from the measured width to 56px and the padding before the icon to the one that centres
+ * it, so the icon stays at the start edge and the label is cut at the end edge
+ * (`fab--folding` clips it) while it fades. The fabs before it in a group follow the edge
+ * in the layout. Every frame is the real layout of the button, so the end of the
+ * animation is the folded state (`fab--folded`) pixel for pixel and nothing jumps. A clip or
+ * a slide on the compositor next to a size on the main thread would run out of step on a
+ * phone that is busy with the scroll. The unfold runs the other way. A change of direction
+ * while the fold runs turns the animation round. With reduced motion, before the first
+ * measure, or without the Web Animations API the size changes at once.
  *
  * `iconOnly` makes it the round 56px icon button; the label is then its accessible name
  * and its title. `tone="neutral"` gives it the surface of a secondary action, for example
@@ -107,7 +142,6 @@ export class FabFocusReturn {
     '[class.fab--contained]': 'contained()',
     '[class.fab--grouped]': 'grouped',
     '[class.fab--neutral]': "tone() === 'neutral'",
-    '[class.fab--folded]': 'folded()',
   },
   template: `<app-button
     variant="fab"
@@ -153,8 +187,16 @@ export class FabComponent {
 
   private readonly back = inject(FabFocusReturn);
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  /** The fold state that the fab goes to, or is in. */
+  private foldTarget = false;
+  /** The running fold or unfold, all with the same timing. */
+  private anims: Animation[] = [];
+  /** The size of the unfolded fab, from a `ResizeObserver` (app spec 002161). */
+  private geometry: FabGeometry | null = null;
+
   constructor() {
-    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const host = this.host;
     const doc = host.ownerDocument;
     const take = (): void => {
       if (!doc.activeElement || doc.activeElement === doc.body) host.querySelector('button')?.focus();
@@ -184,11 +226,92 @@ export class FabComponent {
       this.scrolled.set(area.scrollTop > FAB_FOLD_SCROLL_PX);
     };
     doc.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    effect(() => {
+      const folded = this.folded();
+      untracked(() => this.fold(folded));
+    });
+    const sizes =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver((entries) => entries.forEach((e) => this.measure(e.target as HTMLElement)));
+    afterNextRender({
+      read: () => {
+        const button = host.querySelector('button');
+        if (button) sizes?.observe(button);
+      },
+    });
     inject(DestroyRef).onDestroy(() => {
+      sizes?.disconnect();
+      this.stopFold();
       doc.removeEventListener('scroll', onScroll, { capture: true });
       host.removeEventListener('focusin', clear);
       stopWaiting();
     });
+  }
+
+  /** Read the size of the unfolded fab; a folded one keeps the last size. */
+  private measure(button: HTMLElement): void {
+    const host = this.host.classList;
+    if (host.contains('fab--folded') || host.contains('fab--folding')) return;
+    const icon = button.querySelector('app-icon');
+    if (!icon) return;
+    const style = getComputedStyle(button);
+    const tokens = getComputedStyle(this.host);
+    const border = parseFloat(style.borderLeftWidth) || 0;
+    this.geometry = {
+      width: button.getBoundingClientRect().width,
+      padStart: parseFloat(style.paddingLeft) || 0,
+      foldedPadStart: (FAB_FOLDED_PX - icon.getBoundingClientRect().width) / 2 - border,
+      duration: cssMs(tokens.getPropertyValue('--motion-base')),
+      easing: tokens.getPropertyValue('--ease-standard').trim() || 'ease',
+    };
+  }
+
+  /** Go to the folded (`true`) or the unfolded state, with the animation of app spec 002407. */
+  private fold(folded: boolean): void {
+    if (folded === this.foldTarget) return;
+    this.foldTarget = folded;
+    if (this.anims.length) {
+      this.anims.forEach((anim) => anim.reverse());
+      return;
+    }
+    const button = this.host.querySelector<HTMLElement>('button');
+    const label = button?.querySelector<HTMLElement>('.fab__label');
+    const g = this.geometry;
+    const animate = !!button && !!label && !!g && g.width > FAB_FOLDED_PX && g.duration > 0;
+    if (!animate || typeof button.animate !== 'function' || reducedMotion()) {
+      this.host.classList.toggle('fab--folded', folded);
+      return;
+    }
+    // Unfold: the full size comes back first, the animation starts from the folded size.
+    this.host.classList.remove('fab--folded');
+    this.host.classList.add('fab--folding');
+    const timing: KeyframeAnimationOptions = { duration: g.duration, easing: g.easing, fill: 'both' };
+    const anims = [
+      button.animate(
+        [
+          { width: `${g.width}px`, paddingLeft: `${g.padStart}px` },
+          { width: `${FAB_FOLDED_PX}px`, paddingLeft: `${g.foldedPadStart}px` },
+        ],
+        timing,
+      ),
+      label.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], timing),
+    ];
+    if (!folded) anims.forEach((anim) => anim.reverse());
+    anims[0].addEventListener('finish', () => this.settleFold());
+    this.anims = anims;
+  }
+
+  /** The fold has ended: the fab takes the size it shows, and the animations go. */
+  private settleFold(): void {
+    this.host.classList.toggle('fab--folded', this.foldTarget);
+    this.stopFold();
+  }
+
+  private stopFold(): void {
+    this.host.classList.remove('fab--folding');
+    this.anims.forEach((anim) => anim.cancel());
+    this.anims = [];
   }
 
   protected onClick(): void {

@@ -12,6 +12,7 @@ export type {
   MarkdownImageUploader,
   MarkdownTableCommand,
 } from './markdown-editor.component';
+export type { SlashCommand } from './slash-menu';
 export { IMAGE_UPLOAD_TYPES, MEDIA_IMAGE_PATH, isMediaImageSrc } from './media.extension';
 export type { VoteCalloutInfo, VoteCalloutResolver } from './vote-callout.extension';
 export { normalTime, timeNoteLine } from './time-note.extension';
@@ -22,5 +23,5 @@ export {
   isMediaDocumentSrc,
 } from './document.extension';
 export type { MarkdownDocumentRef } from './document.extension';
-export { MASK, matchKnownName } from './known-names';
-export type { KnownName, NameMatch } from './known-names';
+export { MASK, matchKnownName } from '@stupa-makers/ui-kit';
+export type { KnownName, NameMatch } from '@stupa-makers/ui-kit';

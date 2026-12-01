@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { StuckHeads } from '../sticky-bar/stuck-heads';
 
 let nextId = 0;
 
@@ -55,14 +56,14 @@ export class ListGroupComponent {
 
   /**
    * The head sticks over its rows (on a phone below a sticky search bar): it has moved
-   * down from the top of its group. Only then is it glass with a fade below it
-   * (`lg__head--stuck`); at rest the glass would blur the first row into the head.
+   * down from the top of its group. Only then is it solid in the colour
+   * of the page (`lg__head--stuck`), and it ends in a hairline at its foot.
    */
   protected readonly stuck = signal(false);
   /**
    * The stuck head sits right under the sticky search bar and is not pushed away by the
-   * end of its group. Only then does its glass reach up behind the bar
-   * (`lg__head--under`), so bar and head are one glass surface without a seam between them.
+   * end of its group. Only then does the head of a list column hide its
+   * own round corners (`lg__head--under`), so only the lowest head has them.
    */
   protected readonly under = signal(false);
 
@@ -70,19 +71,25 @@ export class ListGroupComponent {
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const heads = inject(StuckHeads);
     let frame = 0;
+    const setStuck = (stuck: boolean): void => {
+      if (stuck === this.stuck()) return;
+      this.stuck.set(stuck);
+      heads.group(stuck);
+    };
     const check = () => {
       frame = 0;
       const head = this.head()?.nativeElement;
       if (!head) {
-        this.stuck.set(false);
+        setStuck(false);
         this.under.set(false);
         return;
       }
       const own = head.getBoundingClientRect();
       const group = host.getBoundingClientRect();
       const stuck = own.top - group.top > 0.5;
-      this.stuck.set(stuck);
+      setStuck(stuck);
       // At the end of its group the next group pushes the head up: its foot is then at
       // the foot of the group, and it no longer sits right under the bar.
       this.under.set(stuck && group.bottom - own.bottom > 0.5);
@@ -94,6 +101,7 @@ export class ListGroupComponent {
     inject(DestroyRef).onDestroy(() => {
       window.removeEventListener('scroll', onScroll, { capture: true });
       if (frame) cancelAnimationFrame(frame);
+      setStuck(false);
     });
   }
 }

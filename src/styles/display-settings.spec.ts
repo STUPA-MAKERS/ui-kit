@@ -332,27 +332,22 @@ describe('veryHighContrast (§000605)', () => {
     expect(rules).not.toMatch(/\.rowgroup::after/);
   });
 
-  it('keeps the head of a list column a solid black layer over its rows, with a white line while rows are under it', () => {
-    const head = rules.match(/\n {2}\.ld-pane--glass::before \{([^}]*)\}/)?.[1] ?? '';
-    expect(head).toMatch(/height: var\(--ld-pane-top\) !important;/);
-    expect(head).toMatch(/background: var\(--vh-bg\) !important;/);
-    expect(head).toMatch(/backdrop-filter: none !important;/);
-    expect(head).toMatch(/mask-image: none !important;/);
-    expect(head).not.toMatch(/display: none/);
-    expect(rules).toMatch(/\.ld-pane--glass\.ld-pane--scrolled::before \{[^}]*border-bottom: var\(--vh-edge\);/);
+  it('ends a scrolled bar in the white edge, with every surface black (002010)', () => {
+    expect(block).toMatch(/--color-bar: var\(--vh-bg\);/);
+    expect(block).toMatch(/--bar-edge: inset 0 -2px 0 var\(--vh-fg\);/);
   });
 
   /** On a wide screen the rows lie in a frame with the white edge below the head (app 000527). */
   it('frames the rows of a list column on a wide screen', () => {
     expect(rules).toMatch(
-      /\.ld-pane--glass > \.ld-pane__rows\.ld-pane__rows\.ld-pane__rows\.ld-pane__rows \{[^}]*border: var\(--vh-edge\) !important;\s*border-radius: var\(--radius-xl\);/,
+      /\.ld-pane--head > \.ld-pane__rows\.ld-pane__rows\.ld-pane__rows\.ld-pane__rows \{[^}]*border: var\(--vh-edge\) !important;\s*border-radius: var\(--radius-xl\);/,
     );
   });
 
   /** The column drops to the screen edge; the frame ends the gutter above it, round. */
   it('ends the frame of the rows above the bottom edge of the screen', () => {
     expect(rules).toMatch(
-      /\.ld-pane--glass > \.ld-pane__rows\.ld-pane__rows\.ld-pane__rows\.ld-pane__rows \{[^}]*margin-bottom: var\(--ld-pane-drop, 0px\) !important;/,
+      /\.ld-pane--head > \.ld-pane__rows\.ld-pane__rows\.ld-pane__rows\.ld-pane__rows \{[^}]*margin-bottom: var\(--ld-pane-drop, 0px\) !important;/,
     );
   });
 
@@ -450,7 +445,6 @@ describe('everyControlShowsYellow (§000614)', () => {
 describe('chosenIsYellowFill (§000615)', () => {
   const CHOICES: readonly (readonly [string, string])[] = [
     ['.seg__opt', '.seg__opt--on'],
-    ["[role='tablist'] [role='tab']", "[role='tablist'] [role='tab'][aria-selected='true']"],
     ['.chip', '.chip.on'],
     ['.rm__trigger', '.rm__trigger--on'],
     [".btn[aria-pressed='false']", ".btn[aria-pressed='true']"],
@@ -469,6 +463,36 @@ describe('chosenIsYellowFill (§000615)', () => {
     expect(fields).not.toMatch(/\.chip\.on \{/);
     expect(fields).not.toMatch(/\[role='tab'\]/);
     expect(fields).not.toMatch(/\[aria-pressed='true'\]:has/);
+  });
+});
+
+describe('veryHighTabBar (§001980)', () => {
+  it('gives each tab yellow text without an edge or a fill', () => {
+    expect(controlRule('.tabs__tab')).toContain('@include vh.text;');
+    const choice = CONTROLS.slice(CONTROLS.indexOf('  .seg__opt,'), CONTROLS.indexOf('@include vh.fill;'));
+    expect(choice).not.toMatch(/tab/);
+  });
+
+  it('marks the open tab with a 4 px yellow bar and bold text, not with colour only', () => {
+    const open = controlRule('.tabs__tab.tabs__tab--on');
+    expect(open).toMatch(/linear-gradient\(var\(--vh-hi\), var\(--vh-hi\)\) bottom \/ 100% 4px no-repeat !important;/);
+    expect(open).toMatch(/font-weight: var\(--fw-bold\);/);
+    expect(open).not.toMatch(/box-shadow|outline/);
+  });
+
+  it('draws the focus ring above the bar, so the ring and the bar both show', () => {
+    expect(controlRule('.tabs .tabs__tab:focus-visible')).toMatch(/box-shadow: none !important;/);
+    const ring = controlRule('.tabs .tabs__tab:focus-visible::before');
+    expect(ring).toMatch(/inset: 4px 2px 8px;/);
+    expect(ring).toMatch(/box-shadow: inset 0 0 0 3px var\(--vh-hi\);/);
+  });
+
+  it('lets the ink of a paged tab bar draw the bar, so it moves with the swipe', () => {
+    expect(controlRule('.tp__bar .tabs__tab.tabs__tab--on')).toMatch(/background: transparent !important;/);
+    const ink = controlRule('.tp__ink');
+    expect(ink).toMatch(/height: 4px;/);
+    expect(ink).toMatch(/background: var\(--vh-hi\);/);
+    expect(ink).not.toMatch(/display: none/);
   });
 });
 
@@ -530,9 +554,31 @@ describe('switchOffEdgeOnFill (§000620)', () => {
   });
 
   it('gives the switch a yellow thumb when off and a black thumb when on', () => {
+    // The switch is the M3 switch (002293): its off handle takes the edge colour (yellow under
+    // the very high contrast) and its on handle the tick colour (black under the fields).
     const sw = readFileSync(join(STYLES, '../lib/switch/switch.component.scss'), 'utf8');
-    expect(sw).toMatch(/\.sw__thumb \{\s*background: #ffff00;/);
-    expect(sw).toMatch(/\.sw__track--on \.sw__thumb \{\s*background: #000000;/);
+    expect(sw).toMatch(/--mat-slide-toggle-unselected-handle-color: var\(--check-edge,/);
+    expect(sw).toMatch(/--mat-slide-toggle-selected-handle-color: var\(--check-mark,/);
+    expect(DISPLAY).toMatch(/--check-mark: #000000;/);
+  });
+});
+
+describe('disabledSwitchShowsState (§003020)', () => {
+  const sw = readFileSync(join(STYLES, '../lib/switch/switch.component.scss'), 'utf8');
+  const veryHigh = sw.slice(sw.indexOf('@include d.host-on(veryHigh)'));
+  const token = (css: string, name: string) =>
+    new RegExp(`--mat-slide-toggle-${name}:([^;]+);`).exec(css)?.[1].replace(/\s+/g, ' ').trim();
+
+  it('a disabled switch keeps the colours of its state, faded to half', () => {
+    expect(token(sw, 'disabled-selected-track-color')).toContain('var(--check-on, var(--color-accent)) 50%');
+    expect(token(sw, 'disabled-unselected-track-color')).toContain('var(--check-bg, var(--color-surface-4)) 50%');
+    expect(token(sw, 'disabled-selected-handle-color')).toBe('var(--check-mark, var(--color-on-accent))');
+  });
+
+  it('in very high contrast a disabled switch that is on differs from one that is off', () => {
+    expect(token(veryHigh, 'disabled-selected-track-color')).toBe('#ffffff');
+    expect(token(veryHigh, 'disabled-selected-handle-color')).toBe('#000000');
+    expect(token(veryHigh, 'disabled-unselected-track-color')).toBe('#000000');
   });
 });
 
