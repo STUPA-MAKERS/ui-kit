@@ -1,0 +1,35 @@
+<label class="pr" [class.pr--on]="checked()" [class.pr--off]="disabled()">
+  <input
+    class="pr__radio"
+    type="radio"
+    [name]="name()"
+    [value]="value()"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    (change)="chosen.emit()"
+  />
+  @if (principalId() !== undefined) {
+    <app-avatar
+      class="pr__avatar"
+      size="sm"
+      [name]="label()"
+      [principalId]="principalId()"
+      [decorative]="true"
+    />
+  }
+  <span class="pr__text">
+    <span
+      class="pr__title ell"
+      [appTruncated]="label()"
+      #cut="appTruncated"
+      [attr.title]="cut.truncated() ? label() : null"
+      >{{ label() }}</span
+    >
+    @if (sub()) {
+      <span class="pr__sub ell">{{ sub() }}</span>
+    }
+  </span>
+  @if (checked()) {
+    <app-icon class="pr__check" name="check" [size]="18" />
+  }
+</label>
