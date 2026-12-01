@@ -2,7 +2,7 @@
 id: "003238"
 title: The hits of a search field open over the dialog
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
