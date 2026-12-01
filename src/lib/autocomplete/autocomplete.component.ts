@@ -2,18 +2,34 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   TemplateRef,
+  afterRenderEffect,
   computed,
   contentChild,
   effect,
+  inject,
   input,
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
+import {
+  type FieldListPlace,
+  anchorOutOfView,
+  placeAtField,
+  showInTopLayer,
+  watchAnchoredPopover,
+} from '../popover/anchored-popover';
 
 let nextId = 0;
+
+/** Space between the field and its hits. */
+const GAP = 4;
+/** The tallest the list of hits gets (14rem). */
+const MAX_HEIGHT = 224;
 
 /**
  * A search field with its hits in a list below it (a combobox), in the filled box of the
@@ -30,6 +46,10 @@ let nextId = 0;
  * (`<ng-template let-o>…</ng-template>`). After a choice, `picked` is the text of the
  * choice: the field shows it with an × button that unlinks it.
  *
+ * The hits open in the top layer at the field (003238), so a dialog or a scroll box
+ * around the field does not clip them. They follow the field on a scroll and close on a
+ * press outside.
+ *
  * Keyboard: ArrowDown and ArrowUp move through the hits, Enter takes the active hit,
  * Escape closes the list until the next input. A row is also a button for a click.
  *
@@ -45,6 +65,8 @@ let nextId = 0;
   styleUrl: './autocomplete.component.scss',
 })
 export class AutocompleteComponent<T> {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   readonly inputId = input.required<string>();
   readonly label = input.required<string>();
   readonly name = input('');
@@ -75,7 +97,25 @@ export class AutocompleteComponent<T> {
     () => this.open() && !this.dismissed() && this.options().length > 0,
   );
 
+  protected readonly spot = signal<FieldListPlace | null>(null);
+  private readonly box = viewChild<ElementRef<HTMLElement>>('box');
+  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
+
   constructor() {
+    watchAnchoredPopover({
+      isOpen: () => this.shown(),
+      inside: () => [this.host.nativeElement],
+      ownScroll: () => this.list()?.nativeElement,
+      close: () => this.dismiss(),
+      follow: () => this.place(),
+    });
+    afterRenderEffect(() => {
+      this.options();
+      const list = this.list()?.nativeElement;
+      if (!list) return;
+      showInTopLayer(list);
+      this.place();
+    });
     // New hits: no active row until the arrow keys pick one.
     effect(() => {
       this.options();
@@ -98,8 +138,7 @@ export class AutocompleteComponent<T> {
       if (!this.shown()) return;
       event.preventDefault();
       event.stopPropagation();
-      this.dismissed.set(true);
-      this.active.set(-1);
+      this.dismiss();
       return;
     }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -121,6 +160,24 @@ export class AutocompleteComponent<T> {
   protected pick(option: T): void {
     this.active.set(-1);
     this.choose.emit(option);
+  }
+
+  private dismiss(): void {
+    this.dismissed.set(true);
+    this.active.set(-1);
+  }
+
+  /** Under the field box, as wide as it, above it when the room below is too small. */
+  private place(): void {
+    const list = this.list()?.nativeElement;
+    const box = this.box()?.nativeElement;
+    if (!list || !box) return;
+    const rect = box.getBoundingClientRect();
+    if (anchorOutOfView(rect)) {
+      this.dismiss();
+      return;
+    }
+    this.spot.set(placeAtField(rect, list.scrollHeight, { gap: GAP, maxHeight: MAX_HEIGHT }));
   }
 
   private reveal(): void {
