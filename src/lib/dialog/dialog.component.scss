@@ -118,6 +118,10 @@
 .dialog--tight .dialog__body {
   padding-block: 0;
 }
+/* Without a footer the body is the last part: it keeps the space of the footer below it (spec 003239). */
+.dialog--tight .dialog__body:last-child {
+  padding-bottom: var(--space-5);
+}
 .dialog__footer {
   display: flex;
   flex-wrap: wrap;
@@ -180,6 +184,9 @@
   }
   .dialog__body {
     padding: var(--space-4) var(--space-4);
+  }
+  .dialog--tight .dialog__body:last-child {
+    padding-bottom: var(--space-4);
   }
   .dialog__footer {
     padding: var(--space-4);
