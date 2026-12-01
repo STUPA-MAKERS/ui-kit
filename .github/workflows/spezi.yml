@@ -3,7 +3,7 @@ name: spezi
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [development]
 
 permissions:
   contents: read
@@ -16,4 +16,4 @@ jobs:
         with:
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
-      - run: nix run github:frederikbeimgraben/spezi/e0555b13460bb7f452abb1e41c72803a230ff811 -- check
+      - run: nix run github:frederikbeimgraben/spezi/2cec518aaf8e0ba5839438d9779da485d7866089 -- check
