@@ -12,5 +12,4 @@ scope:
 
 # Work lists follow the Anträge pattern
 
-Buchungen, Rechnungen and Aufgaben must use the list and detail pattern of Anträge. The account
-area must use the two-pane frame of Verwaltung.
+Buchungen, Rechnungen and Aufgaben must use the list and detail pattern of Anträge. The account area must use the two-pane frame of Verwaltung.

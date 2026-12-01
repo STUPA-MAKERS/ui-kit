@@ -17,7 +17,7 @@ import { ColumnsComponent } from './columns.component';
 })
 class Host {}
 
-// §S/framework/screens/002797
+// (spec 002797)
 describe('ColumnsComponent', () => {
   it('puts each slot in its column', async () => {
     const view = await render(Host);

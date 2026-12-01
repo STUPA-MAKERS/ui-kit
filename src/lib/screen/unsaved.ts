@@ -5,7 +5,7 @@ import type { CanDeactivateFn } from '@angular/router';
 export type LeaveAsk = () => Promise<boolean>;
 
 /**
- * The screens with unsaved changes (§S/framework/screens/002242). A form screen holds a place
+ * The screens with unsaved changes (spec 002242). A form screen holds a place
  * while it has changes, and the route guard `leaveUnsaved` asks through it before a
  * navigation leaves the page. The window asks too (`beforeunload`).
  */

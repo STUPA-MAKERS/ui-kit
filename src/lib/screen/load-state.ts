@@ -1,7 +1,7 @@
 import { type Signal, computed } from '@angular/core';
 import type { IconName } from '../icon/icon.component';
 
-/** The state of a screen or a view. §S/framework/types/002234 */
+/** The state of a screen or a view. (spec 002234) */
 export type LoadState<T> =
   | { readonly state: 'loading'; readonly previous?: T }
   | { readonly state: 'ready'; readonly data: T; readonly more?: boolean }
@@ -32,7 +32,7 @@ const emptyArray = (data: unknown): boolean => Array.isArray(data) && data.lengt
 
 /**
  * Turns an Angular resource (or anything with the same signals) into a `LoadState` signal.
- * §S/framework/state/002220
+ * (spec 002220)
  */
 export function toLoadState<T>(source: LoadSource<T>, options: LoadStateOptions<T>): Signal<LoadState<T>> {
   const isEmpty = options.isEmpty ?? emptyArray;

@@ -12,5 +12,4 @@ scope:
 
 # A leading icon is centred on the end cap
 
-The centre of a leading icon in a pill button must be on the centre of the left end cap. The
-ui-kit `app-button` sets this once for all sizes.
+The centre of a leading icon in a pill button must be on the centre of the left end cap. The ui-kit `app-button` sets this once for all sizes.

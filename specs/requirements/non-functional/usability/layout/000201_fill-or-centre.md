@@ -12,5 +12,4 @@ scope:
 
 # Content fills its width or is centred
 
-A content block must fill the width of its container or must be centred in it. It must not
-leave an empty space on the right only.
+A content block must fill the width of its container or must be centred in it. It must not leave an empty space on the right only.

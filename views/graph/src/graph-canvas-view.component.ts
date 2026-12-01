@@ -53,7 +53,7 @@ export interface CanvasNode {
   readonly title: string;
   /** The accessible name: the kind and the title. */
   readonly name: string;
-  /** An element that the person does not read (spec 001422). */
+  /** An element that the person does not read. */
   readonly muted: boolean;
   /** The neighbours of the node as text for a screen reader (spec 001428); empty without one. */
   readonly near: string;
@@ -100,7 +100,7 @@ const ARROWS: Readonly<Record<string, Direction>> = {
 };
 
 /**
- * The drawing of the graph (specs 001426-001430), a copy of the canvas of the app graph page
+ * The drawing of the graph (spec 001426, 001427, 001428, 001429, 001430), a copy of the canvas of the app graph page
  * (S/framework/views/002270): the nodes as buttons over the lines.
  *
  * A small force layout places the nodes (`graph-layout.ts`). New nodes wait in a queue and

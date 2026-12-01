@@ -43,7 +43,7 @@ type AgendaAction = 'done' | 'rename' | 'duration' | 'up' | 'down' | 'nonPublic'
 
 /**
  * Rename an agenda item and set its mark "nicht öffentlich": the meeting lead with write
- * access, until the protocol is locked. A closed meeting keeps both (§ 000982).
+ * access, until the protocol is locked. A closed meeting keeps both.
  */
 export function canEditTop(meeting: Meeting, locked: boolean): boolean {
   return meeting.canWrite && !locked;
@@ -149,7 +149,7 @@ export class AgendaPaneViewComponent {
   private readonly renameInput = viewChild<ElementRef<HTMLInputElement>>('renameInput');
   /**
    * The rename field takes the focus when it opens. The `autofocus` attribute works only on
-   * page load, and the template lint refuses it (§ui-kit:NF/accessibility/conformance/000492).
+   * page load, and the template lint refuses it (spec 000492).
    */
   private readonly focusRename = effect(() => this.renameInput()?.nativeElement.focus());
   /**
@@ -183,7 +183,7 @@ export class AgendaPaneViewComponent {
   readonly canTodo = input(false);
   /** "To-Do anlegen": the links of the new card; the app opens its to-do dialog. */
   readonly todoNew = output<readonly AgendaTodoLink[]>();
-  /** "Verknüpfen": the item as a link end (spec 001408); the app opens its link picker. */
+  /** "Verknüpfen": the item as a link end; the app opens its link picker. */
   readonly todoLink = output<AgendaLinkEnd>();
   readonly pick = output<Uuid>();
   /** Open "TOP hinzufügen". */
@@ -193,7 +193,7 @@ export class AgendaPaneViewComponent {
   readonly renameTop = output<AgendaItem>();
   readonly setNonPublic = output<{ item: AgendaItem; nonPublic: boolean }>();
   readonly setDone = output<{ item: AgendaItem; done: boolean }>();
-  /** "Dauer ändern": the new estimate of an item, `null` clears it (§ 001140). */
+  /** "Dauer ändern": the new estimate of an item, `null` clears it. */
   readonly setDuration = output<{ item: AgendaItem; minutes: number | null }>();
   readonly move = output<AgendaMove>();
   readonly remove = output<Uuid>();
@@ -221,16 +221,16 @@ export class AgendaPaneViewComponent {
     const m = this.meeting();
     return m.status === 'planned' ? null : m.currentAgendaItemId;
   });
-  /** The clock of the live plan: one tick each minute (§ 001143). */
+  /** The clock of the live plan: one tick each minute. */
   private readonly clock = signal(new Date());
   private readonly ticker = (() => {
     const id = setInterval(() => this.clock.set(new Date()), 60_000);
     inject(DestroyRef).onDestroy(() => clearInterval(id));
     return id;
   })();
-  /** The time plan of the agenda (§ 001141 – § 001144). */
+  /** The time plan of the agenda. */
   protected readonly plan = computed(() => agendaPlan(this.agenda(), this.meeting(), this.clock()));
-  /** "Dauer ändern": the item of the open dialog and the value of its field (§ 001140). */
+  /** "Dauer ändern": the item of the open dialog and the value of its field. */
   protected readonly durationItem = signal<AgendaItem | null>(null);
   protected readonly durationDraft = signal<number | string | null>(null);
   protected readonly durationInvalid = computed(() => minutesInvalid(this.durationDraft()));
@@ -449,7 +449,7 @@ export class AgendaPaneViewComponent {
   }
 
   /**
-   * "Verknüpfen": the one picker over every kind (spec 001408). The server leaves out the
+   * "Verknüpfen": the one picker over every kind. The server leaves out the
    * item and what it links already.
    */
   private openLink(item: AgendaItem): void {

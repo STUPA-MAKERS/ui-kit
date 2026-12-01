@@ -12,12 +12,8 @@ scope:
 
 # The display reset lines up with the heading and the switches
 
-The circle-arrow button "Systemeinstellungen verwenden" (000594) must have the same vertical
-centre line as the text of the heading "Darstellung". Its end edge must line up with the end
-edge of the switch tracks of the group, in the popover and in both sheets. This applies in
-every display setting.
+The circle-arrow button "Systemeinstellungen verwenden" (spec 000594) must have the same vertical centre line as the text of the heading "Darstellung". Its end edge must line up with the end edge of the switch tracks of the group, in the popover and in both sheets. This applies in every display setting.
 
-Reason: In "Hoher Kontrast" the button shows yellow (000614). A button that is offset
-from the heading and sticks out past the switches looks misplaced.
+Reason: In "Hoher Kontrast" the button shows yellow (spec 000614). A button that is offset from the heading and sticks out past the switches looks misplaced.
 
 Test: `frontend/src/app/features/help/help-menu/help-menu.styles.spec.ts`.

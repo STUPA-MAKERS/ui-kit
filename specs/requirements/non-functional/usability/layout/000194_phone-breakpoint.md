@@ -12,5 +12,4 @@ scope:
 
 # The phone layout starts below 768 px
 
-The phone layout must apply below 768 px width, through `max-width: 767.98px`. Phone styles
-must use only `max-width` media queries.
+The phone layout must apply below 768 px width, through `max-width: 767.98px`. Phone styles must use only `max-width` media queries.

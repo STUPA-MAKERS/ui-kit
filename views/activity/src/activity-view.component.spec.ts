@@ -42,7 +42,7 @@ describe('activityDays', () => {
   });
 });
 
-describe('ActivityViewComponent §S/framework/views/002280', () => {
+describe('ActivityViewComponent (spec 002280)', () => {
   it('shows the entries by day, each row with item, actor, change and time', async () => {
     const { view } = await setup();
     expect(screen.getByRole('region', { name: 'Heute' })).toBeTruthy();

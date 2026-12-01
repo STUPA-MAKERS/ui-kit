@@ -1,5 +1,5 @@
 /**
- * The automatic blackout of known names (specs 000969, 000970). Plain functions without
+ * The automatic blackout of known names (spec 000969). Plain functions without
  * Tiptap, so the formatted view and the Markdown source of the app share them.
  *
  * The caller gives the text of the line up to the cursor, with the character that the

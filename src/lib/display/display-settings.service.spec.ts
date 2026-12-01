@@ -9,7 +9,7 @@ const KEY = `${UI_KIT_THEME_DEFAULTS.storageKey}.display`;
 const original = window.matchMedia;
 const root = document.documentElement;
 
-describe('DisplaySettingsService (§000594)', () => {
+describe('DisplaySettingsService (spec 000594)', () => {
   let system: Record<string, boolean>;
   let handlers: Record<string, (e: MediaQueryListEvent) => void>;
 
@@ -85,7 +85,7 @@ describe('DisplaySettingsService (§000594)', () => {
     expect(svc.hasChoice()).toBe(true);
   });
 
-  it('ignores a stored choice of the highlighted fields, which follow very high contrast (§000598)', () => {
+  it('ignores a stored choice of the highlighted fields, which follow very high contrast (spec 000598)', () => {
     localStorage.setItem(KEY, JSON.stringify({ fields: true }));
     const svc = service();
     expect(svc.choices()).toEqual({});
@@ -141,7 +141,7 @@ describe('DisplaySettingsService (§000594)', () => {
     expect(service().effective().motion).toBe(false);
   });
 
-  it('turns every other setting on with very high contrast and keeps their choices (§000606)', () => {
+  it('turns every other setting on with very high contrast and keeps their choices (spec 000606)', () => {
     const svc = service();
     svc.set('motion', false);
     svc.set('veryHigh', true);
@@ -162,7 +162,7 @@ describe('DisplaySettingsService (§000594)', () => {
     expect(root.getAttribute('data-very-high-contrast')).toBe('off');
   });
 
-  it('starts very high contrast off and turns it off on reset (§000606)', () => {
+  it('starts very high contrast off and turns it off on reset (spec 000606)', () => {
     const svc = service();
     expect(svc.veryHigh()).toBe(false);
     svc.set('veryHigh', true);

@@ -25,7 +25,6 @@ scope:
 | `filtersLabel` | the name of the group of the filter chips | |
 | `config.listWidth: 'fill'` | the list column takes the width that the detail column leaves | a drawing in the list column |
 
-Reason: The pages of the spec explorer pick a repository and a ref above the search, and the page
-UML shows a drawing in the list column.
+Reason: The pages of the spec explorer pick a repository and a ref above the search, and the page UML shows a drawing in the list column.
 
 Test: A unit test of `app-list-detail-screen` with each slot.

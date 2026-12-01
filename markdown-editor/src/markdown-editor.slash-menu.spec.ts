@@ -17,7 +17,7 @@ interface Pm {
   someProp(name: string, fn: (h: (...a: unknown[]) => boolean) => boolean): boolean | undefined;
 }
 
-/** §002769, §002770: the slash menu of the Markdown editor. */
+/** (spec 002769), (spec 002770): the slash menu of the Markdown editor. */
 describe('MarkdownEditorSlashMenu', () => {
   // jsdom has no layout and no Range.getClientRects, which tiptap and coordsAtPos read.
   beforeAll(() => {

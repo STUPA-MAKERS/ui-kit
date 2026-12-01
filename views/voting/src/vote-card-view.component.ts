@@ -54,7 +54,7 @@ import { UI_KIT_VOTING_TEXTS } from './voting.texts';
  * One vote of the open agenda item, as a card beside the sheet.
  *
  * The card reads: the question with the menu (⋮), one status line, one muted rule line,
- * the counts, and at most one button, the next step of the vote (§ui-kit:001006, §ui-kit:001007).
+ * the counts, and at most one button, the next step of the vote (spec 001006, 001007).
  * The status line of a closed vote says only its result ("Angenommen", "Los steht aus"),
  * never "Abstimmung geschlossen". Every action that is not the next step is in the menu.
  *
@@ -141,7 +141,7 @@ export class VoteCardViewComponent<V extends MeetingVote = MeetingVote> {
    * its agenda item has no prepared or open vote.
    */
   readonly canRepeat = input(false);
-  /** A next Wahlgang continues this election: the card offers no second one (§ 000971). */
+  /** A next Wahlgang continues this election: the card offers no second one. */
   readonly continued = input(false);
 
   readonly close = output<Uuid>();
@@ -263,8 +263,8 @@ export class VoteCardViewComponent<V extends MeetingVote = MeetingVote> {
 
   /**
    * Every vote but an open one can go while the protocol is a draft, also after the
-   * meeting (STUPA-Workflow:003140, STUPA-Workflow:003142). A closed vote stays while a
-   * repeat or a next Wahlgang continues it (STUPA-Workflow:003144).
+   * meeting (github.com/STUPA-MAKERS/STUPA-Workflow:003140, github.com/STUPA-MAKERS/STUPA-Workflow:003142). A closed vote stays while a
+   * repeat or a next Wahlgang continues it (github.com/STUPA-MAKERS/STUPA-Workflow:003144).
    */
   protected readonly canDelete = computed(() => {
     const s = this.vote().status;
@@ -304,7 +304,7 @@ export class VoteCardViewComponent<V extends MeetingVote = MeetingVote> {
     );
   });
 
-  /** The one button below the counts: the next step of the vote, or `null` (§ui-kit:001007). */
+  /** The one button below the counts: the next step of the vote, or `null` (spec 001007). */
   protected readonly primary = computed<'close' | 'open' | 'insert' | null>(() => {
     const v = this.vote();
     if (v.status === 'open' && this.canManage() && this.canRun()) return 'close';

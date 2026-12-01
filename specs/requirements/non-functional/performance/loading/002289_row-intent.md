@@ -12,9 +12,7 @@ scope:
 
 # A list reports a sign of intent for a row
 
-A list must report a sign of intent for a row when the pointer of a mouse moves onto the link of
-the row, when a finger, pen or mouse presses it, or when it gets the focus. A touch that moves
-over a link is no sign of intent.
+A list must report a sign of intent for a row when the pointer of a mouse moves onto the link of the row, when a finger, pen or mouse presses it, or when it gets the focus. A touch that moves over a link is no sign of intent.
 
 Reason: A press comes about 100 ms before the click, so an app can read ahead in that time.
 

@@ -12,8 +12,7 @@ scope:
 
 # The accent check keeps the contrast
 
-The kit must give a check that refuses an accent colour that gives less than 4.5:1 for text on
-the accent or less than 3:1 for the accent on the surfaces. The check must use both themes.
+The kit must give a check that refuses an accent colour that gives less than 4.5:1 for text on the accent or less than 3:1 for the accent on the surfaces. The check must use both themes.
 
 Reason: An app sets the accent colour, so the tokens alone cannot keep WCAG 1.4.3 and 1.4.11.
 

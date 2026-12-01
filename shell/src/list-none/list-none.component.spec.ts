@@ -81,7 +81,7 @@ describe('ListNoneComponent', () => {
     expect(screen.getByText('T:Noch nichts eingereicht.')).toBeInTheDocument();
   });
 
-  /** § NF/accessibility/conformance/000493: loading, error, empty and pick. */
+  /** (spec 000493): loading, error, empty and pick. */
   it.each([
     [true, false, false],
     [false, true, false],

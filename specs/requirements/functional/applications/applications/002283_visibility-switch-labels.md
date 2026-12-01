@@ -12,8 +12,7 @@ scope:
 
 # The visibility switch of a composer takes its labels from inputs
 
-The visibility switch of the message composer must show the labels of its inputs, without an
-explanation in brackets.
+The visibility switch of the message composer must show the labels of its inputs, without an explanation in brackets.
 
 Reason: The switch is a segment selector, and a long label wraps onto two lines in it.
 

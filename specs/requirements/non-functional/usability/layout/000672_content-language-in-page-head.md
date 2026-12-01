@@ -12,13 +12,8 @@ scope:
 
 # The language of a content editor stands in the page head
 
-A page of Verwaltung that edits texts in more than one language must show the language picker
-at the end of the page head, beside the title. This applies to Rollen & Rechte, Texte,
-E-Mail-Vorlagen and the form editor. On the page Übersetzungen the language is a filter of
-the list and stays a filter chip.
+A page of Verwaltung that edits texts in more than one language must show the language picker at the end of the page head, beside the title. This applies to Rollen & Rechte, Texte, E-Mail-Vorlagen and the form editor. On the page Übersetzungen the language is a filter of the list and stays a filter chip.
 
-Reason: The picker stands in four different places. The person finds it in one place on
-every page.
+Reason: The picker stands in four different places. The person finds it in one place on every page.
 
-Test: A unit test of the pages Texte and E-Mail-Vorlagen expects the language picker inside
-the page head.
+Test: A unit test of the pages Texte and E-Mail-Vorlagen expects the language picker inside the page head.

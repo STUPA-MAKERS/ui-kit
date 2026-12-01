@@ -48,9 +48,9 @@ const TILE_ICON: Record<Toast['variant'], IconName> = {
  * An empty stack leaves the top layer once its last toast has left.
  *
  * Every width shows a toast as a tinted glass card with a round tile, a centred message and
- * round icon buttons (specs 000565, 000566, 000568). A wide screen keeps the stack at the
+ * round icon buttons (spec 000565). A wide screen keeps the stack at the
  * bottom end with a close button. On a phone the stack sits at the top and shows only the
- * newest toast, which has no close button: a swipe up or its time closes it (specs 000562,
+ * newest toast, which has no close button: a swipe up or its time closes it (spec 000562,
  * 000563, 000564).
  */
 @Component({

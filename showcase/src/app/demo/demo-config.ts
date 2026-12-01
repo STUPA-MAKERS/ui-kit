@@ -109,7 +109,7 @@ const NAV: readonly ShellNavItem[] = [
 export const demoFrame = signal<'rail' | 'public'>('rail');
 const language = signal('de');
 
-/** The config of the demo app: every field and every port set. §S/framework/shell/002260 */
+/** The config of the demo app: every field and every port set. (spec 002260) */
 export function demoConfig(): FrameworkConfig {
   const signIn: Action = { key: 'signIn', label: 'Anmelden' };
   return {

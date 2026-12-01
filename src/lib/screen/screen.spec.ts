@@ -6,7 +6,7 @@ import type { Action } from './screen.types';
 
 const a = (key: string, extra: Partial<Action> = {}): Action => ({ key, label: key, icon: 'more', ...extra });
 
-describe('placeActions §S/framework/types/002231', () => {
+describe('placeActions (spec 002231)', () => {
   const actions: readonly Action[] = [
     a('edit', { priority: 'head' }),
     a('share', { priority: 'head' }),
@@ -41,7 +41,7 @@ describe('placeActions §S/framework/types/002231', () => {
   });
 });
 
-describe('toLoadState §S/framework/state/002220', () => {
+describe('toLoadState (spec 002220)', () => {
   const make = () => {
     const value = signal<readonly string[] | undefined>(undefined);
     const isLoading = signal(true);

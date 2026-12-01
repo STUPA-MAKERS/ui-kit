@@ -12,5 +12,4 @@ scope:
 
 # The flow editor lays out automatically
 
-The flow editor must place states and lines automatically with ELK. It must not store positions
-by hand. Transition names must always be visible.
+The flow editor must place states and lines automatically with ELK. It must not store positions by hand. Transition names must always be visible.

@@ -188,7 +188,7 @@ export class TopSheetViewComponent {
   /**
    * Show the linked list (the application and the to-dos) below the title. The meeting
    * page and the participant view turn it off and show the list above the sheet, so it
-   * stands above the title for every reader (§ui-kit:000101).
+   * stands above the title for every reader (spec 000101).
    */
   readonly linked = input(true);
   /**
@@ -362,7 +362,7 @@ export class TopSheetViewComponent {
   };
 
   /**
-   * Upload a PDF of the formatted view to the protocol of the meeting (spec 000862). An
+   * Upload a PDF of the formatted view to the protocol of the meeting. An
    * error shows as a toast; the editor then inserts nothing.
    */
   protected readonly documentUpload: MarkdownDocumentUploader = async (file) => {

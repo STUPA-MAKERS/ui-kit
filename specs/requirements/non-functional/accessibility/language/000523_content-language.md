@@ -12,7 +12,6 @@ scope:
 
 # Content in a different language has its lang
 
-Content that shows in a language different from the UI language must have its own `lang`
-attribute. This applies to Antrag content, form texts and protocol text.
+Content that shows in a language different from the UI language must have its own `lang` attribute. This applies to Antrag content, form texts and protocol text.
 
 Reason: WCAG 3.1.2. Without it, a screen reader reads English text with a German voice.

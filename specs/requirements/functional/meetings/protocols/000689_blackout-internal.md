@@ -12,12 +12,8 @@ scope:
 
 # Internal views show a marked segment as marked
 
-The internal views must show the marked text with a dashed outline and the tooltip "Wird
-öffentlich geschwärzt". A blackout block (STUPA-Workflow:000965) must show its content in one box with the same
-dashed outline and tooltip. The internal PDF must show the marked text and the content of a
-block as normal text, without a mark. In the very high contrast view the outline must be solid.
+The internal views must show the marked text with a dashed outline and the tooltip "Wird öffentlich geschwärzt". A blackout block must show its content in one box with the same dashed outline and tooltip. The internal PDF must show the marked text and the content of a block as normal text, without a mark. In the very high contrast view the outline must be solid.
 
 Reason: The keeper must see what the public will not see. The internal PDF is the full record.
 
-Test: A frontend test renders a marker in the internal view and checks the class and the
-tooltip.
+Test: A frontend test renders a marker in the internal view and checks the class and the tooltip.

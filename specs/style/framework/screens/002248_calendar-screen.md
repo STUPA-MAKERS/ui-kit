@@ -30,8 +30,8 @@ Outputs: `viewChange`, `dayChange`, `rangeChange: { from, to }`, `entryOpen: id`
 
 Behaviour:
 
-- Wide and narrow: week and month view (000728); Heute | Abo | Termin anlegen as one head group.
-- Phone: a list of days (000726).
+- Wide and narrow: week and month view (spec 000728); Heute | Abo | Termin anlegen as one head group.
+- Phone: a list of days (spec 000726).
 
 Reason: The calendar page then needs only data.
 

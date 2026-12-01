@@ -30,7 +30,7 @@ type ThemedSrc = string | { readonly light: string; readonly dark: string };
  * The dark theme is the switch in "Barrierefreiheit", because one setting has one switch on a
  * screen (000593). The bar sticks to the top; it is solid in the page colour and ends in the
  * hairline of a scrolled head once content runs under it (002010).
- * §S/framework/shell/002263
+ * (spec 002263)
  */
 @Component({
   selector: 'app-framework-public-header',

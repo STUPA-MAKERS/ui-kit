@@ -56,7 +56,7 @@ function create(selected: string | null = null) {
 const pointer = (o: Record<string, unknown>): PointerEvent =>
   ({ currentTarget: null, ...o }) as unknown as PointerEvent;
 
-describe('UmlDiagramViewComponent §S/framework/views/002791', () => {
+describe('UmlDiagramViewComponent (spec 002791)', () => {
   it('draws the frames, the boxes, the lines and the end labels', () => {
     const fixture = create('a');
     const el = fixture.nativeElement as HTMLElement;

@@ -12,5 +12,4 @@ scope:
 
 # The phone opens pickers as bottom sheets
 
-On the phone, a picker, a filter and a secondary pane open as the shared bottom sheet. Every
-desktop view must be reachable without a picker. Search bars stay at the top.
+On the phone, a picker, a filter and a secondary pane open as the shared bottom sheet. Every desktop view must be reachable without a picker. Search bars stay at the top.

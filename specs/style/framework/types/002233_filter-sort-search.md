@@ -28,10 +28,7 @@ interface FilterDef {
 interface SortDef { readonly key: string; readonly label: string; readonly active: boolean; readonly dir: 'asc' | 'desc'; }
 ```
 
-The screen must keep the search, each filter and the sort in the URL, emit one `query` output with
-the whole `ListQuery` after a change, and debounce the search (000191). Each filter chip must have
-the one chip look (001892). The search pill must name the count of hits (000661) and the list must
-show no "X von Y" counter (000662).
+The screen must keep the search, each filter and the sort in the URL, emit one `query` output with the whole `ListQuery` after a change, and debounce the search (spec 000191). Each filter chip must have the one chip look (spec 001892). The search pill must name the count of hits (spec 000661) and the list must show no "X von Y" counter (spec 000662).
 
 Reason: A filter that is data has the same chip, URL and sheet in every list.
 

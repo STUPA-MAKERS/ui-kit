@@ -12,5 +12,4 @@ scope:
 
 # An agenda row has a subtitle only for an Antrag
 
-An agenda row must show a subtitle only when the TOP links an Antrag. A free-text TOP must show
-no subtitle.
+An agenda row must show a subtitle only when the TOP links an Antrag. A free-text TOP must show no subtitle.

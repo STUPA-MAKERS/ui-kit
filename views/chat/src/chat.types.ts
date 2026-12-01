@@ -2,7 +2,7 @@ import { InjectionToken, signal, type Signal } from '@angular/core';
 import type { PersonRef } from '@stupa-makers/ui-kit';
 
 /*
- * The view models of the chat view (§S/framework/views/002276), a copy of the models of
+ * The view models of the chat view (spec 002276), a copy of the models of
  * `app-chat` of STUPA-Workflow. The app maps its API data to them.
  */
 

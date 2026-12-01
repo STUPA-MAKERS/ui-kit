@@ -109,12 +109,12 @@ export class ListItemComponent {
   readonly subWrap = input(false, { transform: booleanAttribute });
   /**
    * The title or the sub line is code (a rule ID, a path, a file name): it shows in the
-   * monospace font. §S/framework/screens/002792
+   * monospace font. (spec 002792)
    */
   readonly code = input<'title' | 'sub' | null>(null);
   /**
    * A link to another site: the title is an `<a href>` that opens in a new tab. A router
-   * `link` wins over it. §S/framework/screens/002793
+   * `link` wins over it. (spec 002793)
    */
   readonly href = input<string | null>(null);
 
@@ -122,7 +122,7 @@ export class ListItemComponent {
    * The level of the row in a tree list (a sub-team under its team): 0 is the top. A row
    * above 0 does not step in; the host (a `listitem`) carries `aria-level`, and the row
    * names its parent in its own text.
-   * §S/framework/screens/003075
+   * (spec 003075)
    */
   readonly depth = input(0);
   /** The `aria-level` of the row: only for a row in a tree, below the top. */

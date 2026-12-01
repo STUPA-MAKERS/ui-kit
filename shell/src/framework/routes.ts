@@ -18,7 +18,7 @@ function isLoader(c: ScreenComponent): c is () => Promise<Type<unknown>> {
 /** The route data key that asks the shell to move the focus to the `h1` (000512). */
 export const FOCUS_H1 = 'focusH1';
 
-/** Options of {@link listDetailRoutes}. §S/framework/shell/002262 */
+/** Options of {@link listDetailRoutes}. (spec 002262) */
 export interface ListDetailRouteOptions {
   readonly path: string;
   readonly title: string;
@@ -32,7 +32,7 @@ export interface ListDetailRouteOptions {
   readonly none?: ListNoneData;
 }
 
-/** Options of {@link screenRoute}. §S/framework/shell/002262 */
+/** Options of {@link screenRoute}. (spec 002262) */
 export interface ScreenRouteOptions {
   readonly path: string;
   readonly title: string;
@@ -45,7 +45,7 @@ export interface ScreenRouteOptions {
 /**
  * The route of a list/detail page: the list, the empty detail route and the detail of the
  * open row, each with the title and the focus move. The route motion follows from the path.
- * §S/framework/shell/002262 §S/framework/config/002224
+ * (spec 002262) (spec 002224)
  */
 export function listDetailRoutes(o: ListDetailRouteOptions): Route {
   return {
@@ -73,7 +73,7 @@ export function listDetailRoutes(o: ListDetailRouteOptions): Route {
 
 /**
  * The route of any other screen, with the title, the focus move and the frame data of the
- * shell (`chrome: false` for `bare`, `footer`). §S/framework/shell/002262
+ * shell (`chrome: false` for `bare`, `footer`). (spec 002262)
  */
 export function screenRoute(o: ScreenRouteOptions): Route {
   return {

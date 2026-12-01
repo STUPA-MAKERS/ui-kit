@@ -25,7 +25,7 @@ import {
 
 import type { ShellLanguage, ShellNavItem } from '../shell.types';
 
-/** One hit of the search port. §S/framework/shell/002261 */
+/** One hit of the search port. (spec 002261) */
 export interface SearchHit {
   readonly kind: string;
   readonly title: string;
@@ -34,7 +34,7 @@ export interface SearchHit {
   readonly link: RouteLink;
 }
 
-/** The ports through which app data reaches the shell. §S/framework/shell/002261 */
+/** The ports through which app data reaches the shell. (spec 002261) */
 export interface FrameworkPorts {
   readonly session: {
     readonly frame: Signal<'rail' | 'public' | 'pending'>;
@@ -54,7 +54,7 @@ export interface FrameworkPorts {
   };
 }
 
-/** The one config of an app. §S/framework/shell/002260 */
+/** The one config of an app. (spec 002260) */
 export interface FrameworkConfig {
   readonly brand: {
     readonly name: string;
@@ -77,7 +77,7 @@ export interface FrameworkConfig {
   };
   /** The route of the statement, or the address of a statement on another site (002798). */
   readonly a11yStatement: RouteLink | string;
-  /** Show "Barriere melden" in the accessibility menu; it emits the action `reportBarrier`. §S/framework/shell/002292 */
+  /** Show "Barriere melden" in the accessibility menu; it emits the action `reportBarrier`. (spec 002292) */
   readonly reportBarrier?: boolean;
   readonly languages: readonly ShellLanguage[];
   /** The UI language: the kit texts and the language control follow it. */
@@ -94,14 +94,14 @@ export interface FrameworkConfig {
 /** The config that `provideFramework()` registers. */
 export const FRAMEWORK = new InjectionToken<FrameworkConfig>('FRAMEWORK');
 
-/** Return the config of the app. §S/framework/shell/002260 */
+/** Return the config of the app. (spec 002260) */
 export function injectFramework(): FrameworkConfig {
   return inject(FRAMEWORK);
 }
 
 /**
  * Wrap a kit intl so that an override `kit.<key>` of the app wins over the kit text.
- * §S/framework/texts/002223
+ * (spec 002223)
  */
 export function withTextOverrides(
   base: UiKitIntl,
@@ -130,7 +130,7 @@ export function kitLang(value: string): UiLang {
 
 /**
  * Register the app config, the kit texts and the theme settings. It replaces `provideUiKit()`.
- * §S/framework/shell/002260
+ * (spec 002260)
  */
 export function provideFramework(config: FrameworkConfig): EnvironmentProviders {
   return makeEnvironmentProviders([

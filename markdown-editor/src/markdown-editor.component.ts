@@ -276,7 +276,7 @@ export class MarkdownEditorComponent implements OnDestroy {
    */
   readonly knownNames = input<(() => readonly KnownName[]) | null>(null);
   /**
-   * The commands of the slash menu (§002769). A typed `/` at the start of a word shows
+   * The commands of the slash menu (spec 002769). A typed `/` at the start of a word shows
    * them at the cursor, and a run emits `slashCommand`. Without commands `/` is plain text.
    */
   readonly slashCommands = input<readonly SlashCommand[]>([]);
@@ -338,7 +338,7 @@ export class MarkdownEditorComponent implements OnDestroy {
   protected readonly selectionTools = SELECTION_TOOLS;
   private readonly selectionBarEl = viewChild<ElementRef<HTMLElement>>('selectionBar');
 
-  /** The slash menu (§002769): its state follows the transactions of the editor. */
+  /** The slash menu (spec 002769): its state follows the transactions of the editor. */
   protected readonly slash = new SlashMenu(
     () => this.slashCommands(),
     (id) => this.slashCommand.emit(id),

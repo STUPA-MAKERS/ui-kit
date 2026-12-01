@@ -12,6 +12,4 @@ scope:
 
 # Motion follows the reduced motion setting
 
-With `prefers-reduced-motion`, or with the switch "Weniger Bewegung" on (000593), the app must
-show no transitions, no slide and no press shrink. With the switch off, the app must show the
-motion also when the system asks for reduced motion (000594).
+With `prefers-reduced-motion`, or with the switch "Weniger Bewegung" on (spec 000593), the app must show no transitions, no slide and no press shrink. With the switch off, the app must show the motion also when the system asks for reduced motion (spec 000594).

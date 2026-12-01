@@ -20,7 +20,7 @@ describe('reducedMotion', () => {
     expect(reducedMotion()).toBe(false);
   });
 
-  it('follows the setting in effect on <html> before the system (§000219)', () => {
+  it('follows the setting in effect on <html> before the system (spec 000219)', () => {
     media({ [REDUCED]: true });
     document.documentElement.setAttribute('data-display-motion', 'full');
     expect(reducedMotion()).toBe(false);
@@ -35,7 +35,7 @@ describe('reducedMotion', () => {
   });
 });
 
-describe('scrollBehavior (§000623)', () => {
+describe('scrollBehavior (spec 000623)', () => {
   it('is smooth, and instant while less motion is in effect', () => {
     media({});
     expect(scrollBehavior()).toBe('smooth');

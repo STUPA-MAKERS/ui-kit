@@ -12,8 +12,6 @@ scope:
 
 # The live vote announces its changes
 
-When a vote opens, closes or shows its result, the voting page must announce it in a live
-region. The announcement must name the TOP and the vote.
+When a vote opens, closes or shows its result, the voting page must announce it in a live region. The announcement must name the TOP and the vote.
 
-Reason: The vote comes over the WebSocket without a user action, so a screen reader user does
-not know that the page changed.
+Reason: The vote comes over the WebSocket without a user action, so a screen reader user does not know that the page changed.

@@ -33,8 +33,7 @@ interface ListRow {
 interface ListGroup { readonly key: string; readonly label: string; readonly rows: readonly ListRow[]; }
 ```
 
-The kit must cut no URL, IBAN or e-mail address in a row (000209), show a tooltip only for cut
-text (000212), and end a phone row with the ⋮ or with nothing (000675).
+The kit must cut no URL, IBAN or e-mail address in a row (spec 000209), show a tooltip only for cut text (spec 000212), and end a phone row with the ⋮ or with nothing (spec 000675).
 
 Reason: One row type keeps every list row the same.
 

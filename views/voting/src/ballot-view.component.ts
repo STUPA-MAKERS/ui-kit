@@ -49,7 +49,7 @@ import { UI_KIT_VOTING_TEXTS } from './voting.texts';
 
 /** The two rows a ballot can show: the own one, and the one of the members that a person
  *  without an open own ballot represents. One cast of the own row counts for the
- *  represented members too (spec 000932). */
+ *  represented members too. */
 export type BallotRow = 'own' | 'proxy';
 
 /** The answers of a date poll ballot, one per date. */

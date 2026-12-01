@@ -12,7 +12,7 @@ import {
 } from '../command-palette/command-palette.component';
 import { FRAMEWORK, type SearchHit } from './framework';
 
-/** The search port runs from this length on (STUPA-Workflow:000329). */
+/** The search port runs from this length on (github.com/STUPA-MAKERS/STUPA-Workflow:000329). */
 export const SEARCH_MIN = 2;
 /** How long to wait after a keystroke before asking the port. */
 const DEBOUNCE_MS = 180;
@@ -36,7 +36,7 @@ export function appendRow(groups: readonly PaletteGroup[], row: SourceRow): read
  * to that record" in one box. The pages are the entries of the config whose label holds the
  * query, at once. The records come from the `search` port, debounced, and a new query cancels
  * the one that is out. The `kind` of a hit is the label of its group, so the app gives it in
- * the UI language. Pages come first: they are instant and exact. §S/framework/shell/002261
+ * the UI language. Pages come first: they are instant and exact. (spec 002261)
  */
 @Component({
   selector: 'app-framework-search',
