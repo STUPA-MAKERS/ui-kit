@@ -234,6 +234,16 @@ describe('DialogComponent', () => {
     expect(pane()).toHaveClass('dialog--tight');
   });
 
+  it('ends a tight dialog without actions with its body (003239)', async () => {
+    await render(
+      `<app-dialog heading="X" [open]="true" body="tight"><ng-template dialogBody>B</ng-template></app-dialog>`,
+      {
+        imports: [DialogComponent, DialogBodyDirective],
+      },
+    );
+    expect(pane().lastElementChild).toHaveClass('dialog__body');
+  });
+
   it('keeps the normal body by default', async () => {
     await render(
       `<app-dialog heading="X" [open]="true"><ng-template dialogBody>B</ng-template></app-dialog>`,
