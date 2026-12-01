@@ -1,5 +1,5 @@
 ---
-id: "003240"
+id: "003244"
 title: The body of a dialog scrolls in a round frame
 kind: non-functional
 status: draft
