@@ -1,0 +1,95 @@
+// The rules of a row of a cost-centre tree (app spec 000893): the chevron column, the name
+// with the amount on one line, and an optional bar under it. The tree rows of the app, the
+// plan tree views and `app-tree-row-skeleton` read them, so a placeholder has the shape of
+// the loaded row and the trees do not drift apart. `--tn-depth` indents a row by its level.
+// Emits no CSS.
+
+@mixin row($min-height: var(--tree-row-min-height, 3.125rem)) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: $min-height;
+  padding: 4px var(--space-3) 4px calc(4px + var(--tn-depth, 0) * 20px);
+  border-radius: var(--radius-lg);
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-md);
+  }
+}
+
+@mixin chev {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+// The chevron that opens a row: a round button, or an empty column of the same size.
+@mixin chev-button {
+  @include chev;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    &:is(button):hover:not(:disabled) {
+      background: var(--color-surface-3);
+    }
+  }
+
+  @include focus-ring;
+}
+
+@mixin main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+// The text of a row as the button that selects it.
+@mixin main-button {
+  @include main;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  @include focus-ring;
+}
+
+@mixin line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+@mixin name {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.90625rem;
+  line-height: 1.25rem;
+  font-weight: var(--fw-medium);
+}
+
+@mixin amt {
+  flex: none;
+  font-size: 0.78125rem;
+}

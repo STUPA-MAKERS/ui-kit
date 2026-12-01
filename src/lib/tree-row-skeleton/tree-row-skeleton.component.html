@@ -1,0 +1,10 @@
+<span class="trs__chev"></span>
+<div class="trs__main">
+  <span class="trs__line">
+    <span class="trs__name"><span class="skel-text" [style.width.%]="width()"></span></span>
+    <span class="trs__amt"><span class="skel-text trs__amtBar"></span></span>
+  </span>
+  @if (bar()) {
+    <span class="skel-box trs__bar"></span>
+  }
+</div>

@@ -1,0 +1,34 @@
+@use '../../styles/tree-row' as tr;
+
+:host {
+  @include tr.row;
+}
+
+.trs__chev {
+  @include tr.chev;
+}
+
+.trs__main {
+  @include tr.main;
+}
+
+.trs__line {
+  @include tr.line;
+}
+
+.trs__name {
+  @include tr.name;
+}
+
+.trs__amt {
+  @include tr.amt;
+}
+
+.trs__amtBar {
+  width: 4.5em;
+}
+
+.trs__bar {
+  height: 4px;
+  border-radius: 999px;
+}

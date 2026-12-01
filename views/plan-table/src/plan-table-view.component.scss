@@ -1,3 +1,5 @@
+@use '../../../src/styles/tree-row' as tr;
+
 // Copies of the table rules of the app Haushaltsplan page (budget-plan.component.scss).
 :host {
   display: contents;
@@ -111,28 +113,5 @@
 
 // The chevron of a row with children: the chevron of the plan tree.
 .tn__chev {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text-muted);
-  cursor: pointer;
-}
-.tn__chev:disabled {
-  cursor: default;
-}
-@media (hover: hover) {
-  button.tn__chev:hover:not(:disabled) {
-    background: var(--color-surface-3);
-  }
-}
-.tn__chev:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-  border-radius: var(--radius-md);
+  @include tr.chev-button;
 }
