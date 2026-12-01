@@ -45,6 +45,26 @@ class Host {
 }
 
 describe('AutocompleteComponent', () => {
+  /** 003238: the hits are a popover in the top layer, placed at the field. */
+  it('opens the hits as a popover at the field', async () => {
+    const user = userEvent.setup();
+    await render(Host);
+    await user.type(screen.getByRole('combobox', { name: 'Antrag' }), 'La');
+    const list = screen.getByRole('listbox', { name: 'Antrag' });
+    expect(list).toHaveAttribute('popover', 'manual');
+    expect(list.style.top).not.toBe('');
+  });
+
+  /** 003238: a press outside the field and its hits closes them. */
+  it('closes the hits on a press outside', async () => {
+    const user = userEvent.setup();
+    await render(Host);
+    const box = screen.getByRole('combobox', { name: 'Antrag' });
+    await user.type(box, 'La');
+    await user.click(document.body);
+    expect(box).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('lists the hits of the page and takes a click', async () => {
     const user = userEvent.setup();
     const view = await render(Host);

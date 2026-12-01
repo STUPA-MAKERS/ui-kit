@@ -1,6 +1,6 @@
 @use '../../styles/field' as f;
 @use '../../styles/press';
-@use '../../styles/frosted' as *;
+@use '../../styles/option-menu' as om;
 
 :host {
   display: block;
@@ -91,20 +91,11 @@
   outline: 2px solid var(--color-focus-ring);
 }
 
-/* The hits: in the flow of the form, under the field, over what follows. */
+/* The hits: in the top layer under the field, so no dialog or scroll box clips them (003238). */
 .ac__list {
-  position: absolute;
-  z-index: 10;
-  inset-inline: 0;
-  top: calc(100% + var(--space-1));
+  @include om.menu($padding: var(--space-1), $radius: var(--radius-md));
   max-height: 14rem;
-  margin: 0;
-  padding: var(--space-1);
-  overflow-y: auto;
   list-style: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-elevated);
-  @include frosted-pop(var(--color-pop));
 }
 .ac__option {
   @include press.chrome-text;
