@@ -2,7 +2,7 @@
 id: "002292"
 title: The accessibility menu has an entry to report a barrier
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-02
 implementation:
