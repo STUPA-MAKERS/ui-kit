@@ -13,12 +13,6 @@ export function isApplePlatform(nav: Navigator = navigator): boolean {
   return /mac|iphone|ipad|ipod/i.test(hint);
 }
 
-/** `⌘K` on Apple hardware, `Strg+K` everywhere else — in the reader's own language. */
-export function searchShortcutLabel(locale: string, nav: Navigator = navigator): string {
-  if (isApplePlatform(nav)) return '⌘K';
-  return locale === 'de' ? 'Strg+K' : 'Ctrl+K';
-}
-
 /** The shortcut in `aria-keyshortcuts` syntax: `Meta+K` on Apple hardware, else `Control+K`. */
 export function searchShortcutKeys(nav: Navigator = navigator): string {
   return isApplePlatform(nav) ? 'Meta+K' : 'Control+K';

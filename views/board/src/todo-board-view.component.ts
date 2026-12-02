@@ -18,7 +18,7 @@ import type { TodoBoard, TodoCardMove, TodoCardTile, TodoColumn, TodoLabel, Uuid
 import { registerUiKitTexts, UI_KIT_INTL } from '@stupa-makers/ui-kit';
 import type { UiKitTextKey } from '@stupa-makers/ui-kit';
 import { UiKitTranslatePipe } from '@stupa-makers/ui-kit';
-import { ButtonComponent, ButtonGroupComponent, haptic, IconComponent, LongPressDirective, MetaLineComponent, RowMenuComponent, type RowMenuItem, type RowMenuSection, ScrollFadeDirective, type TabItem, TabPageDirective, TabPagerComponent } from '@stupa-makers/ui-kit';
+import { ButtonComponent, ButtonGroupComponent, haptic, IconComponent, LongPressDirective, MetaLineComponent, RowMenuComponent, type RowMenuItem, type RowMenuSection, type TabItem, TabPageDirective, TabPagerComponent } from '@stupa-makers/ui-kit';
 import { TodoCardTileViewComponent } from './todo-card-tile-view.component';
 import type { TileMenuRequest } from './todo-move-sheet-view.component';
 import {
@@ -81,7 +81,6 @@ export interface BoardMove {
     IconComponent,
     LongPressDirective,
     RowMenuComponent,
-    ScrollFadeDirective,
     TabPageDirective,
     TabPagerComponent,
     TodoCardTileViewComponent,

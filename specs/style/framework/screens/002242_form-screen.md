@@ -4,7 +4,7 @@ title: The form screen has a fixed interface
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-11-21
+updated: 2026-12-02
 implementation:
   - screens/src/form-screen/form-screen.component.ts
 scope:
@@ -18,7 +18,7 @@ scope:
 ```ts
 head: ScreenHead                  // the title is the name of the submit button (000666)
 icon?: IconName                    // 001890: the icon of the thing for a new one, `edit` (default) for an edit
-subtitle?: string                  // muted after the title, behind a middle dot (001890)
+subtitle?: string                  // muted after the title, behind a middle dot (001890); data or a configured text, never a hint of the code (000206)
 form: FormDef                      // 002255
 value: Record<string, unknown>
 errors?: Record<string, string>    // by field key, from the server

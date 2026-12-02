@@ -4,7 +4,7 @@ title: A field of a form is a FieldDef of a fixed kind
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-11-21
+updated: 2026-12-02
 implementation:
   - screens/src/form/form.component.ts
 scope:
@@ -25,7 +25,7 @@ type FieldDef =
   | Base & { kind: 'number' | 'money'; min?: number; max?: number; step?: number; currency?: string }
   | Base & { kind: 'date' | 'date-range' | 'time'; min?: string; max?: string; shortcuts?: boolean } // 000700
   | Base & { kind: 'select' | 'multi-select'; options: readonly SelectOption[]; search?: boolean }
-  | Base & { kind: 'tree-select'; tree: readonly TreeOption[]; leavesOnly?: boolean }         // github.com/STUPA-MAKERS/STUPA-Workflow:001031
+  | Base & { kind: 'tree-select'; tree: readonly TreeOption[]; leavesOnly?: boolean }
   | Base & { kind: 'checkbox' | 'switch' }
   | Base & { kind: 'file'; accept?: string; maxBytes?: number; multiple?: boolean }             // through the upload port
   | Base & { kind: 'markdown'; tools?: readonly string[] }

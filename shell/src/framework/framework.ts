@@ -14,7 +14,6 @@ import {
   UI_KIT_UPLOAD,
   uiKitThemeConfig,
   type Action,
-  type DisplayChoices,
   type IconName,
   type PersonRef,
   type RouteLink,
@@ -48,10 +47,6 @@ export interface FrameworkPorts {
   readonly navMarks?: Signal<Record<string, 'new' | 'warn' | null>>;
   readonly upload?: (file: File) => Promise<{ readonly url: string; readonly name: string }>;
   readonly live?: Signal<'online' | 'reconnecting' | 'offline'>;
-  readonly display?: {
-    load(): Promise<DisplayChoices | null>;
-    save(p: DisplayChoices): Promise<void>;
-  };
 }
 
 /** The one config of an app. (spec 002260) */

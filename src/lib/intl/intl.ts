@@ -166,8 +166,6 @@ export type UiKitCoreTextKey =
   | 'palette.empty'
   | 'palette.pages'
   | 'palette.truncated'
-  | 'palette.keysSelect'
-  | 'palette.keysOpen'
   | 'palette.archived'
   | 'meetings.agenda.top'
   | 'meetings.dock.of'
@@ -1049,8 +1047,6 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'palette.empty': 'Nichts gefunden.',
     'palette.pages': 'Seiten',
     'palette.truncated': 'Es gibt weitere Treffer. Suchbegriff eingrenzen.',
-    'palette.keysSelect': 'Auswählen',
-    'palette.keysOpen': 'Öffnen',
     'palette.archived': 'Archiviert',
     'meetings.agenda.top': 'TOP {n}',
     'meetings.dock.of': '{n} von {m}',
@@ -1281,8 +1277,6 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'palette.empty': 'Nothing found.',
     'palette.pages': 'Pages',
     'palette.truncated': 'There are more results. Narrow the query.',
-    'palette.keysSelect': 'Select',
-    'palette.keysOpen': 'Open',
     'palette.archived': 'Archived',
     'meetings.agenda.top': 'Item {n}',
     'meetings.dock.of': '{n} of {m}',

@@ -288,7 +288,7 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__s
 
 // Very high contrast (000605): every button is yellow with black text, so the 2px gaps show
 // black between them. A selected button is black with a yellow edge, a disabled one black
-// with a dashed yellow edge. The declarations are `!important`, because the global rules
+// with white text and a dashed white edge, as every disabled control (001352). The declarations are `!important`, because the global rules
 // of very high contrast set the look of every button with `!important`. The group class
 // stands three times here, because the global rule for an icon button that a page draws
 // itself (`display-settings.scss`) weighs more than two classes.
@@ -329,10 +329,10 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__s
     color: var(--vh-bg) !important;
   }
   .btn-grp.btn-grp.btn-grp .btn:disabled {
-    --color-text: var(--vh-hi);
+    --color-text: var(--vh-fg);
     background-color: var(--vh-bg) !important;
-    color: var(--vh-hi) !important;
-    outline: 2px dashed var(--vh-hi) !important;
+    color: var(--vh-fg) !important;
+    outline: 2px dashed var(--vh-fg) !important;
     outline-offset: -2px !important;
     box-shadow: none !important;
   }

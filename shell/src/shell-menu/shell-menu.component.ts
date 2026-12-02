@@ -78,7 +78,7 @@ let nextId = 0;
  * second line, or a button whose key goes out as `action` (for example "Problem melden").
  *
  * "Barrierefreiheit" has the eye icon. It holds the group "Darstellung" and the link to the
- * accessibility statement (`statement`), which no other place links to (github.com/STUPA-MAKERS/STUPA-Workflow:000496,
+ * accessibility statement (`statement`), which no other place links to (spec
  * 002287). "Darstellung" (000593, 000594) has one switch per display setting: the dark theme,
  * less motion, less transparency, more contrast and, last, very high contrast, which also
  * highlights the fields (000598). A switch shows the state in effect, which is the system
