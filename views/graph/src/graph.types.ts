@@ -18,7 +18,8 @@ export type GraphKind =
   | 'budget'
   | 'ticket'
   | 'todo'
-  | 'paperless';
+  | 'paperless'
+  | 'nextcloud';
 
 /** Where a relation comes from: a link that a person set, or a built-in relation. */
 export type GraphSource = 'link' | 'builtin';

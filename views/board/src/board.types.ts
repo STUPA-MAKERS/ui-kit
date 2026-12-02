@@ -30,7 +30,8 @@ export type TodoLinkKind =
   | 'budget'
   | 'ticket'
   | 'todo'
-  | 'paperless';
+  | 'paperless'
+  | 'nextcloud';
 export type TodoVoteStatus = 'draft' | 'open' | 'closed' | 'cancelled';
 export type TodoVoteResult = 'passed' | 'rejected' | 'tie' | 'elected' | 'runoff' | 'no_majority';
 export type TodoTicketStatus = 'new' | 'in_progress' | 'done' | 'rejected';
@@ -74,6 +75,10 @@ export interface TodoLinkDetail {
   readonly place?: string | null;
   /** The name of the document type of a Paperless document. */
   readonly documentType?: string | null;
+  /** The type of a Nextcloud file. */
+  readonly contentType?: string | null;
+  /** A Nextcloud folder. */
+  readonly folder?: boolean | null;
 }
 
 export interface TodoLink {
@@ -86,6 +91,8 @@ export interface TodoLink {
   readonly url: string | null;
   readonly detail: TodoLinkDetail | null;
   readonly granted?: boolean;
+  /** The system of the end does not answer now: "<Kind> (nicht erreichbar)". */
+  readonly unavailable?: boolean;
 }
 
 export interface TodoCardTile {
