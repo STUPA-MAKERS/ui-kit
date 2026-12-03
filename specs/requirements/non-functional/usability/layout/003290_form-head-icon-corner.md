@@ -2,7 +2,7 @@
 id: "003290"
 title: The icon of a form head stands as far from the side as from the top
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-03
 implementation: null
