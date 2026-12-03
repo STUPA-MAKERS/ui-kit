@@ -31,7 +31,8 @@
 // The form fades out under the bar, as in "Antrag bearbeiten".
 .fs__fade {
   position: absolute;
-  inset: 100% 0 auto;
+  // Below the hairline of the head, so it does not cover it.
+  inset: calc(100% + var(--border-width)) 0 auto;
   height: var(--space-5);
   background: linear-gradient(to bottom, var(--fs-ground, var(--color-bg)), transparent);
   pointer-events: none;
