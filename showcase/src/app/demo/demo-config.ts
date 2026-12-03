@@ -130,12 +130,12 @@ export function demoConfig(): FrameworkConfig {
     help: {
       items: signal([
         { key: 'wiki', label: 'Handbuch', href: 'https://wiki.example.org' },
-        { key: 'report', label: 'Problem melden', icon: 'alert' },
+        { key: 'report', label: 'Problem melden', icon: 'alert', href: 'https://forms.example.org/problem' },
       ]),
     },
     footer: { links: [{ label: 'Über', link: { commands: ['/demo/about'] } }] },
     a11yStatement: { commands: ['/demo/about'] },
-    reportBarrier: true,
+    reportBarrier: signal('https://forms.example.org/barriere'),
     languages: [
       { value: 'de', label: 'Deutsch' },
       { value: 'en', label: 'English' },

@@ -105,10 +105,10 @@ describe('BottomBarComponent', () => {
       expect(within(sheet).getByRole('link', { name })).toBeInTheDocument();
     }
     expect(within(sheet).queryByRole('link', { name: 'Start' })).not.toBeInTheDocument();
-    const tickets = within(sheet).getByRole('link', {
-      name: 'Tickets 2 offen',
+    const orders = within(sheet).getByRole('link', {
+      name: 'Bestellungen 2 offen',
     });
-    expect(tickets.querySelector('.mark__count--inline')).toHaveTextContent('2');
+    expect(orders.querySelector('.mark__count--inline')).toHaveTextContent('2');
     const order = Array.from(
       sheet.querySelectorAll('.more__item, [role="group"][aria-label="Hilfe"], .account'),
     ).map((n) => n.textContent?.trim());

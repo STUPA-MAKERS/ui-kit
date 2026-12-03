@@ -550,41 +550,46 @@ export class DemoSettingsListPage {
         link: { commands: ['/demo/settings', 'notifications'] },
       },
       {
-        id: 'tickets',
-        title: 'Hilfe & Tickets',
-        meta: ['Handbuch und Tickets ohne Konto'],
+        id: 'help',
+        title: 'Hilfe',
+        meta: ['Handbuch und Problem melden'],
         icon: 'help',
-        link: { commands: ['/demo/settings', 'tickets'] },
+        link: { commands: ['/demo/settings', 'help'] },
       },
     ],
   };
 }
 
 /**
- * The settings screen with data only: Benachrichtigungen saves each change at once, Hilfe &
- * Tickets keeps a draft until Speichern and has a custom group (the Wiki address).
+ * The settings screen with data only: Benachrichtigungen saves each change at once, Hilfe
+ * keeps a draft until Speichern and has a custom group (the two addresses of the help menu).
  */
 @Component({
   selector: 'sc-demo-settings',
   imports: [SettingsScreenComponent, ScreenGroupDirective, InputComponent, FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (id() === 'tickets') {
+    @if (id() === 'help') {
       <app-settings-screen
-        [head]="{ title: 'Hilfe & Tickets' }"
-        [groups]="ticketGroups()"
+        [head]="{ title: 'Hilfe' }"
+        [groups]="helpGroups"
         [state]="state()"
         [save]="{ dirty: dirty(), busy: saving() }"
-        (change)="setTicket($event.key, $event.value)"
         (save)="save()"
         (discard)="discard()"
       >
-        <ng-template screenGroup="wiki">
+        <ng-template screenGroup="links">
           <app-input
             type="url"
             label="Adresse des Handbuchs"
-            [required]="true"
-            [(ngModel)]="wiki"
+            [ngModel]="draft().wiki"
+            (ngModelChange)="setLink('wiki', $event)"
+          />
+          <app-input
+            type="url"
+            label="Adresse für Problem melden"
+            [ngModel]="draft().report"
+            (ngModelChange)="setLink('report', $event)"
           />
         </ng-template>
       </app-settings-screen>
@@ -600,7 +605,6 @@ export class DemoSettingsListPage {
 })
 export class DemoSettingsPage {
   readonly id = input('');
-  protected wiki = 'https://wiki.example.org/books/antragsplattform';
   protected readonly state = signal<SettingsState>({ state: 'loading' });
   private readonly notices = signal<Readonly<Record<string, boolean>>>({
     status: false,
@@ -609,15 +613,14 @@ export class DemoSettingsPage {
     meetings: true,
     protocols: true,
   });
-  private readonly saved = signal<Readonly<Record<string, boolean>>>({
-    publicEnabled: true,
-    notifyNew: true,
-    anonymize: false,
+  private readonly saved = signal<Readonly<Record<'wiki' | 'report', string>>>({
+    wiki: 'https://wiki.example.org/books/antragsplattform',
+    report: 'https://forms.example.org/problem',
   });
-  private readonly draft = signal<Readonly<Record<string, boolean>>>(this.saved());
+  protected readonly draft = signal(this.saved());
   protected readonly saving = signal(false);
-  protected readonly dirty = computed(() =>
-    Object.keys(this.saved()).some((k) => this.saved()[k] !== this.draft()[k]),
+  protected readonly dirty = computed(
+    () => this.saved().wiki !== this.draft().wiki || this.saved().report !== this.draft().report,
   );
 
   protected readonly noticeGroups = computed<readonly SettingsGroup[]>(() => {
@@ -642,50 +645,22 @@ export class DemoSettingsPage {
     ];
   });
 
-  protected readonly ticketGroups = computed<readonly SettingsGroup[]>(() => {
-    const d = this.draft();
-    return [
-      { key: 'wiki', label: 'Wiki', rows: [] },
-      {
-        key: 'tickets',
-        label: 'Tickets',
-        rows: [
-          {
-            key: 'publicEnabled',
-            label: 'Tickets ohne Konto erlauben',
-            control: 'switch',
-            value: d['publicEnabled'],
-          },
-          {
-            key: 'notifyNew',
-            label: 'Neue Tickets per E-Mail',
-            control: 'switch',
-            value: d['notifyNew'],
-          },
-          {
-            key: 'anonymize',
-            label: 'Erledigte Tickets anonymisieren',
-            meta: 'Nach 12 Monaten',
-            control: 'switch',
-            value: d['anonymize'],
-          },
-        ],
-      },
-      {
-        key: 'more',
-        label: 'Mehr',
-        rows: [
-          { key: 'version', label: 'Version', control: 'value', value: '2026.11.28' },
-          {
-            key: 'audit',
-            label: 'Audit-Log',
-            control: 'link',
-            link: { commands: ['/demo/start'] },
-          },
-        ],
-      },
-    ];
-  });
+  protected readonly helpGroups: readonly SettingsGroup[] = [
+    { key: 'links', label: 'Hilfe-Menü', rows: [] },
+    {
+      key: 'more',
+      label: 'Mehr',
+      rows: [
+        { key: 'version', label: 'Version', control: 'value', value: '2026.11.28' },
+        {
+          key: 'audit',
+          label: 'Audit-Log',
+          control: 'link',
+          link: { commands: ['/demo/start'] },
+        },
+      ],
+    },
+  ];
 
   constructor() {
     setTimeout(() => this.state.set({ state: 'ready' }), 600);
@@ -695,7 +670,7 @@ export class DemoSettingsPage {
     this.notices.update((n) => ({ ...n, [key]: value }));
   }
 
-  protected setTicket(key: string, value: boolean): void {
+  protected setLink(key: 'wiki' | 'report', value: string): void {
     this.draft.update((d) => ({ ...d, [key]: value }));
   }
 

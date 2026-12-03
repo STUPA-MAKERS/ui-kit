@@ -16,7 +16,6 @@ export type GraphKind =
   | 'order'
   | 'event'
   | 'budget'
-  | 'ticket'
   | 'todo'
   | 'paperless'
   | 'nextcloud';

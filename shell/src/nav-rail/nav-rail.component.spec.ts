@@ -68,7 +68,7 @@ describe('NavRailComponent', () => {
     const labels = Array.from(rail().querySelectorAll('.rail__main .rail__label')).map((l) =>
       l.textContent?.trim(),
     );
-    expect(labels).toEqual(['Start', 'Anträge', 'Aufgaben', 'Sitzungen', 'Budget', 'Tickets']);
+    expect(labels).toEqual(['Start', 'Anträge', 'Aufgaben', 'Sitzungen', 'Budget', 'Bestellungen']);
     const nav = container.querySelector('nav.rail') as HTMLElement;
     const children = Array.from(nav.children).map((c) => c.className.split(' ')[0]);
     const spacer = children.indexOf('rail__spacer');
@@ -164,7 +164,7 @@ describe('NavRailComponent', () => {
   /** (spec 003133): the rail shows the short label and keeps the full one as the tooltip. */
   it('shows the rail label of an entry and the full label as its title', async () => {
     const nav = NAV.map((i) =>
-      i.key === 'tickets' ? { ...i, label: 'Veranstaltungen', railLabel: 'Events' } : i,
+      i.key === 'orders' ? { ...i, label: 'Veranstaltungen', railLabel: 'Events' } : i,
     );
     await renderRail({ nav });
     const link = within(rail()).getByRole('link', { name: /^Events/ });

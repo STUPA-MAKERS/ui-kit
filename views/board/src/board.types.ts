@@ -14,7 +14,7 @@ export interface PersonRef {
   readonly displayName: string | null;
 }
 
-export type TodoBoardKind = 'team' | 'free' | 'personal' | 'permission';
+export type TodoBoardKind = 'team' | 'free' | 'personal';
 export type TodoLabelColor = 'green' | 'blue' | 'violet' | 'amber' | 'red' | 'gray';
 export type TodoLinkKind =
   | 'application'
@@ -28,13 +28,11 @@ export type TodoLinkKind =
   | 'order'
   | 'event'
   | 'budget'
-  | 'ticket'
   | 'todo'
   | 'paperless'
   | 'nextcloud';
 export type TodoVoteStatus = 'draft' | 'open' | 'closed' | 'cancelled';
 export type TodoVoteResult = 'passed' | 'rejected' | 'tie' | 'elected' | 'runoff' | 'no_majority';
-export type TodoTicketStatus = 'new' | 'in_progress' | 'done' | 'rejected';
 
 export interface TodoColumn {
   readonly id: Uuid;
@@ -57,7 +55,6 @@ export interface TodoLinkDetail {
   readonly meetingTitle?: string | null;
   readonly position?: number | null;
   readonly number?: string | null;
-  readonly status?: TodoTicketStatus | null;
   readonly boardName?: string | null;
   readonly columnName?: string | null;
   readonly isDone?: boolean | null;

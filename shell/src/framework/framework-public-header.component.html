@@ -29,7 +29,7 @@
       variant="header"
       menu="a11y"
       [statementLink]="config.a11yStatement"
-      [reportBarrier]="!!config.reportBarrier"
+      [reportBarrier]="config.reportBarrier?.() ?? ''"
       (action)="action.emit($event)"
     />
     @if (helpItems().length > 0) {
