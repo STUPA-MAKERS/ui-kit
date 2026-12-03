@@ -16,7 +16,6 @@ import {
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   IconComponent,
-  ScrollFadeDirective,
   UiKitTranslatePipe,
   searchShortcutKeys,
 } from '@stupa-makers/ui-kit';
@@ -51,7 +50,6 @@ import { navGroups, type ShellBrand, type ShellNavItem } from '../shell.types';
     NgTemplateOutlet,
     UiKitTranslatePipe,
     IconComponent,
-    ScrollFadeDirective,
   ],
   templateUrl: './nav-rail.component.html',
   styleUrl: './nav-rail.component.scss',

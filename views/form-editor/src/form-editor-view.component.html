@@ -18,7 +18,7 @@
 } @else {
   <div class="fe__cols">
     @if (preview()) {
-      <article class="fe__preview" appScrollFade="y">
+      <article class="fe__preview">
         <h2 class="fe__pv-title">{{ resolved(title()) || ('admin.forms.untitled' | uiKitT) }}</h2>
         @if (resolved(description())) {
           <p class="fe__pv-desc">{{ resolved(description()) }}</p>
@@ -358,7 +358,6 @@
           <textarea
             id="fe-desc"
             rows="3"
-            appScrollFade="y"
             [ngModel]="description()[code] ?? ''"
             (ngModelChange)="setDescription(code, $event)"
             [attr.placeholder]="descFallback() || ('admin.forms.descPlaceholder' | uiKitT)"

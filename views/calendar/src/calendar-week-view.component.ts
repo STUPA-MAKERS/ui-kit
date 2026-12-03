@@ -13,7 +13,7 @@ import type { CalendarEntry } from './calendar.types';
 import { registerUiKitTexts, UI_KIT_INTL } from '@stupa-makers/ui-kit';
 import { UiKitTranslatePipe } from '@stupa-makers/ui-kit';
 import { longDate, shortTime, weekdayName } from './calendar-format';
-import { IconComponent, ScrollFadeDirective } from '@stupa-makers/ui-kit';
+import { IconComponent } from '@stupa-makers/ui-kit';
 import type { CalendarDay } from './calendar-grid.util';
 import {
   type Block,
@@ -52,7 +52,7 @@ interface WeekColumn {
   selector: 'app-calendar-week-view',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconComponent, ScrollFadeDirective, UiKitTranslatePipe],
+  imports: [IconComponent, UiKitTranslatePipe],
   templateUrl: './calendar-week-view.component.html',
   styleUrl: './calendar-week-view.component.scss',
 })

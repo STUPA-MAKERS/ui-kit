@@ -1,6 +1,5 @@
 @use '../../../src/styles/field' as f;
 @use '../../../src/styles/breakpoints' as bp;
-@use 'textarea-glass' as glass;
 @use 'surface-card' as sc;
 
 // The view adds no box of its own: the columns are children of the page, as in the app.
@@ -259,14 +258,12 @@
 .fe__area {
   @include f.box;
   @include f.box-labelled;
-  @include glass.box;
   & {
     align-items: stretch;
   }
 }
 .fe__areaLabel {
   @include f.label;
-  @include glass.label;
 }
 .fe__area:focus-within .fe__areaLabel {
   @include f.label-focus;

@@ -12,7 +12,6 @@ import { DialogBodyDirective, DialogComponent } from '../dialog/dialog.component
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
 import { IconComponent, type IconName } from '../icon/icon.component';
 import { UI_KIT_INTL } from '../intl/intl';
-import { ScrollFadeDirective } from '../scroll-fade/scroll-fade.directive';
 import type { Action, SearchDef } from '../screen/screen.types';
 import { SearchPillComponent } from '../search-pill/search-pill.component';
 import type { SelectOption } from '../select/select.component';
@@ -45,7 +44,6 @@ export interface SelectSheetOption extends SelectOption {
     DialogBodyDirective,
     EmptyStateComponent,
     IconComponent,
-    ScrollFadeDirective,
     SearchPillComponent,
     SkeletonComponent,
   ],

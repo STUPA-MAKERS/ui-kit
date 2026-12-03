@@ -12,7 +12,7 @@ import { Announcer } from '../announce/announcer';
 import { IconComponent } from '../icon/icon.component';
 import { UI_KIT_INTL, type UiKitIntl } from '../intl/intl';
 import { UiKitTranslatePipe } from '../intl/translate.pipe';
-import { searchShortcutKeys, searchShortcutLabel } from './shortcut';
+import { searchShortcutKeys } from './shortcut';
 
 /** The count is read this long after the last change, so typing does not read each step. */
 export const SEARCH_RESULTS_SETTLE_MS = 600;
@@ -35,8 +35,8 @@ export type SearchPillMode = 'button' | 'input';
  *   does the × button with `clearable`. Enter submits no form; it emits `commit`, so
  *   the page can search at once. `busy` swaps the magnifier for a small spinner of the same size (no layout jump).
  * - `button`: looks the same but is a button that emits `activate`, for example to open
- *   the command palette. With `shortcut` it shows the key hint ("Strg+K", "⌘K" on a Mac)
- *   and names the shortcut for screen readers.
+ *   the command palette. With `shortcut` it names the shortcut for screen readers
+ *   (`aria-keyshortcuts`). It shows no key hint (spec 000206).
  *
  * The `[trail]` slot takes a control at the end of the pill, for example the filter
  * button of a list or the account button on a phone. It sits beside the field, never in
@@ -61,7 +61,7 @@ export class SearchPillComponent {
   readonly placeholder = input.required<string>();
   /** The accessible name. Defaults to the placeholder. */
   readonly label = input<string | null>(null);
-  /** Show the shortcut hint (button mode). */
+  /** Name the shortcut for screen readers (button mode). */
   readonly shortcut = input(false);
   /** `lg` is 52px high (the main search), `md` is 44px (a list filter). */
   readonly size = input<'lg' | 'md'>('lg');
@@ -84,7 +84,6 @@ export class SearchPillComponent {
   readonly commit = output<void>();
 
   protected readonly name = computed(() => this.label() ?? this.placeholder());
-  protected readonly keyLabel = computed(() => searchShortcutLabel(this.i18n.lang()));
   protected readonly keys = computed(() => (this.shortcut() ? searchShortcutKeys() : null));
 
   private readonly announcer = inject(Announcer);

@@ -26,7 +26,7 @@ interface FrameworkConfig {
   readonly help?: { readonly items: Signal<readonly Action[]>; readonly wikiUrl?: string };
   readonly publicHead?: { readonly actions: Signal<readonly Action[]> };   // "Anmelden" of the public header
   readonly footer?: { readonly links: readonly { label: string; link: RouteLink }[] };
-  readonly a11yStatement: RouteLink;                       // github.com/STUPA-MAKERS/STUPA-Workflow:000496
+  readonly a11yStatement: RouteLink;                       // the page of the accessibility statement
   readonly reportBarrier?: Signal<string>;                 // "Barriere melden" (002292)
   readonly languages: readonly ShellLanguage[];
   readonly language: { readonly current: Signal<string>; set(value: string): void };
