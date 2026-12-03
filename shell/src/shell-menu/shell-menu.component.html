@@ -50,11 +50,17 @@
         <span class="hm__text">{{ 'menu.statement' | uiKitT }}</span>
       </a>
     }
-    @if (reportBarrier()) {
-      <button type="button" class="hm__item" (click)="pick('reportBarrier')">
+    @if (reportBarrier(); as href) {
+      <a
+        class="hm__item"
+        [href]="href"
+        [attr.target]="barrierInNewTab() ? '_blank' : null"
+        [attr.rel]="barrierInNewTab() ? 'noopener' : null"
+        (click)="onPicked()"
+      >
         <app-icon name="alert" [size]="19" />
         <span class="hm__text">{{ 'menu.reportBarrier' | uiKitT }}</span>
-      </button>
+      </a>
     }
   } @else {
     @for (item of items(); track item.key) {

@@ -79,7 +79,7 @@ import { FOCUS_H1 } from './routes';
           variant="rail"
           menu="a11y"
           [statementLink]="config.a11yStatement"
-          [reportBarrier]="!!config.reportBarrier"
+          [reportBarrier]="config.reportBarrier?.() ?? ''"
           (action)="action.emit($event)"
         />
       }
@@ -97,7 +97,7 @@ import { FOCUS_H1 } from './routes';
           variant="sheet"
           menu="a11y"
           [statementLink]="config.a11yStatement"
-          [reportBarrier]="!!config.reportBarrier"
+          [reportBarrier]="config.reportBarrier?.() ?? ''"
           (action)="action.emit($event)"
         />
       }

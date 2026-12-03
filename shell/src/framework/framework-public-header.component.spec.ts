@@ -12,7 +12,7 @@ async function setUp() {
   const action = jest.fn();
   const config = {
     ...fullConfig(),
-    reportBarrier: true,
+    reportBarrier: signal('https://forms.example.org/barriere'),
     publicHead: { actions: signal([{ key: 'signIn', label: 'Anmelden' }]) },
   };
   const view = await render(FrameworkPublicHeaderComponent, {
