@@ -68,7 +68,6 @@ list/detail geometry (`list-detail.scss`: `--ld-list-width`, `--ld-gap`, `.ld-pa
 that loads the partials one by one adds `@include meta.load-css('rowgroup')` and
 `@include meta.load-css('list-detail')` and `@include meta.load-css('motion')` at the place in its cascade where they belong. These partials emit no CSS
 and are for component stylesheets: `option-menu` (popover and rows of an option list),
-`scroll-fade` (`fade-y`, `fade-x` for the `is-fade-start` and `is-fade-end` classes),
 `dot-parts` (a meta line "A · B · C" without a dot at a line start), `field`,
 `list-pane` (the column, the chips, the scroll area and the hover row menu of a list pane
 (the group heads are `app-list-group`),
@@ -219,7 +218,7 @@ row, page header (`app-page-header`), floating main action (`app-fab`), empty de
 (`app-detail-none`), date block, person avatar and avatar stack, select field (`app-select`, the kit's own
 option list with a popover or a bottom sheet, never the native list), filter chip
 (`app-filter-select`), range chip (`app-range-chip`, `currency` input), search pill with
-`liveSearch()`, file drop zone, drop overlay and `appFileDrop`. Directives `appScrollFade`,
+`liveSearch()`, file drop zone, drop overlay and `appFileDrop`. Directives
 `appTruncated`, `appLongPress`, `appPressSelect`; helpers `downloadBlob`, `formatBytes`,
 `keyParts` and the `capitalize` pipe.
 

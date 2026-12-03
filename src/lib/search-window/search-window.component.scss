@@ -171,9 +171,6 @@
   line-height: var(--lh-small);
   color: var(--color-text-muted);
 }
-.sw__enter {
-  flex: none;
-}
 .sw__empty {
   margin-top: var(--space-2);
 }
@@ -190,8 +187,7 @@
     top: calc(var(--space-4) + var(--app-top-safe-area, 0px));
     max-height: calc(100dvh - 2 * var(--space-4) - var(--app-top-safe-area, 0px));
   }
-  .sw__esc,
-  .sw__enter {
+  .sw__esc {
     display: none;
   }
   .sw__x {

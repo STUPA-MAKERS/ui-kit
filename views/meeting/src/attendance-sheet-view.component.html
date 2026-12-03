@@ -27,7 +27,7 @@
           />
         </div>
 
-        <div class="as__scroll" appScrollFade="y">
+        <div class="as__scroll">
           @if (guestsActive()) {
             <div class="as__guests">
               <ng-container *ngTemplateOutlet="guestsHead(); context: { $implicit: m, query: query() }" />

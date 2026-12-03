@@ -172,13 +172,6 @@
     padding-top: var(--ld-pane-top);
     scroll-padding-top: var(--ld-pane-top);
   }
-  // No fades in the rows: the colour of the head shows that rows are under it, and the rows
-  // run to the bottom edge of the screen. The repeated class wins over the fade of the page (`fade-y`), which can carry three
-  // classes and the attribute of the component.
-  > .ld-pane__rows.ld-pane__rows.ld-pane__rows.ld-pane__rows {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
 }
 // The scroll bar of the rows starts at the lower edge of the head (000601). The rows reach
 // up under the head, so their native bar starts at the top edge of the screen: its track

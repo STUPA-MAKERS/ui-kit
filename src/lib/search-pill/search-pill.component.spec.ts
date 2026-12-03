@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { DefaultUiKitIntl, UI_KIT_INTL } from '../intl/intl';
 import { runAxe } from '../../../testing/a11y';
 import { Announcer } from '../announce/announcer';
 import { SEARCH_RESULTS_SETTLE_MS, SearchPillComponent } from './search-pill.component';
@@ -128,7 +127,7 @@ describe('SearchPillComponent', () => {
   });
 
   describe('button mode', () => {
-    it('is a button that emits activate and shows the shortcut', async () => {
+    it('is a button that emits activate and names the shortcut without a key hint', async () => {
       const activate = jest.fn();
       const { container } = await render(SearchPillComponent, {
         inputs: { mode: 'button', placeholder: 'Antrag, Sitzung, Seite …', shortcut: true },
@@ -136,32 +135,19 @@ describe('SearchPillComponent', () => {
       });
       const button = screen.getByRole('button', { name: 'Antrag, Sitzung, Seite …' });
       expect(button).toHaveAttribute('aria-keyshortcuts', 'Control+K');
-      expect(container.querySelector('kbd')).toHaveTextContent('Strg+K');
-      expect(container.querySelector('kbd')).toHaveAttribute('aria-hidden', 'true');
+      expect(container.querySelector('kbd')).toBeNull();
       expect(screen.queryByRole('searchbox')).toBeNull();
       await userEvent.setup().click(button);
       expect(activate).toHaveBeenCalledTimes(1);
       expect(await runAxe(container)).toHaveNoViolations();
     });
 
-    it('names the key in the reader’s language', async () => {
-      const view = await render(SearchPillComponent, {
-        inputs: { mode: 'button', placeholder: 'Suchen', shortcut: true },
-      });
-      const i18n = TestBed.inject(UI_KIT_INTL) as DefaultUiKitIntl;
-      i18n.setLang('en');
-      view.fixture.detectChanges();
-      expect(view.container.querySelector('kbd')).toHaveTextContent('Ctrl+K');
-      i18n.setLang('de');
-    });
-
     it('uses the Command key on Apple hardware', async () => {
       const platform = jest.spyOn(navigator, 'platform', 'get').mockReturnValue('MacIntel');
-      const { container } = await render(SearchPillComponent, {
+      await render(SearchPillComponent, {
         inputs: { mode: 'button', placeholder: 'Suchen', shortcut: true },
       });
       expect(screen.getByRole('button')).toHaveAttribute('aria-keyshortcuts', 'Meta+K');
-      expect(container.querySelector('kbd')).toHaveTextContent('⌘K');
       platform.mockRestore();
     });
 

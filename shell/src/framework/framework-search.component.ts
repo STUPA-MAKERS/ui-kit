@@ -12,7 +12,7 @@ import {
 } from '../command-palette/command-palette.component';
 import { FRAMEWORK, type SearchHit } from './framework';
 
-/** The search port runs from this length on (github.com/STUPA-MAKERS/STUPA-Workflow:000329). */
+/** The search port runs from this length on (spec 002261). */
 export const SEARCH_MIN = 2;
 /** How long to wait after a keystroke before asking the port. */
 const DEBOUNCE_MS = 180;

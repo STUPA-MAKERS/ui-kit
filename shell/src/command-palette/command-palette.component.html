@@ -104,9 +104,6 @@
                   <app-icon name="archive" [size]="14" />{{ 'palette.archived' | uiKitT }}
                 </span>
               }
-              @if (on) {
-                <span class="kbd pal__enter" aria-hidden="true">Enter</span>
-              }
             </div>
           }
         </div>
@@ -125,14 +122,6 @@
           {{ 'palette.truncated' | uiKitT }}
         </p>
       }
-    </div>
-
-    <div class="pal__keys" aria-hidden="true">
-      <span class="pal__key"
-        ><span class="kbd">↑</span><span class="kbd">↓</span
-        >{{ 'palette.keysSelect' | uiKitT }}</span
-      >
-      <span class="pal__key"><span class="kbd">Enter</span>{{ 'palette.keysOpen' | uiKitT }}</span>
     </div>
   </div>
 }

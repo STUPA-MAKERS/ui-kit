@@ -44,7 +44,6 @@ import {
   type PersonRef,
   PressSelectDirective,
   registerUiKitTexts,
-  ScrollFadeDirective,
   SegmentedComponent,
   type SegmentedOption,
   SheetBodyDirective,
@@ -163,8 +162,7 @@ function writeStore(key: string, value: string | null): void {
 
 /**
  * The chat view (spec 002276): a copy of `app-chat` of STUPA-Workflow, the one
- * chat of the app: application comments, the applicant status sheet, ticket notes and card
- * activity.
+ * chat of the app: application comments, the applicant status sheet and card activity.
  *
  * - Own messages right in the accent, others left with the avatar. Messages of one person
  *   within 5 minutes form a group: one name, one avatar, the time under the last.
@@ -214,7 +212,6 @@ function writeStore(key: string, value: string | null): void {
     ImageThumbComponent,
     NgTemplateOutlet,
     PressSelectDirective,
-    ScrollFadeDirective,
     SegmentedComponent,
     SideSheetComponent,
     SkeletonComponent,
