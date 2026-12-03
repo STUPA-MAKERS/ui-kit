@@ -12,7 +12,7 @@ describe('linkTitle', () => {
   const t = (key: string, params?: Record<string, unknown>): string =>
     params ? `${key}:${String(params['kind'])}` : key;
 
-  /** (spec github.com/STUPA-MAKERS/STUPA-Workflow:003257): a cloud that does not answer, and no access. */
+  /** A cloud that does not answer, and no access (app spec 003257). */
   it('names an unreachable and a hidden Nextcloud file by its kind', () => {
     expect(LINK_ICON.nextcloud).toBe('cloud');
     expect(linkTitle({ kind: 'nextcloud', accessible: false, title: null, unavailable: true }, t)).toBe(
