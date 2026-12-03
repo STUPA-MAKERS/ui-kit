@@ -189,21 +189,18 @@
 
 // The search field above the options (spec 002255), as in the cost centre picker of the app.
 .sel__search {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-2);
-  padding: 0 var(--space-4);
-  height: 2.75rem;
-  border-radius: var(--radius-pill);
-  background: var(--field-bg, var(--color-surface-1));
-  color: var(--field-text, var(--color-text-muted));
-  box-shadow: var(--field-edge, none);
-  @include f.ring;
-}
-.sel__search:focus-within {
-  box-shadow: var(--field-focus, inset 0 0 0 2px var(--color-focus-ring));
+  @include f.box;
+  & {
+    flex: none;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+    padding: 0 var(--space-4);
+    height: 2.75rem;
+    min-height: 0;
+    border-radius: var(--radius-pill);
+    background: var(--field-bg, var(--color-surface-1));
+    color: var(--field-text, var(--color-text-muted));
+  }
 }
 .sel__search--sheet {
   margin: 0 0 var(--space-3);
