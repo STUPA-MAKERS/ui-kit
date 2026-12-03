@@ -290,7 +290,6 @@ export type UiKitBoardTextKey =
   | 'todos.linkKind.order'
   | 'todos.linkKind.event'
   | 'todos.linkKind.paperless'
-  | 'todos.linkKind.ticket'
   | 'todos.linkKind.todo'
   | 'todos.linkKind.vote'
   | 'todos.list.due'

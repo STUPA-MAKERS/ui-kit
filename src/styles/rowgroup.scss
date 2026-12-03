@@ -80,7 +80,7 @@
   padding: var(--space-3) var(--space-4);
 }
 // A settings row with a choice (000631): a label, one choice and the switch, for example
-// "Erledigte Tickets anonymisieren" with the months. The row is its own size container,
+// a switch with a time span such as "nach 12 Monaten". The row is its own size container,
 // because its width, not the width of the screen, decides whether the three fit on one line
 // (a dialog on a desktop is as narrow as a phone). On a wide row the choice sits between the
 // label and the switch. On a narrow row the label and the switch share the first line and

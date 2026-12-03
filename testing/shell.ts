@@ -41,10 +41,10 @@ export const NAV: ShellNavItem[] = [
     place: 'main',
   },
   {
-    key: 'tickets',
-    path: '/tickets',
-    label: 'Tickets',
-    icon: 'ticket',
+    key: 'orders',
+    path: '/orders',
+    label: 'Bestellungen',
+    icon: 'package',
     place: 'main',
   },
   {
@@ -64,7 +64,7 @@ export const BRAND: ShellBrand = {
   mark: 'assets/mark.svg',
 };
 
-/** A mark like the one of an app: a count on "Aufgaben" and "Tickets". */
+/** A mark like the one of an app: a count on "Aufgaben" and "Bestellungen". */
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-test-mark',
@@ -89,6 +89,6 @@ export class TestMarkComponent {
   readonly key = input.required<string>();
   readonly part = input<NavMarkPart>('visual');
   protected count(): number {
-    return { tasks: 8, tickets: 2 }[this.key()] ?? 0;
+    return { tasks: 8, orders: 2 }[this.key()] ?? 0;
   }
 }

@@ -122,8 +122,13 @@ export class ShellMenuComponent {
    * which opens in a new tab. (spec 002798)
    */
   readonly statementLink = input<RouteLink | string>({ commands: ['/accessibility'] });
-  /** Show "Barriere melden" after the statement link. (spec 002292) */
-  readonly reportBarrier = input(false);
+  /**
+   * The address of "Barriere melden" after the statement link; empty hides the entry.
+   * (spec 002292)
+   */
+  readonly reportBarrier = input('');
+  /** An `http` or `https` address opens in a new tab, a `mailto:` address does not. */
+  protected readonly barrierInNewTab = computed(() => /^https?:/i.test(this.reportBarrier()));
 
   /** An entry of "Hilfe" without a route or a link was chosen: its key. */
   readonly action = output<string>();

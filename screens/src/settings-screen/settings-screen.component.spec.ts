@@ -18,13 +18,13 @@ import {
 const GROUPS: readonly SettingsGroup[] = [
   { key: 'wiki', label: 'Wiki', rows: [] },
   {
-    key: 'tickets',
-    label: 'Tickets',
+    key: 'archive',
+    label: 'Archiv',
     rows: [
-      { key: 'public', label: 'Tickets ohne Konto erlauben', control: 'switch', value: true },
+      { key: 'public', label: 'Archiv öffentlich zeigen', control: 'switch', value: true },
       {
         key: 'anon',
-        label: 'Erledigte Tickets anonymisieren',
+        label: 'Alte Einträge löschen',
         meta: 'Nach 12 Monaten',
         control: 'switch',
         value: false,
@@ -59,7 +59,7 @@ const GROUPS: readonly SettingsGroup[] = [
   template: `
     <div [style.width.px]="width()">
       <app-settings-screen
-        [head]="{ title: 'Hilfe & Tickets' }"
+        [head]="{ title: 'Einstellungen' }"
         [groups]="groups"
         [state]="state()"
         [save]="save()"
@@ -103,13 +103,13 @@ class NoticeHost {
   readonly notice = signal<{ kind: 'error'; text: string } | null>(null);
 }
 
-/** Hilfe & Tickets: a skeleton for the Wiki slot, and the blocked senders in every state. */
+/** A skeleton for the Wiki slot, and a group that shows in every state. */
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
   imports: [SettingsScreenComponent, ScreenGroupDirective, ScreenSkeletonDirective],
   template: `
-    <app-settings-screen [head]="{ title: 'Hilfe & Tickets' }" [groups]="groups" [state]="state()">
+    <app-settings-screen [head]="{ title: 'Einstellungen' }" [groups]="groups" [state]="state()">
       <ng-template screenGroup="wiki"><p>Adresse des Handbuchs</p></ng-template>
       <ng-template screenSkeleton="wiki"><p>Grauer Platzhalter</p></ng-template>
       <ng-template screenGroup="blocked"><p>Keine gesperrten Absender</p></ng-template>
@@ -132,8 +132,8 @@ async function setup(inputs: Partial<{ width: number }> = {}) {
 describe('SettingsScreenComponent', () => {
   it('shows the title, one section per labelled group and the slot of a group', async () => {
     await setup();
-    expect(screen.getByRole('heading', { level: 1, name: 'Hilfe & Tickets' })).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 2, name: 'Tickets' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Einstellungen' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Archiv' })).toBeTruthy();
     expect(screen.getByText('Adresse des Handbuchs')).toBeTruthy();
     expect(screen.getByText('Nach 12 Monaten')).toBeTruthy();
     expect(screen.getByText('2026.11.28')).toBeTruthy();
@@ -142,7 +142,7 @@ describe('SettingsScreenComponent', () => {
 
   it('reports a switch change with its key, and not for a disabled row', async () => {
     const { host } = await setup();
-    await userEvent.click(screen.getByRole('switch', { name: /Erledigte Tickets/ }));
+    await userEvent.click(screen.getByRole('switch', { name: /Alte Einträge/ }));
     expect(host.onChange).toHaveBeenCalledWith({ key: 'anon', value: true });
     expect(screen.getByRole('switch', { name: /Gesperrt/ }).hasAttribute('disabled')).toBe(true);
     expect(host.onChange).toHaveBeenCalledTimes(1);

@@ -34,7 +34,6 @@ export const BOARD_ICON: Record<TodoBoardKind, IconName> = {
   personal: 'user',
   team: 'network',
   free: 'kanban',
-  permission: 'ticket',
 };
 
 export const LINK_ICON: Record<TodoLinkKind, IconName> = {
@@ -49,7 +48,6 @@ export const LINK_ICON: Record<TodoLinkKind, IconName> = {
   order: 'package',
   event: 'cal',
   budget: 'pie',
-  ticket: 'chat',
   todo: 'circleok',
   paperless: 'archive',
 };
@@ -66,7 +64,6 @@ export const LINK_KIND_LABEL: Record<TodoLinkKind, UiKitTextKey> = {
   order: 'todos.linkKind.order',
   event: 'todos.linkKind.event',
   budget: 'todos.linkKind.budget',
-  ticket: 'todos.linkKind.ticket',
   todo: 'todos.linkKind.todo',
   paperless: 'todos.linkKind.paperless',
 };
@@ -118,12 +115,11 @@ function linkDay(link: TodoLink, today: string, locale: string): string | null {
 /** The link line of a tile: "Sitzung · Sondersitzung Haushalt 2027 · Di, 03.11.". */
 export function linkLine(link: TodoLink, today: string, locale: string, t: Translate): string {
   const kind = t(LINK_KIND_LABEL[link.kind]);
-  const number = link.kind === 'ticket' && link.detail?.number ? link.detail.number : null;
   const money = link.kind === 'invoice' || link.kind === 'expense' || link.kind === 'order';
   const amount = money && link.detail?.amount ? formatMoney(link.detail.amount, locale) : null;
   return !link.accessible || !link.title
     ? linkTitle(link, t)
-    : [kind, number, link.title, amount, linkDay(link, today, locale)].filter(isPart).join(' · ');
+    : [kind, link.title, amount, linkDay(link, today, locale)].filter(isPart).join(' · ');
 }
 
 /** The filters of the board and the list view; all run in the browser. */
@@ -322,7 +318,7 @@ export function insertTile<B extends TileBoard & { readonly id: Uuid }>(
 
 /**
  * Tell if a card may move from a board of kind `from` to a board of kind `to`. A card of a
- * shared board (team, free, permission) never moves into a personal board: the server refuses it with
+ * shared board (team, free) never moves into a personal board: the server refuses it with
  * 403 `transfer_to_personal`, because the comments, files and links would then leave the
  * reach of everyone else on the board. The transfer dialog and every drop list ask this.
  */
@@ -352,7 +348,6 @@ export const DROP_ENTER: Record<TodoBoardKind, (drag: DragSource) => boolean> = 
   personal: dropEnter('personal'),
   team: dropEnter('team'),
   free: dropEnter('free'),
-  permission: dropEnter('permission'),
 };
 
 /** Drop a card from the board (archived). */
