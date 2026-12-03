@@ -538,8 +538,25 @@ export class SelectFieldComponent implements ControlValueAccessor {
       this.place(menu);
       this.placed.set(true);
       this.reveal(this.active());
-      if (this.search()) document.getElementById(this.searchId())?.focus();
+      // The menu is `visibility: hidden` until `placed` renders, and a hidden input takes no focus.
+      if (this.search()) this.focusWhenShown(this.searchId());
     });
+  }
+
+  /**
+   * Focus an element of the menu once it is visible: the menu is `visibility: hidden` until
+   * `placed` renders, and a hidden element takes no focus. Its children inherit the
+   * visibility through a transition, which still runs for a moment with reduced motion
+   * (`transition-duration: 0.01ms`), so this waits for the element itself (at most 10 frames).
+   */
+  private focusWhenShown(id: string, frames = 10): void {
+    const el = document.getElementById(id);
+    if (!el || !this.open()) return;
+    if (getComputedStyle(el).visibility === 'visible' || frames <= 0) {
+      el.focus();
+      return;
+    }
+    requestAnimationFrame(() => this.focusWhenShown(id, frames - 1));
   }
 
   private close(returnFocus: boolean): void {
