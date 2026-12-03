@@ -4,7 +4,7 @@ title: One search field picks groups and persons
 kind: functional
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-02
+updated: 2026-12-03
 replaces:
   - "000742"
 implementation: null

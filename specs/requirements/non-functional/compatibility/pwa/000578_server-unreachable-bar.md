@@ -4,7 +4,7 @@ title: The offline bar shows when the server is unreachable
 kind: non-functional
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-02
+updated: 2026-12-03
 implementation: null
 scope:
   - src/lib

@@ -4,7 +4,7 @@ title: Texts do not refer to old tasks
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-02
+updated: 2026-12-03
 implementation:
   - .claude/
   - specs/
