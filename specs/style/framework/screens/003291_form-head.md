@@ -2,7 +2,7 @@
 id: "003291"
 title: Every form head is the one component app-form-head
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-03
 implementation:
