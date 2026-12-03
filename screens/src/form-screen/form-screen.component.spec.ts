@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, screen, waitFor } from '@testing-library/angular';
@@ -161,4 +163,15 @@ describe('FormScreenComponent', () => {
       expect(await runAxe(view.container)).toHaveNoViolations();
     },
   );
+});
+
+// 003290: the icon stands in the corner of the head, as far from the side as from the top.
+describe('FormScreen head inset', () => {
+  const scss = readFileSync(join(__dirname, 'form-screen.component.scss'), 'utf8');
+
+  it('sets the side inset to half of the bar height less the icon', () => {
+    expect(scss).toContain('--fs-side: calc((var(--fs-bar) - var(--fs-icon)) / 2);');
+    expect(scss).toContain('min-height: var(--fs-bar);');
+    expect(scss).toContain('--fs-icon: 18px;');
+  });
 });

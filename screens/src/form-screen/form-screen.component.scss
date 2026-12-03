@@ -22,13 +22,16 @@
 // The head bar of a form in place of a detail (001890): icon and title at the start,
 // "Abbrechen" at the end, one line on the surface one step up. The label of "Abbrechen" ends
 // at the side inset, so its pill (12px around the label) stands 12px closer to the edge (001891).
+// The icon stands in the corner: as far from the side as from the top (003290).
 .fs__head {
-  --fs-side: var(--space-6);
+  --fs-bar: 60px;
+  --fs-icon: 18px;
+  --fs-side: calc((var(--fs-bar) - var(--fs-icon)) / 2);
   display: flex;
   flex: none;
   align-items: center;
   gap: var(--space-2);
-  min-height: 60px;
+  min-height: var(--fs-bar);
   padding-block: var(--space-2);
   padding-inline: var(--fs-side) calc(var(--fs-side) - var(--space-3));
   border-bottom: var(--border-width) solid var(--color-border);
