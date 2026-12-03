@@ -336,7 +336,7 @@ specs/
 | [001780](requirements/non-functional/usability/layout/001780_calendar-month-segments.md) | Each day of the month grid is a segment of its own | approved |
 | [001890](requirements/non-functional/usability/layout/001890_form-head-bar.md) | A form in place of a detail has the head bar of "Antrag bearbeiten" | approved |
 | [001891](requirements/non-functional/usability/layout/001891_form-head-cancel-inset.md) | The label of "Abbrechen" in a form head ends at the side inset | replaced |
-| [003290](requirements/non-functional/usability/layout/003290_form-head-icon-corner.md) | The icon of a form head stands as far from the side as from the top | approved |
+| [003290](requirements/non-functional/usability/layout/003290_form-head-icon-corner.md) | The icon of a form head stands as far from the side as from the top | draft |
 | [001895](requirements/non-functional/usability/layout/001895_scroll-lock-any-close-order.md) | The page scrolls again when the last overlay closes, in any order | approved |
 | [001930](requirements/non-functional/usability/layout/001930_pane-page-rail-stays.md) | A pane page scrolls inside itself, so the rail stays in place | approved |
 | [001931](requirements/non-functional/usability/layout/001931_wide-list-head-solid.md) | The head of a wide list column stays solid, also on a fast scroll | replaced |
@@ -379,7 +379,7 @@ specs/
 | [002240](style/framework/screens/002240_list-detail-screen.md) | The list/detail screen has a fixed interface | approved |
 | [002241](style/framework/screens/002241_detail-screen.md) | The detail screen has a fixed interface | approved |
 | [002242](style/framework/screens/002242_form-screen.md) | The form screen has a fixed interface | approved |
-| [003291](style/framework/screens/003291_form-head.md) | Every form head is the one component app-form-head | approved |
+| [003291](style/framework/screens/003291_form-head.md) | Every form head is the one component app-form-head | draft |
 | [002243](style/framework/screens/002243_wizard-screen.md) | The wizard screen has a fixed interface | approved |
 | [002244](style/framework/screens/002244_settings-screen.md) | The settings screen has a fixed interface | approved |
 | [002245](style/framework/screens/002245_public-screen.md) | The public screen has a fixed interface | approved |

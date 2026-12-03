@@ -1,7 +1,7 @@
 // The head bar of a form (001890): 60px on the surface one step up, a hairline below. The
 // icon stands as far from the side as from the top, the title 12px after it, and the glyph of
-// the X ends at the same inset; the X is a button of a group, 48px around an 18px glyph, so
-// it stands 15px closer to the edge (003290).
+// the X ends at the same inset; the X is a round button, 40px around an 18px glyph, so it
+// stands 11px closer to the edge (003290).
 :host {
   --fh-side: var(--form-head-side, calc((60px - 18px) / 2));
   display: flex;
@@ -9,7 +9,7 @@
   gap: var(--space-3);
   min-height: 60px;
   padding-block: var(--space-2);
-  padding-inline: var(--fh-side) max(0px, calc(var(--fh-side) - (48px - 18px) / 2));
+  padding-inline: var(--fh-side) max(0px, calc(var(--fh-side) - (var(--control-height) - 18px) / 2));
   border-bottom: var(--border-width) solid var(--color-border);
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;

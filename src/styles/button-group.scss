@@ -347,3 +347,10 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__s
   min-width: 0;
   border-radius: 50%;
 }
+
+// The X of a form head (app-form-head, 003290) is round: 40px wide like it is high, around
+// its 18px glyph.
+.form-head .btn-grp.btn-grp .btn--icon {
+  width: var(--control-height);
+  min-width: 0;
+}

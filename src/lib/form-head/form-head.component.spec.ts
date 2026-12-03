@@ -41,8 +41,10 @@ describe('FormHeadComponent', () => {
     expect(scss).toContain('gap: var(--space-3);');
     expect(scss).toContain('min-height: 60px;');
     expect(scss).toContain(
-      'padding-inline: var(--fh-side) max(0px, calc(var(--fh-side) - (48px - 18px) / 2));',
+      'padding-inline: var(--fh-side) max(0px, calc(var(--fh-side) - (var(--control-height) - 18px) / 2));',
     );
     expect(scss).toContain('border-bottom: var(--border-width) solid var(--color-border);');
+    const group = readFileSync(join(__dirname, '../../styles/button-group.scss'), 'utf8');
+    expect(group).toMatch(/\.form-head \.btn-grp\.btn-grp \.btn--icon \{\s*width: var\(--control-height\);/);
   });
 });
