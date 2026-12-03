@@ -36,7 +36,7 @@ export class FormSlotDirective {
   readonly appFormSlot = input.required<string>();
   readonly template = inject<TemplateRef<FormSlotContext>>(TemplateRef);
 
-  static ngTemplateContextGuard(_dir: FormSlotDirective, _ctx: unknown): ctx is FormSlotContext {
+  static ngTemplateContextGuard(_dir: FormSlotDirective, _ctx: unknown): _ctx is FormSlotContext {
     return true;
   }
 }
