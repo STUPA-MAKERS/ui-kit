@@ -50,6 +50,7 @@ export const LINK_ICON: Record<TodoLinkKind, IconName> = {
   budget: 'pie',
   todo: 'circleok',
   paperless: 'archive',
+  nextcloud: 'cloud',
 };
 
 export const LINK_KIND_LABEL: Record<TodoLinkKind, UiKitTextKey> = {
@@ -66,6 +67,7 @@ export const LINK_KIND_LABEL: Record<TodoLinkKind, UiKitTextKey> = {
   budget: 'todos.linkKind.budget',
   todo: 'todos.linkKind.todo',
   paperless: 'todos.linkKind.paperless',
+  nextcloud: 'todos.linkKind.nextcloud',
 };
 
 /** The colour of a due date: overdue red, today and tomorrow amber. */
@@ -91,8 +93,14 @@ export function dueInfo(day: string, today: string, locale: string, t: Translate
   return { date, note: t(n === 0 ? 'todos.due.today' : 'todos.due.tomorrow'), tone: 'soon' };
 }
 
-/** The title of a link, or "<Kind> (kein Zugriff)". */
-export function linkTitle(link: Pick<TodoLink, 'kind' | 'accessible' | 'title'>, t: Translate): string {
+/** The title of a link, "<Kind> (nicht erreichbar)" or "<Kind> (kein Zugriff)". */
+export function linkTitle(
+  link: Pick<TodoLink, 'kind' | 'accessible' | 'title' | 'unavailable'>,
+  t: Translate,
+): string {
+  if (link.unavailable) {
+    return t('todos.link.unavailable', { kind: t(LINK_KIND_LABEL[link.kind]) });
+  }
   if (!link.accessible || !link.title) {
     return t('todos.link.noAccess', { kind: t(LINK_KIND_LABEL[link.kind]) });
   }

@@ -17,7 +17,8 @@ export type GraphKind =
   | 'event'
   | 'budget'
   | 'todo'
-  | 'paperless';
+  | 'paperless'
+  | 'nextcloud';
 
 /** Where a relation comes from: a link that a person set, or a built-in relation. */
 export type GraphSource = 'link' | 'builtin';
