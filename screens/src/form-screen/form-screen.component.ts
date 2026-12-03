@@ -14,10 +14,11 @@ import {
 } from '@angular/core';
 import {
   ButtonComponent,
+  ButtonGroupComponent,
   ConfirmDialogComponent,
   FabComponent,
   FabGroupComponent,
-  IconComponent,
+  FormHeadComponent,
   ListDetailBarComponent,
   ListDetailNav,
   ListDetailNavDirective,
@@ -64,11 +65,12 @@ export interface FormScreenDiscard {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     ButtonComponent,
+    ButtonGroupComponent,
     ConfirmDialogComponent,
     FabComponent,
     FabGroupComponent,
     FormComponent,
-    IconComponent,
+    FormHeadComponent,
     ListDetailBarComponent,
     ListDetailNavDirective,
   ],

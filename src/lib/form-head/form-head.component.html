@@ -1,0 +1,22 @@
+<app-icon class="form-head__icon" [name]="icon()" [size]="18" aria-hidden="true" />
+<p class="form-head__text">
+  <span
+    class="form-head__title"
+    role="heading"
+    [attr.aria-level]="level()"
+    [id]="headingId()"
+    [attr.lang]="lang() || null"
+    >{{ heading() }}</span
+  >
+  @if (subtitle()) {
+    <span class="form-head__subtitle">{{ subtitle() }}</span>
+  }
+</p>
+@if (!docked() && closable()) {
+  <app-button-group>
+    <app-button variant="text" [iconOnly]="true" [ariaLabel]="xLabel()" (click)="cancel.emit()"
+      ><app-icon name="x"
+    /></app-button>
+  </app-button-group>
+}
+<ng-content />

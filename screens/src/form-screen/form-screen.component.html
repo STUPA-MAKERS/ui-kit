@@ -2,27 +2,27 @@
   @if (ownBar()) {
     <app-list-detail-bar />
   }
-  <header class="fs__head" [class.fs__head--docked]="docked()">
-    <app-icon class="fs__icon" [name]="icon()" [size]="18" aria-hidden="true" />
-    <h1 class="fs__text" [id]="titleId">
-      <span class="fs__title" [attr.lang]="head().lang?.value ?? null">{{ head().title }}</span>
-      @if (subtitle()) {
-        <span class="fs__subtitle">{{ subtitle() }}</span>
-      }
-    </h1>
-    @if (!docked()) {
-      @if (discard(); as d) {
-        @if (dirty() && !phone()) {
+  <app-form-head
+    class="fs__head"
+    [icon]="icon()"
+    [heading]="head().title"
+    [subtitle]="subtitle()"
+    [headingId]="titleId"
+    [level]="1"
+    [lang]="head().lang?.value"
+    [docked]="docked()"
+    [closable]="discard() === null"
+    (cancel)="onCancel()"
+  >
+    @if (!docked() && discard(); as d) {
+      @if (dirty() && !phone()) {
+        <app-button-group>
           <app-button variant="text" (click)="onDiscard()">{{ d.label }}</app-button>
-        }
-      } @else {
-        <app-button variant="text" (click)="onCancel()">{{
-          intl.translate('confirm.cancel')
-        }}</app-button>
+        </app-button-group>
       }
     }
     <span class="fs__fade" aria-hidden="true"></span>
-  </header>
+  </app-form-head>
 
   <div class="fs__body" [attr.aria-labelledby]="titleId" role="region">
     <app-form

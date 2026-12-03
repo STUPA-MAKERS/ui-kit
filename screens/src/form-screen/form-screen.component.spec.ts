@@ -64,7 +64,9 @@ describe('FormScreenComponent', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Buchung anlegen/ })).toBeTruthy();
     expect(screen.getByText('Kultur')).toBeTruthy();
     expect(document.querySelector('[data-icon="swap"]')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Abbrechen' })).toBeTruthy();
+    const close = screen.getByRole('button', { name: 'Abbrechen' });
+    expect(close.querySelector('[data-icon="x"]')).toBeTruthy();
+    expect(close.textContent?.trim()).toBe('');
   });
 
   it('shows Speichern only while there are changes and submits a valid form', async () => {
@@ -139,7 +141,7 @@ describe('FormScreenComponent', () => {
       const { host } = await setup();
       const bar = document.querySelector('app-list-detail-bar');
       expect(bar?.textContent).toContain('Buchung anlegen');
-      expect(document.querySelector('.fs__head--docked')).toBeTruthy();
+      expect(document.querySelector('.fs__head.form-head--docked')).toBeTruthy();
       expect(document.querySelector('app-form-screen.fs--framed')).toBeNull();
       await userEvent.click(screen.getByRole('button', { name: 'Abbrechen' }));
       expect(host.onCancel).toHaveBeenCalledTimes(1);
