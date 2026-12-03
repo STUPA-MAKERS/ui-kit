@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChildren,
   effect,
   inject,
   input,
@@ -29,6 +30,7 @@ import {
 } from '@stupa-makers/ui-kit';
 
 import { FormComponent, type FormValue } from '../form/form.component';
+import { FormSlotDirective } from '../form/form-slot.directive';
 import { injectWidthClass } from '../width';
 
 /** The submit button of a form screen. (spec 002242) */
@@ -75,6 +77,9 @@ export interface FormScreenDiscard {
   styleUrl: './form-screen.component.scss',
 })
 export class FormScreenComponent {
+  /** The `appFormSlot` templates of the screen; the form renders them (spec 002255). */
+  protected readonly slots = contentChildren(FormSlotDirective);
+
   readonly head = input.required<ScreenHead>();
   /** The icon of the thing for a new one, the pen for an edit (001890). */
   readonly icon = input<IconName>('edit');

@@ -73,6 +73,17 @@ class SignalHost {
   readonly choice = signal('a');
 }
 
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: true,
+  imports: [SelectFieldComponent],
+  template: `<app-select label="Suche" search [options]="options" [(value)]="choice" />`,
+})
+class SearchHost {
+  readonly options = OPTIONS;
+  readonly choice = signal('a');
+}
+
 function setPhone(matches: boolean): void {
   window.matchMedia = ((query: string) => ({
     matches: matches && query.includes('max-width'),
@@ -679,6 +690,38 @@ describe('SelectFieldComponent', () => {
       view.fixture.detectChanges();
       await userEvent.click(screen.getByRole('option', { name: 'Delta' }));
       expect(host.choice()).toBe('d');
+    });
+  });
+
+  describe('search', () => {
+    it('filters the options by their label and picks with the arrow keys and Enter', async () => {
+      const view = await render(SearchHost);
+      const tick = async (): Promise<void> => {
+        await new Promise((r) => setTimeout(r));
+        view.fixture.detectChanges();
+      };
+      await userEvent.click(screen.getByRole('combobox', { name: 'Suche' }));
+      await tick();
+      const input = screen.getByRole('combobox', { name: 'Suchen' });
+      expect(input).toHaveFocus();
+      await userEvent.type(input, 'BE');
+      await tick();
+      const names = screen.getAllByRole('option').map((o) => o.textContent?.trim());
+      expect(names).toEqual(['Beta', 'Berlin']);
+      await userEvent.keyboard('{ArrowDown}{Enter}');
+      expect(view.fixture.componentInstance.choice()).toBe('c');
+      expect(screen.queryByRole('listbox')).toBeNull();
+    });
+
+    it('says that nothing matches', async () => {
+      const view = await render(SearchHost);
+      await userEvent.click(screen.getByRole('combobox', { name: 'Suche' }));
+      await new Promise((r) => setTimeout(r));
+      view.fixture.detectChanges();
+      await userEvent.type(screen.getByRole('combobox', { name: 'Suchen' }), 'zzz');
+      view.fixture.detectChanges();
+      expect(screen.queryByRole('option')).toBeNull();
+      expect(screen.getByText('Keine Treffer')).toBeInTheDocument();
     });
   });
 

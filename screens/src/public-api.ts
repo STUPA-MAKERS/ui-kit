@@ -8,6 +8,7 @@ export * from './width';
 export * from './list-detail-screen/list-detail-screen.component';
 export * from './detail-screen/detail-screen.component';
 export * from './form/form.component';
+export * from './form/form-slot.directive';
 export * from './form/form.rules';
 export * from './form-screen/form-screen.component';
 export * from './wizard-screen/wizard-screen.component';

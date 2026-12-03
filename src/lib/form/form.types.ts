@@ -69,6 +69,8 @@ export type RepeatFieldDef = FieldBase & {
   readonly addLabel: string;
 };
 export type DisplayFieldDef = FieldBase & { readonly kind: 'display'; readonly text: string };
+/** A field that the app renders with an `appFormSlot` template of its key. (spec 002255) */
+export type SlotFieldDef = FieldBase & { readonly kind: 'slot' };
 
 /** One field of a form, of a fixed kind. (spec 002255) */
 export type FieldDef =
@@ -81,7 +83,8 @@ export type FieldDef =
   | FileFieldDef
   | MarkdownFieldDef
   | RepeatFieldDef
-  | DisplayFieldDef;
+  | DisplayFieldDef
+  | SlotFieldDef;
 
 /** One section of a form; a wizard shows each section as a step. (spec 002255) */
 export interface FormSection {

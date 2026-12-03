@@ -138,6 +138,8 @@ export class SelectFieldComponent implements ControlValueAccessor {
   readonly clearable = input(true, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly options = input<readonly SelectFieldOption[]>([]);
+  /** A search field above the options filters them by their label (spec 002255). */
+  readonly search = input(false, { transform: booleanAttribute });
   readonly id = input(`app-select-${nextId++}`);
   /** The chosen value. Two-way for a signal; a form control writes it too. */
   readonly value = model('');
@@ -157,13 +159,24 @@ export class SelectFieldComponent implements ControlValueAccessor {
   private readonly formDisabled = signal(false);
   protected readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
 
+  /** The text of the search field. */
+  protected readonly query = signal('');
+
+  /** The options that the search keeps, all of them without a search. */
+  private readonly shown = computed<readonly SelectFieldOption[]>(() => {
+    const needle = this.search() ? this.query().trim().toLocaleLowerCase() : '';
+    const all = this.options();
+    return needle ? all.filter((o) => o.label.toLocaleLowerCase().includes(needle)) : all;
+  });
+
   protected readonly listId = computed(() => `${this.id()}-list`);
+  protected readonly searchId = computed(() => `${this.id()}-search`);
   protected readonly labelId = computed(() => `${this.id()}-label`);
 
   protected readonly rows = computed<readonly Row[]>(() => {
     const text = this.placeholder();
     const clear: readonly Row[] =
-      text && this.clearable() && !this.required()
+      text && this.clearable() && !this.required() && !this.query().trim()
         ? [
             {
               value: '',
@@ -176,7 +189,7 @@ export class SelectFieldComponent implements ControlValueAccessor {
             },
           ]
         : [];
-    const options = this.options().map((opt, i) => ({
+    const options = this.shown().map((opt, i) => ({
       value: opt.value,
       label: opt.label,
       disabled: !!opt.disabled,
@@ -189,7 +202,7 @@ export class SelectFieldComponent implements ControlValueAccessor {
   });
 
   protected readonly sections = computed<readonly Section[]>(() => {
-    const groups = this.options().map((o) => o.group ?? null);
+    const groups = this.shown().map((o) => o.group ?? null);
     const offset = this.rows().length - groups.length;
     return this.rows().reduce<readonly Section[]>((sections, row, i) => {
       const group = i < offset ? null : groups[i - offset];
@@ -305,6 +318,22 @@ export class SelectFieldComponent implements ControlValueAccessor {
    */
   protected onTriggerKeyUp(event: KeyboardEvent): void {
     if (event.key === ' ') event.preventDefault();
+  }
+
+  /** Keys in the search field: the list keys, while the letters go into the field. */
+  protected onSearchKey(event: KeyboardEvent, inSheet: boolean): void {
+    if (this.printable(event) || event.key === 'Backspace' || event.key === 'Delete') return;
+    if (event.key === 'Home' || event.key === 'End') return;
+    if (inSheet && (event.key === 'Escape' || event.key === 'Tab')) return;
+    this.onOpenKey(event);
+  }
+
+  /** The search changed: the first enabled row of the new list is active. */
+  protected onSearch(text: string): void {
+    this.query.set(text);
+    this.active.set(this.step(-1, 1));
+    this.viaKeys.set(true);
+    this.reveal(this.active());
   }
 
   /** Keys on the listbox in the phone sheet. Escape and Tab belong to the sheet. */
@@ -495,7 +524,7 @@ export class SelectFieldComponent implements ControlValueAccessor {
       // The sheet focuses its first control after its render; the listbox goes after.
       this.afterRender(() => {
         this.later(() => {
-          document.getElementById(this.listId())?.focus();
+          document.getElementById(this.search() ? this.searchId() : this.listId())?.focus();
           this.reveal(this.active());
         });
       });
@@ -509,6 +538,7 @@ export class SelectFieldComponent implements ControlValueAccessor {
       this.place(menu);
       this.placed.set(true);
       this.reveal(this.active());
+      if (this.search()) document.getElementById(this.searchId())?.focus();
     });
   }
 
@@ -517,6 +547,7 @@ export class SelectFieldComponent implements ControlValueAccessor {
     this.open.set(false);
     this.placed.set(false);
     this.active.set(-1);
+    this.query.set('');
     this.clearTimer();
     this.typed = '';
     this.onTouched();
