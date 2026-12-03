@@ -19,10 +19,10 @@
   background: var(--color-surface-1);
 }
 
-// The head bar of a form in place of a detail (001890): icon and title at the start,
-// "Abbrechen" at the end, one line on the surface one step up. The label of "Abbrechen" ends
-// at the side inset, so its pill (12px around the label) stands 12px closer to the edge (001891).
-// The icon stands in the corner: as far from the side as from the top (003290).
+// The head bar of a form in place of a detail (001890): icon and title at the start, the X
+// at the end, one line on the surface one step up. The icon stands in the corner, as far
+// from the side as from the top; the glyph of the X ends at the same inset (003290), so the
+// round button (40px around a 20px glyph) stands 10px closer to the edge.
 .fs__head {
   --fs-bar: 60px;
   --fs-icon: 18px;
@@ -30,10 +30,10 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-height: var(--fs-bar);
   padding-block: var(--space-2);
-  padding-inline: var(--fs-side) calc(var(--fs-side) - var(--space-3));
+  padding-inline: var(--fs-side) calc(var(--fs-side) - (var(--control-height) - 20px) / 2);
   border-bottom: var(--border-width) solid var(--color-border);
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;

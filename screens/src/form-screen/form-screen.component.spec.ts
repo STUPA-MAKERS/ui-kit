@@ -66,7 +66,9 @@ describe('FormScreenComponent', () => {
     expect(screen.getByRole('heading', { level: 1, name: /Buchung anlegen/ })).toBeTruthy();
     expect(screen.getByText('Kultur')).toBeTruthy();
     expect(document.querySelector('[data-icon="swap"]')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Abbrechen' })).toBeTruthy();
+    const close = screen.getByRole('button', { name: 'Abbrechen' });
+    expect(close.querySelector('[data-icon="x"]')).toBeTruthy();
+    expect(close.textContent?.trim()).toBe('');
   });
 
   it('shows Speichern only while there are changes and submits a valid form', async () => {
@@ -173,5 +175,9 @@ describe('FormScreen head inset', () => {
     expect(scss).toContain('--fs-side: calc((var(--fs-bar) - var(--fs-icon)) / 2);');
     expect(scss).toContain('min-height: var(--fs-bar);');
     expect(scss).toContain('--fs-icon: 18px;');
+    expect(scss).toMatch(/\.fs__head \{[^}]*gap: var\(--space-3\);/);
+    expect(scss).toContain(
+      'padding-inline: var(--fs-side) calc(var(--fs-side) - (var(--control-height) - 20px) / 2);',
+    );
   });
 });

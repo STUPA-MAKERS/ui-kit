@@ -16,9 +16,13 @@
           <app-button variant="text" (click)="onDiscard()">{{ d.label }}</app-button>
         }
       } @else {
-        <app-button variant="text" (click)="onCancel()">{{
-          intl.translate('confirm.cancel')
-        }}</app-button>
+        <app-button
+          class="fs__close"
+          variant="text"
+          [iconOnly]="true"
+          [ariaLabel]="intl.translate('confirm.cancel')"
+          (click)="onCancel()"
+        ><app-icon name="x" /></app-button>
       }
     }
     <span class="fs__fade" aria-hidden="true"></span>
