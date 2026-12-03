@@ -379,6 +379,7 @@ specs/
 | [002240](style/framework/screens/002240_list-detail-screen.md) | The list/detail screen has a fixed interface | approved |
 | [002241](style/framework/screens/002241_detail-screen.md) | The detail screen has a fixed interface | approved |
 | [002242](style/framework/screens/002242_form-screen.md) | The form screen has a fixed interface | approved |
+| [003291](style/framework/screens/003291_form-head.md) | Every form head is the one component app-form-head | approved |
 | [002243](style/framework/screens/002243_wizard-screen.md) | The wizard screen has a fixed interface | approved |
 | [002244](style/framework/screens/002244_settings-screen.md) | The settings screen has a fixed interface | approved |
 | [002245](style/framework/screens/002245_public-screen.md) | The public screen has a fixed interface | approved |

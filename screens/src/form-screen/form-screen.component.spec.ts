@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { render, screen, waitFor } from '@testing-library/angular';
@@ -143,7 +141,7 @@ describe('FormScreenComponent', () => {
       const { host } = await setup();
       const bar = document.querySelector('app-list-detail-bar');
       expect(bar?.textContent).toContain('Buchung anlegen');
-      expect(document.querySelector('.fs__head--docked')).toBeTruthy();
+      expect(document.querySelector('.fs__head.form-head--docked')).toBeTruthy();
       expect(document.querySelector('app-form-screen.fs--framed')).toBeNull();
       await userEvent.click(screen.getByRole('button', { name: 'Abbrechen' }));
       expect(host.onCancel).toHaveBeenCalledTimes(1);
@@ -165,19 +163,4 @@ describe('FormScreenComponent', () => {
       expect(await runAxe(view.container)).toHaveNoViolations();
     },
   );
-});
-
-// 003290: the icon stands in the corner of the head, as far from the side as from the top.
-describe('FormScreen head inset', () => {
-  const scss = readFileSync(join(__dirname, 'form-screen.component.scss'), 'utf8');
-
-  it('sets the side inset to half of the bar height less the icon', () => {
-    expect(scss).toContain('--fs-side: calc((var(--fs-bar) - var(--fs-icon)) / 2);');
-    expect(scss).toContain('min-height: var(--fs-bar);');
-    expect(scss).toContain('--fs-icon: 18px;');
-    expect(scss).toMatch(/\.fs__head \{[^}]*gap: var\(--space-3\);/);
-    expect(scss).toContain(
-      'padding-inline: var(--fs-side) calc(var(--fs-side) - (var(--control-height) - 20px) / 2);',
-    );
-  });
 });
