@@ -234,3 +234,21 @@
     font-size: 1rem;
   }
 }
+
+// The list is open with a search (spec 003288): the field itself is the search. The button
+// steps out of the flow and stays focusable for the return of the focus.
+.sel__control--searching {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.sel__searchInput--field {
+  @include f.control;
+  & {
+    padding-right: 2.75rem;
+  }
+}
+.fld__box--labelled .sel__searchInput--field {
+  @include f.control-labelled;
+}

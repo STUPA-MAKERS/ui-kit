@@ -702,8 +702,11 @@ describe('SelectFieldComponent', () => {
       };
       await userEvent.click(screen.getByRole('combobox', { name: 'Suche' }));
       await tick();
-      const input = screen.getByRole('combobox', { name: 'Suchen' });
+      const input = screen.getByRole('combobox', { name: 'Suche' });
+      expect(input.tagName).toBe('INPUT');
       expect(input).toHaveFocus();
+      expect(input).toHaveAttribute('placeholder', 'Suchen');
+      expect(screen.getByRole('listbox').parentElement?.querySelector('input')).toBeNull();
       await userEvent.type(input, 'BE');
       await tick();
       const names = screen.getAllByRole('option').map((o) => o.textContent?.trim());
@@ -718,10 +721,24 @@ describe('SelectFieldComponent', () => {
       await userEvent.click(screen.getByRole('combobox', { name: 'Suche' }));
       await new Promise((r) => setTimeout(r));
       view.fixture.detectChanges();
-      await userEvent.type(screen.getByRole('combobox', { name: 'Suchen' }), 'zzz');
+      await userEvent.type(screen.getByRole('combobox', { name: 'Suche' }), 'zzz');
       view.fixture.detectChanges();
       expect(screen.queryByRole('option')).toBeNull();
       expect(screen.getByText('Keine Treffer')).toBeInTheDocument();
+    });
+
+    it('names the choice again after Escape', async () => {
+      const view = await render(SearchHost);
+      const field = screen.getByRole('combobox', { name: 'Suche' });
+      await userEvent.click(field);
+      await new Promise((r) => setTimeout(r));
+      view.fixture.detectChanges();
+      await userEvent.type(screen.getByRole('combobox', { name: 'Suche' }), 'be');
+      await userEvent.keyboard('{Escape}');
+      view.fixture.detectChanges();
+      expect(screen.queryByRole('listbox')).toBeNull();
+      expect(field).toHaveFocus();
+      expect(field.tagName).toBe('BUTTON');
     });
   });
 

@@ -148,6 +148,8 @@ export class SelectFieldComponent implements ControlValueAccessor {
   protected readonly open = signal(false);
   protected readonly popoverOpen = computed(() => this.open() && !this.phone());
   protected readonly sheetOpen = computed(() => this.open() && this.phone());
+  /** The list is open on a desktop with a search: the field is the search (spec 003288). */
+  protected readonly searchInField = computed(() => this.popoverOpen() && this.search());
   /** The index of the active row (the visual focus in the list), or -1. */
   protected readonly active = signal(-1);
   protected readonly position = signal({ top: 0, left: 0, width: 0, maxHeight: MAX_HEIGHT });
