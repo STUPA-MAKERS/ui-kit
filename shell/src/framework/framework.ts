@@ -77,8 +77,8 @@ export interface FrameworkConfig {
   };
   /** The route of the statement, or the address of a statement on another site (002798). */
   readonly a11yStatement: RouteLink | string;
-  /** Show "Barriere melden" in the accessibility menu; it emits the action `reportBarrier`. (spec 002292) */
-  readonly reportBarrier?: boolean;
+  /** The address of "Barriere melden" in the accessibility menu; empty hides it. (spec 002292) */
+  readonly reportBarrier?: Signal<string>;
   readonly languages: readonly ShellLanguage[];
   /** The UI language: the kit texts and the language control follow it. */
   readonly language: { readonly current: Signal<string>; set(value: string): void };

@@ -7,7 +7,7 @@ import { DisplaySettingsService, type Action } from '@stupa-makers/ui-kit';
 import { ShellMenuComponent, type ShellMenuKind } from './shell-menu.component';
 import { runAxe } from '../../../testing/a11y';
 
-async function setUp(menu: ShellMenuKind, items: readonly Action[] = [], reportBarrier = false) {
+async function setUp(menu: ShellMenuKind, items: readonly Action[] = [], reportBarrier = '') {
   const action = jest.fn();
   const view = await render(ShellMenuComponent, {
     inputs: {
@@ -81,15 +81,23 @@ describe('ShellMenuComponent', () => {
   });
 
   // (spec 002292)
-  it('shows "Barriere melden" only when asked, and emits reportBarrier', async () => {
-    const { action } = await setUp('a11y', [], true);
-    await userEvent.click(screen.getByRole('button', { name: 'Barriere melden' }));
-    expect(action).toHaveBeenCalledWith('reportBarrier');
+  it('links "Barriere melden" to its address, an http(s) address in a new tab', async () => {
+    await setUp('a11y', [], 'https://forms.example.org/barriere');
+    const link = screen.getByRole('link', { name: 'Barriere melden' });
+    expect(link.getAttribute('href')).toBe('https://forms.example.org/barriere');
+    expect(link.getAttribute('target')).toBe('_blank');
   });
 
-  it('hides "Barriere melden" by default', async () => {
+  it('opens a mailto: address of "Barriere melden" in the same tab', async () => {
+    await setUp('a11y', [], 'mailto:barriere@example.org');
+    const link = screen.getByRole('link', { name: 'Barriere melden' });
+    expect(link.getAttribute('href')).toBe('mailto:barriere@example.org');
+    expect(link.getAttribute('target')).toBeNull();
+  });
+
+  it('hides "Barriere melden" without an address', async () => {
     await setUp('a11y');
-    expect(screen.queryByRole('button', { name: 'Barriere melden' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Barriere melden' })).toBeNull();
   });
 
   // (spec 000493)

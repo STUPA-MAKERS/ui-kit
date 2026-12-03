@@ -55,7 +55,7 @@ export interface SettingsGroup {
   readonly label?: string;
   readonly rows: readonly SettingsRow[];
   /** The group shows in every state of the screen, and its slot carries its own load state
-   * (gesperrte Absender of Hilfe & Tickets). */
+   * (a list that shows also when the settings themselves are forbidden). */
   readonly always?: boolean;
   /** A muted line under the group once it is ready (the time of the last change, Anmeldung). */
   readonly foot?: string;
@@ -112,7 +112,7 @@ export class ScreenSkeletonDirective {
 
 /**
  * The settings screen (002244): a copy of the settings pages of STUPA-Workflow (Benachrichtigungen,
- * Funktionen, Hilfe & Tickets). The title, then one row group per group; a switch row toggles on
+ * Funktionen, Hilfe). The title, then one row group per group; a switch row toggles on
  * a press of the whole row. Without `save`, each change goes out at once; with `save`, the head
  * shows Verwerfen and a FAB saves while there are changes.
  */
