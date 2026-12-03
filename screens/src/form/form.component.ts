@@ -5,8 +5,10 @@ import {
   Component,
   ElementRef,
   Injector,
+  TemplateRef,
   afterRenderEffect,
   computed,
+  contentChildren,
   effect,
   inject,
   input,
@@ -53,6 +55,7 @@ import {
 } from '@stupa-makers/ui-kit';
 import { MarkdownEditorComponent } from '@stupa-makers/ui-kit/markdown-editor';
 
+import { FormSlotDirective, type FormSlotContext } from './form-slot.directive';
 import {
   cleanValue,
   emptyRow,
@@ -133,6 +136,14 @@ export class FormComponent {
   readonly value = input<FormValue>({});
   /** Errors of the server by field key; each shows until its field changes. */
   readonly errors = input<Readonly<Record<string, string>>>({});
+  /** The slot templates that a screen around the form passes on (spec 002255). */
+  readonly slots = input<readonly FormSlotDirective[]>([]);
+
+  private readonly ownSlots = contentChildren(FormSlotDirective);
+  /** The template of each slot field by its key. */
+  private readonly slotTemplates = computed(
+    () => new Map([...this.slots(), ...this.ownSlots()].map((s) => [s.appFormSlot(), s.template])),
+  );
 
   /** The whole value after each change, without hidden fields. */
   readonly valueChange = output<FormValue>();
@@ -291,6 +302,26 @@ export class FormComponent {
         return [option, ...(group ? walk(n.children ?? [], depth + 1) : [])];
       });
     return walk(field.tree, 0);
+  }
+
+  protected slotTemplate(key: string): TemplateRef<FormSlotContext> | null {
+    return this.slotTemplates().get(key) ?? null;
+  }
+
+  protected slotContext(field: FieldDef, tree: Tree, id: string, error: string): FormSlotContext {
+    return {
+      $implicit: {
+        id,
+        label: field.label,
+        value: tree[field.key]?.().value(),
+        error,
+        required: !!field.required,
+        set: (value: unknown) => {
+          this.setValue(tree, field.key, value);
+          this.touch(tree, field.key);
+        },
+      },
+    };
   }
 
   protected has(tree: Tree, key: string, option: string): boolean {

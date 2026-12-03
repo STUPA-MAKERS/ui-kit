@@ -91,6 +91,7 @@
         [label]="field.label"
         [textLang]="field.lang ?? null"
         [options]="field.options"
+        [search]="!!field.search"
         [error]="err"
       />
     }
@@ -281,6 +282,14 @@
       </fieldset>
       @if (err) {
         <app-error-text [inset]="true" [id]="errorId(field.key, path)">{{ err }}</app-error-text>
+      }
+    }
+    @case ('slot') {
+      @if (slotTemplate(field.key); as tpl) {
+        <ng-container
+          [ngTemplateOutlet]="tpl"
+          [ngTemplateOutletContext]="slotContext(field, tree, id, err)"
+        />
       }
     }
     @case ('display') {

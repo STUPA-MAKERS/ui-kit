@@ -19,6 +19,9 @@
       #trigger
       type="button"
       class="sel__control"
+      [class.sel__control--searching]="searchInField()"
+      [attr.aria-hidden]="searchInField() ? 'true' : null"
+      [attr.tabindex]="searchInField() ? -1 : null"
       role="combobox"
       aria-haspopup="listbox"
       [id]="id()"
@@ -53,6 +56,9 @@
         >{{ display() }}</span
       >
     </button>
+    @if (searchInField()) {
+      <ng-container *ngTemplateOutlet="searchInput; context: { $implicit: false }" />
+    }
     <app-icon class="fld__chevron" name="down" [size]="18" />
   </div>
   @if (hint() && !error()) {
@@ -100,6 +106,12 @@
 </ng-template>
 
 <ng-template #optionList let-inSheet>
+  @if (search() && inSheet) {
+    <div class="sel__search sel__search--sheet">
+      <app-icon name="search" [size]="18" />
+      <ng-container *ngTemplateOutlet="searchInput; context: { $implicit: true }" />
+    </div>
+  }
   @if (rows().length) {
     <div
       class="sel__options"
@@ -138,7 +150,7 @@
       }
     </div>
   } @else {
-    <p class="sel__empty">{{ 'options.empty' | uiKitT }}</p>
+    <p class="sel__empty">{{ (query().trim() ? 'search.none' : 'options.empty') | uiKitT }}</p>
   }
 </ng-template>
 
@@ -173,3 +185,23 @@
     </ng-template>
   </app-layer-sheet>
 }
+
+<ng-template #searchInput let-inSheet>
+  <input
+    class="sel__searchInput"
+    [class.sel__searchInput--field]="!inSheet"
+    type="search"
+    autocomplete="off"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-expanded="true"
+    [id]="searchId()"
+    [value]="query()"
+    [placeholder]="'options.search' | uiKitT"
+    [attr.aria-label]="label() || ('options.search' | uiKitT)"
+    [attr.aria-controls]="listId()"
+    [attr.aria-activedescendant]="activeId()"
+    (input)="onSearch($any($event.target).value)"
+    (keydown)="onSearchKey($event, inSheet)"
+  />
+</ng-template>

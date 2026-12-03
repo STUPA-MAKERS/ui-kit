@@ -5,6 +5,7 @@ import { UI_KIT_UPLOAD, type FormDef } from '@stupa-makers/ui-kit';
 
 import { runAxe } from '../../../testing/a11y';
 import { FORM_DEF } from '../../../testing/screens';
+import { FormSlotDirective } from './form-slot.directive';
 import { FormComponent, type FormCommit, type FormValue } from './form.component';
 import { cleanValue, fieldError, validIban, withDefaults } from './form.rules';
 
@@ -36,6 +37,33 @@ class Host {
   onCommit(c: FormCommit): void {
     this.commits.push(c);
   }
+}
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: true,
+  imports: [FormComponent, FormSlotDirective],
+  template: `
+    <app-form [form]="def" [value]="value()" (valueChange)="value.set($event)">
+      <ng-template appFormSlot="centre" let-field>
+        <label [for]="field.id">{{ field.label }}</label>
+        <button type="button" [id]="field.id" (click)="field.set('ks-7')">
+          {{ field.value || 'leer' }}
+        </button>
+      </ng-template>
+    </app-form>
+  `,
+})
+class SlotHost {
+  readonly def: FormDef = {
+    sections: [
+      {
+        key: 's',
+        fields: [{ key: 'centre', kind: 'slot', label: 'Kostenstelle', required: true }],
+      },
+    ],
+  };
+  readonly value = signal<FormValue>({});
 }
 
 const SMALL: FormDef = {
@@ -224,6 +252,15 @@ describe('FormComponent', () => {
     await waitFor(() =>
       expect(view.fixture.componentInstance.values.at(-1)).toEqual({ files: [] }),
     );
+  });
+
+  it('renders a slot field from the template of the app and sets its value', async () => {
+    const view = await render(SlotHost);
+    const button = screen.getByRole('button', { name: 'Kostenstelle' });
+    expect(button.textContent?.trim()).toBe('leer');
+    await userEvent.click(button);
+    await waitFor(() => expect(view.fixture.componentInstance.value()).toEqual({ centre: 'ks-7' }));
+    expect(button.textContent?.trim()).toBe('ks-7');
   });
 
   it('has no axe violations with every field kind, also with errors shown', async () => {

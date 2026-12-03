@@ -42,6 +42,7 @@ export type UiKitCoreTextKey =
   | 'move.up'
   | 'move.down'
   | 'options.empty'
+  | 'options.search'
   | 'range.from'
   | 'range.to'
   | 'range.fromOnly'
@@ -924,6 +925,7 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'move.up': 'Nach oben',
     'move.down': 'Nach unten',
     'options.empty': 'Keine Auswahl möglich',
+    'options.search': 'Suchen',
     'range.from': 'von',
     'range.to': 'bis',
     'range.fromOnly': 'ab {value}',
@@ -1154,6 +1156,7 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'move.up': 'Move up',
     'move.down': 'Move down',
     'options.empty': 'No options available',
+    'options.search': 'Search',
     'range.from': 'from',
     'range.to': 'to',
     'range.fromOnly': 'from {value}',

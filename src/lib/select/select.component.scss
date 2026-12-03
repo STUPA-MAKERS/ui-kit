@@ -186,3 +186,69 @@
 .sel__option[aria-selected='true'] {
   @include f.highlight-chosen;
 }
+
+// The search field above the options (spec 002255), as in the cost centre picker of the app.
+.sel__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-4);
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--field-bg, var(--color-surface-1));
+  color: var(--field-text, var(--color-text-muted));
+  box-shadow: var(--field-edge, none);
+  @include f.ring;
+}
+.sel__search:focus-within {
+  box-shadow: var(--field-focus, inset 0 0 0 2px var(--color-focus-ring));
+}
+.sel__search--sheet {
+  margin: 0 0 var(--space-3);
+  background: var(--field-bg, var(--color-surface-3));
+  @include f.ring;
+}
+.sel__searchInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--field-text, var(--color-text));
+  font: inherit;
+  font-size: var(--fs-md);
+}
+.sel__searchInput::placeholder {
+  color: var(--field-text, var(--color-text-subtle));
+}
+.sel__searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  .sel__searchInput {
+    font-size: 1rem;
+  }
+}
+
+// The list is open with a search (spec 003288): the field itself is the search. The button
+// steps out of the flow and stays focusable for the return of the focus.
+.sel__control--searching {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.sel__searchInput--field {
+  @include f.control;
+  & {
+    padding-right: 2.75rem;
+  }
+}
+.fld__box--labelled .sel__searchInput--field {
+  @include f.control-labelled;
+}
