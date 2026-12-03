@@ -4,7 +4,7 @@ title: The drawing has a text alternative
 kind: functional
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-02
+updated: 2026-12-03
 implementation: null
 scope:
   - views/graph

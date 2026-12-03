@@ -4,7 +4,7 @@ title: The display settings and the accessibility menu are part of the shell
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-02
+updated: 2026-12-03
 implementation: null
 scope:
   - shell

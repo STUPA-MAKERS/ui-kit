@@ -4,7 +4,7 @@ title: The board screen has a fixed interface
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-02
+updated: 2026-12-03
 implementation: null
 scope:
   - shell
