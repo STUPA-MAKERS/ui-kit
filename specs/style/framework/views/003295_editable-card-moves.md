@@ -2,7 +2,7 @@
 id: "003295"
 title: A card that the board marks as editable moves on a read-only board
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-04
 implementation:
