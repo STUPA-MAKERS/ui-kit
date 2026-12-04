@@ -24,7 +24,7 @@
               <app-todo-card-tile-view
                 role="listitem"
                 appLongPress
-                [appLongPressOff]="!canWrite()"
+                [appLongPressOff]="!movable(card)"
                 [card]="card"
                 [labels]="labels()"
                 [done]="col.isDone"
@@ -79,7 +79,7 @@
           [attr.aria-label]="col.name"
           [id]="dropId(col.id)"
           [cdkDropListData]="col.id"
-          [cdkDropListDisabled]="!canWrite()"
+          [cdkDropListDisabled]="!canMove()"
           [cdkDropListConnectedTo]="canWrite() ? connectTo() : []"
           [cdkDropListEnterPredicate]="enter()"
           [attr.data-board-kind]="board().kind"
@@ -93,7 +93,7 @@
               cdkDragPreviewClass="bv__preview"
               [cdkDragStartDelay]="dragDelay"
               [cdkDragData]="card.id"
-              [cdkDragDisabled]="!canWrite()"
+              [cdkDragDisabled]="!movable(card)"
               (cdkDragStarted)="onDragStart(col)"
               (cdkDragEnded)="ptr.set(null)"
               (keyup)="onTileKeyUp($event)"

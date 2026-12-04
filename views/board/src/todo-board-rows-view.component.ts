@@ -207,7 +207,8 @@ export interface RowTransfer {
  * `rowMove`, a drop on another row `rowTransfer` (with the neighbors of the drop place). A
  * card from `extraDrops` comes out as `dropIn`. The keyboard drag stays in its row: Space
  * lifts, the arrows move, Space or Enter put down, Escape puts back. A row without
- * `canWrite` is read only: no drag source and no drop target. A card of a shared board
+ * `canWrite` is read only: no drag source and no drop target, except its cards with
+ * `canEdit`, which move inside the row (spec 003295). A card of a shared board
  * does not enter the row of the personal board (`DROP_ENTER`).
  *
  * Phone: every row is one list of its cards, in column order and then in rank order, each
@@ -316,6 +317,15 @@ export class TodoBoardRowsViewComponent {
   );
   /** Where a drag of a writable row may go: every writable row and `extraDrops`. */
   readonly connected = computed(() => [...this.dropIds(), ...this.extraDrops()]);
+  /** The own drop lists of each read-only row with a card that moves (spec 003295). */
+  private readonly ownDrops = computed(
+    () =>
+      new Map(
+        this.sections()
+          .filter((r) => !r.board.canWrite && this.canDrop(r))
+          .map((r) => [r.board.id, r.columns.map((c) => rowDropId(c.id))]),
+      ),
+  );
   /** A card of a shared board does not enter the row of the personal board (`canTransfer`). */
   readonly enter = DROP_ENTER;
   readonly dropId = rowDropId;
@@ -345,6 +355,22 @@ export class TodoBoardRowsViewComponent {
 
   canDrag(row: BoardRow): boolean {
     return row.board.canWrite && !this.phone();
+  }
+
+  /** A card moves with the write right of its row, or alone with its `canEdit` (spec 003295). */
+  movable(row: BoardRow, card: TodoCardTile): boolean {
+    return row.board.canWrite || !!card.canEdit;
+  }
+
+  /** A read-only row takes a drop when one of its cards moves; such a drag stays in the row. */
+  canDrop(row: BoardRow): boolean {
+    return this.canDrag(row) || (!this.phone() && row.board.cards.some((c) => c.canEdit));
+  }
+
+  /** Where a drag from the row may go: every writable row, or only the own columns. */
+  dropTargets(row: BoardRow): readonly string[] {
+    if (this.canDrag(row)) return this.connected();
+    return this.ownDrops().get(row.board.id) ?? [];
   }
 
   /** The cards of a column as shown: the keyboard drag and the done preview. */
@@ -416,7 +442,7 @@ export class TodoBoardRowsViewComponent {
   }
 
   onTileKey(event: KeyboardEvent, row: BoardRow, card: TodoCardTile, colIndex: number, index: number): void {
-    if (!this.canDrag(row)) return;
+    if (this.phone() || !this.movable(row, card)) return;
     const cols = row.columns;
     const step = this.keyDrag.key(
       event,
