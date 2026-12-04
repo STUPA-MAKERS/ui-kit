@@ -151,6 +151,15 @@ export class TodoBoardViewComponent {
 
   readonly columns = computed(() => sortedColumns(this.board().columns));
   readonly canWrite = computed(() => this.board().canWrite);
+  /** The columns take a drop when any card of the board moves. */
+  readonly canMove = computed(
+    () => this.canWrite() || [...this.cards().values()].some((list) => list.some((c) => c.canEdit)),
+  );
+
+  /** A card moves with the write right, or alone with its `canEdit` (spec 003295). */
+  movable(card: TodoCardTile): boolean {
+    return this.canWrite() || !!card.canEdit;
+  }
 
   /** Ask the page for the "Verschieben" sheet of a tile (a long press on the phone). */
   askMenu(card: TodoCardTile): void {
@@ -295,7 +304,7 @@ export class TodoBoardViewComponent {
   }
 
   onTileKey(event: KeyboardEvent, card: TodoCardTile, colIndex: number, index: number): void {
-    if (!this.canWrite() || this.phone()) return;
+    if (!this.movable(card) || this.phone()) return;
     const cols = this.columns();
     const step = this.keyDrag.key(
       event,

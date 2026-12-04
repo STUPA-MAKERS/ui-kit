@@ -39,7 +39,7 @@
                 role="checkbox"
                 [attr.aria-checked]="group.column.isDone"
                 [attr.aria-label]="(group.column.isDone ? 'todos.list.reopen' : 'todos.list.markDone') | uiKitT: { title: row.card.title }"
-                [disabled]="!board().canWrite"
+                [disabled]="!board().canWrite && !row.card.canEdit"
                 (click)="toggleDone.emit(row.card)"
               >
                 <app-icon [name]="group.column.isDone ? 'circleok' : 'circle'" [size]="19" />
