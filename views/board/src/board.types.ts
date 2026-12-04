@@ -111,7 +111,7 @@ export interface TodoCardTile {
   readonly createdAt: IsoDateTime;
   readonly updatedAt: IsoDateTime;
   /** The person moves this card also on a board without `canWrite` (spec 003295). */
-  readonly canEdit?: boolean;
+  readonly canEdit: boolean;
 }
 
 export interface TodoBoard {

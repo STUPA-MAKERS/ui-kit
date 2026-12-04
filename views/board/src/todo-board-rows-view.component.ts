@@ -368,7 +368,7 @@ export class TodoBoardRowsViewComponent {
   }
 
   /** Where a drag from the row may go: every writable row, or only the own columns. */
-  dropTargets(row: BoardRow): readonly string[] {
+  dropTargets(row: BoardRow): string[] {
     if (this.canDrag(row)) return this.connected();
     return this.ownDrops().get(row.board.id) ?? [];
   }
