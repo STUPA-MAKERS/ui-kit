@@ -280,10 +280,10 @@ export class SessionDockViewComponent {
     return { item, label: `${this.i18n.translate('meetings.agenda.top', { n: now + 1 })} · ${title}` };
   });
 
-  /** The meeting lead names the minute-taker of a planned meeting. */
+  /** The meeting lead or a person who edits the meeting names the minute-taker of a planned meeting. */
   protected readonly canPickKeeper = computed(() => {
     const m = this.meeting();
-    return m.status === 'planned' && m.canManage;
+    return m.status === 'planned' && (m.canManage || !!m.canEdit);
   });
   /** The meeting lead and the minute-taker hand the minutes of a live meeting over. */
   protected readonly canHandOver = computed(() => {
