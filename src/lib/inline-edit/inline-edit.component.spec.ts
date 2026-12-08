@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { fireEvent, screen } from '@testing-library/angular';
+import { runAxe } from '../../../testing/a11y';
 import { InlineEditComponent } from './inline-edit.component';
 
 @Component({
@@ -29,6 +30,11 @@ describe('InlineEditComponent', () => {
       field: screen.getByRole('textbox', { name: 'Titel' }) as HTMLTextAreaElement,
     };
   }
+
+  it('has no axe violations', async () => {
+    await setup();
+    expect(await runAxe(document.body)).toHaveNoViolations();
+  });
 
   it('takes the focus with the cursor at the end', async () => {
     const { field } = await setup();
