@@ -435,6 +435,7 @@ specs/
 | [002791](style/framework/views/002791_uml-view.md) | The UML view takes the drawing of the spec explorer | approved |
 | [003131](style/framework/views/003131_team-board-icon.md) | A team board shows the icon of the teams | approved |
 | [003295](style/framework/views/003295_editable-card-moves.md) | A card that the board marks as editable moves on a read-only board | approved |
+| [003323](style/framework/views/003323_form-editor-settings-lists.md) | The settings and lists of the form editor are row groups | approved |
 | [000074](style/frontend/angular/000074_production-build.md) | Run the production build after style changes | approved |
 | [000075](style/frontend/angular/000075_narrow-with-as.md) | A template narrows a signal with as | approved |
 | [000076](style/frontend/angular/000076_tailwind-borders.md) | A Tailwind border has a style | approved |

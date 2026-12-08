@@ -12,9 +12,13 @@ import {
 import { FormsModule } from '@angular/forms';
 import {
   ButtonComponent,
+  type Action,
+  AddRowComponent,
   ButtonGroupComponent,
-  CheckboxComponent,
+  ConfirmDialogComponent,
   CONTENT_LANGUAGES,
+  DialogBodyDirective,
+  DialogComponent,
   ContentLangState,
   EmptyStateComponent,
   fallbackChain,
@@ -23,6 +27,7 @@ import {
   IconComponent,
   InputComponent,
   langFieldLabel,
+  ListItemComponent,
   MEDIA,
   mediaQuery,
   MetaLineComponent,
@@ -30,6 +35,7 @@ import {
   registerUiKitTexts,
   RowMenuComponent,
   type RowMenuItem,
+  SectionComponent,
   type RowMenuSection,
   scrollBehavior,
   SelectFieldComponent,
@@ -37,6 +43,8 @@ import {
   setI18n,
   SheetBodyDirective,
   SideSheetComponent,
+  StatusTextComponent,
+  SwitchComponent,
   UI_KIT_INTL,
   type UiKitTextKey,
   UiKitTranslatePipe,
@@ -146,12 +154,19 @@ const PAGE_TABS: readonly { readonly id: FormEditorPage; readonly label: UiKitFo
     UiKitTranslatePipe,
     ButtonComponent,
     ButtonGroupComponent,
-    CheckboxComponent,
     SelectFieldComponent,
     IconComponent,
     InputComponent,
     RowMenuComponent,
     SideSheetComponent,
+    AddRowComponent,
+    ConfirmDialogComponent,
+    DialogBodyDirective,
+    DialogComponent,
+    ListItemComponent,
+    SectionComponent,
+    StatusTextComponent,
+    SwitchComponent,
   ],
   templateUrl: './form-editor-view.component.html',
   styleUrl: './form-editor-view.component.scss',
@@ -218,6 +233,17 @@ export class FormEditorViewComponent {
   }));
   /** The problem of each rule as a text key, or null. */
   protected readonly ruleErrors = computed(() => this.rules().map(ruleProblem));
+  /** The signature row in the dialog: its place (null for a new row) and the draft. */
+  protected readonly signatureEdit = signal<{ readonly index: number | null; readonly row: SignatureRow } | null>(null);
+  /** The rule in the dialog: its place (null for a new rule) and the draft. */
+  protected readonly ruleEdit = signal<{ readonly index: number | null; readonly rule: RuleDraft } | null>(null);
+  /** The problem of the rule in the dialog, as a text key, or null. */
+  protected readonly ruleEditProblem = computed(() => {
+    const edit = this.ruleEdit();
+    return edit ? ruleProblem(edit.rule) : null;
+  });
+  /** The signature row or the rule whose removal waits for the confirmation. */
+  protected readonly removing = signal<{ readonly kind: 'signature' | 'rule'; readonly index: number } | null>(null);
   /**
    * Which cards show their advanced options (⋯). The key is "gi:qi". A change of the
    * structure (move, drop, delete, duplicate) re-keys it, see `restructure`.
@@ -738,28 +764,52 @@ export class FormEditorViewComponent {
     });
   }
 
-  /** Change one signature row (app spec 003005). */
-  protected setSignatureRow(index: number, patch: Partial<SignatureRow>): void {
-    this.signatureRows.update((rows) => rows.map((r, i) => (i === index ? { ...r, ...patch } : r)));
+  /** Open the dialog of a signature row (app spec 003005); `null` opens an empty new row. */
+  protected openSignature(index: number | null): void {
+    const row = index === null ? { label: '', signer: '' } : this.signatureRows()[index];
+    if (row) this.signatureEdit.set({ index, row: { ...row } });
   }
 
-  protected addSignatureRow(): void {
-    this.signatureRows.update((rows) => [...rows, { label: '', signer: '' }]);
+  /** Change the draft of the signature dialog. */
+  protected patchSignature(patch: Partial<SignatureRow>): void {
+    this.signatureEdit.update((e) => (e ? { ...e, row: { ...e.row, ...patch } } : e));
   }
 
-  protected removeSignatureRow(index: number): void {
-    this.signatureRows.update((rows) => rows.filter((_, i) => i !== index));
+  /** The action of the signature dialog: apply the draft, remove the row or close. */
+  protected onSignatureAction(key: string): void {
+    const edit = this.signatureEdit();
+    if (!edit) return;
+    if (key === 'apply') {
+      const { index, row } = edit;
+      this.signatureRows.update((rows) =>
+        index === null ? [...rows, row] : rows.map((r, i) => (i === index ? row : r)),
+      );
+    }
+    this.signatureEdit.set(null);
   }
 
   /** Move a signature row one place up (-1) or down (1). */
   protected moveSignatureRow(index: number, by: -1 | 1): void {
-    this.signatureRows.update((rows) => {
-      const to = index + by;
-      if (to < 0 || to >= rows.length) return rows;
-      const next = [...rows];
-      [next[index], next[to]] = [next[to], next[index]];
-      return next;
-    });
+    const to = index + by;
+    this.signatureRows.update((rows) => (to < 0 || to >= rows.length ? rows : movedTo(rows, index, to)));
+  }
+
+  /** The ⋮ menu of a signature row or a rule: one item that removes it after a confirmation. */
+  protected removeMenu(kind: 'signature' | 'rule'): RowMenuSection[] {
+    const label = this.i18n.translate(kind === 'rule' ? 'admin.forms.rules.remove' : 'admin.forms.signatureRemove');
+    return [{ items: [{ id: 'remove', label, icon: 'trash', danger: true }] }];
+  }
+
+  /** The confirmation of a removal: the signature row or the rule goes. */
+  protected confirmRemove(): void {
+    const target = this.removing();
+    if (target?.kind === 'signature') {
+      this.signatureRows.update((rows) => rows.filter((_, i) => i !== target.index));
+    }
+    if (target?.kind === 'rule') {
+      this.rules.update((list) => list.filter((_, i) => i !== target.index));
+    }
+    this.removing.set(null);
   }
 
   /** The hint texts of a `positions` field (app spec 003010). */
@@ -841,12 +891,27 @@ export class FormEditorViewComponent {
     });
   }
 
-  protected addRule(): void {
-    this.rules.update((list) => [...list, { logic: '', message: { de: '', en: '' }, severity: 'block' }]);
+  /** Open the dialog of a rule; `null` opens an empty new rule. */
+  protected openRule(index: number | null): void {
+    const rule: RuleDraft | undefined =
+      index === null ? { logic: '', message: { de: '', en: '' }, severity: 'block' } : this.rules()[index];
+    if (rule) this.ruleEdit.set({ index, rule: { ...rule, message: { ...rule.message } } });
   }
 
-  protected removeRule(index: number): void {
-    this.rules.update((list) => list.filter((_, i) => i !== index));
+  /** Change the draft of the rule dialog. */
+  protected patchRule(patch: Partial<RuleDraft>): void {
+    this.ruleEdit.update((e) => (e ? { ...e, rule: { ...e.rule, ...patch } } : e));
+  }
+
+  /** The action of the rule dialog: apply the draft, remove the rule or close. */
+  protected onRuleAction(key: string): void {
+    const edit = this.ruleEdit();
+    if (!edit) return;
+    if (key === 'apply') {
+      const { index, rule } = edit;
+      this.rules.update((list) => (index === null ? [...list, rule] : list.map((r, i) => (i === index ? rule : r))));
+    }
+    this.ruleEdit.set(null);
   }
 
   protected moveRule(index: number, dir: -1 | 1): void {
@@ -854,7 +919,16 @@ export class FormEditorViewComponent {
     this.rules.update((list) => (to < 0 || to >= list.length ? list : movedTo(list, index, to)));
   }
 
-  protected setRule(index: number, patch: Partial<RuleDraft>): void {
-    this.rules.update((list) => list.map((r, i) => (i === index ? { ...r, ...patch } : r)));
+  /** The actions of a dialog of the Formular and the Regeln tab: cancel and apply. */
+  protected dialogActions(blocked: boolean): readonly Action[] {
+    return [
+      { key: 'cancel', label: this.i18n.translate('action.cancel') },
+      { key: 'apply', label: this.i18n.translate('admin.forms.apply'), kind: 'main', disabled: blocked },
+    ];
+  }
+
+  /** The label of the effect of a rule. */
+  protected severityLabel(severity: RuleDraft['severity']): string {
+    return this.severityOptions.find((o) => o.value === severity)?.label ?? '';
   }
 }
