@@ -144,7 +144,7 @@
                   </app-button-group>
                 </div>
 
-                <div class="fe__base">
+                <div class="fe__pair">
                   <app-select
                     class="fe__type"
                     [label]="'admin.common.type' | uiKitT"
@@ -158,7 +158,6 @@
                     [(ngModel)]="field.key"
                     (ngModelChange)="touch()"
                   />
-                  <app-checkbox class="fe__required" [(ngModel)]="field.required" (ngModelChange)="touch()">{{ 'admin.common.required' | uiKitT }}</app-checkbox>
                 </div>
 
                 <div class="fe__pair">
@@ -213,10 +212,6 @@
                         (ngModelChange)="setVal(pos, 'minPositions', $event)"
                       />
                     </div>
-                    <app-checkbox
-                      [ngModel]="field.validation?.allowNoOffers !== false"
-                      (ngModelChange)="setAllowNoOffers(pos, $event)"
-                    >{{ 'admin.form.allowNoOffers' | uiKitT }}</app-checkbox>
                   </fieldset>
                   <fieldset class="fe__sub">
                     <legend class="cap fe__cap">{{ 'admin.form.hints' | uiKitT }}</legend>
@@ -229,21 +224,6 @@
                       />
                     }
                   </fieldset>
-                }
-
-                @if (field.type === 'funding') {
-                  <app-checkbox
-                    [ngModel]="field.validation?.capAtCost !== false"
-                    (ngModelChange)="setDefaultOn(pos, 'capAtCost', $event)"
-                  >{{ 'admin.form.capAtCost' | uiKitT }}</app-checkbox>
-                }
-
-                @if (field.type === 'number') {
-                  <app-checkbox
-                    [ngModel]="field.validation?.participants === true"
-                    [disabled]="field.validation?.participants !== true && participantsTaken(field)"
-                    (ngModelChange)="setParticipants(pos, $event)"
-                  >{{ 'admin.form.participants' | uiKitT }}</app-checkbox>
                 }
 
                 @if (field.type === 'budget_select') {
@@ -273,21 +253,41 @@
                 }
 
                 <div class="rowgroup rowgroup--settings">
+                  <app-switch [(ngModel)]="field.required" (ngModelChange)="touch()">{{ 'admin.common.required' | uiKitT }}</app-switch>
+                  @switch (field.type) {
+                    @case ('positions') {
+                      <app-switch
+                        [ngModel]="field.validation?.allowNoOffers !== false"
+                        (ngModelChange)="setAllowNoOffers(pos, $event)"
+                      >{{ 'admin.form.allowNoOffers' | uiKitT }}</app-switch>
+                    }
+                    @case ('funding') {
+                      <app-switch
+                        [ngModel]="field.validation?.capAtCost !== false"
+                        (ngModelChange)="setDefaultOn(pos, 'capAtCost', $event)"
+                      >{{ 'admin.form.capAtCost' | uiKitT }}</app-switch>
+                    }
+                    @case ('number') {
+                      <app-switch
+                        [ngModel]="field.validation?.participants === true"
+                        [disabled]="field.validation?.participants !== true && participantsTaken(field)"
+                        (ngModelChange)="setParticipants(pos, $event)"
+                      >{{ 'admin.form.participants' | uiKitT }}</app-switch>
+                    }
+                  }
                   <button type="button" class="fe__advRow" [attr.aria-expanded]="isExpanded(pos)" (click)="toggleExpanded(pos)">
                     <span class="fe__advTitle">{{ 'admin.forms.advanced' | uiKitT }}</span>
                     <app-icon [name]="isExpanded(pos) ? 'up' : 'down'" [size]="20" />
                   </button>
                   @if (isExpanded(pos)) {
+                    <app-switch [(ngModel)]="field.isPII" (ngModelChange)="touch()">{{ 'admin.form.isPII' | uiKitT }}</app-switch>
+                    @if (isNumeric(field.type)) {
+                      <app-switch [ngModel]="field.isPromoted" (ngModelChange)="onPromotedToggle(pos, $event)">{{ 'admin.form.isPromoted' | uiKitT }}</app-switch>
+                    }
+                    @if (field.type === 'computed') {
+                      <app-switch [ngModel]="isAmount(field)" (ngModelChange)="onAmountToggle(pos, $event)">{{ 'admin.form.isAmount' | uiKitT }}</app-switch>
+                    }
                     <div class="fe__advBody">
-                      <div class="fe__toggles">
-                        <app-checkbox [(ngModel)]="field.isPII" (ngModelChange)="touch()">{{ 'admin.form.isPII' | uiKitT }}</app-checkbox>
-                        @if (isNumeric(field.type)) {
-                          <app-checkbox [ngModel]="field.isPromoted" (ngModelChange)="onPromotedToggle(pos, $event)">{{ 'admin.form.isPromoted' | uiKitT }}</app-checkbox>
-                        }
-                        @if (field.type === 'computed') {
-                          <app-checkbox [ngModel]="isAmount(field)" (ngModelChange)="onAmountToggle(pos, $event)">{{ 'admin.form.isAmount' | uiKitT }}</app-checkbox>
-                        }
-                      </div>
                       @if (isNumeric(field.type) && field.isPromoted) {
                         <app-select
                           class="fe__narrow"
@@ -345,133 +345,101 @@
 
     <aside class="fe__side" role="tabpanel" [attr.id]="onQuestions() ? null : 'fe-panel-' + page()" [attr.aria-labelledby]="onQuestions() ? null : 'fe-tab-' + page()" [hidden]="preview() || onQuestions()">
       @if (page() === 'form') {
-      <section class="fe__card fe__meta" [attr.aria-label]="'admin.form.formCard' | uiKitT">
-        <h2 class="cap fe__cap">{{ 'admin.form.formCard' | uiKitT }}</h2>
-        <app-i18n-input
-          [label]="'admin.forms.name' | uiKitT"
-          [value]="title()"
-          (valueChange)="title.set($event)"
-        />
-        @let code = contentLang.lang();
-        <div class="fe__area">
-          <label class="fe__areaLabel" for="fe-desc">{{ langFieldLabel('admin.forms.desc' | uiKitT, code) }}</label>
-          <textarea
-            id="fe-desc"
-            rows="3"
-            [ngModel]="description()[code] ?? ''"
-            (ngModelChange)="setDescription(code, $event)"
-            [attr.placeholder]="descFallback() || ('admin.forms.descPlaceholder' | uiKitT)"
-          ></textarea>
-        </div>
-        @if (budgetOn()) {
-          <app-checkbox
-            [ngModel]="hasBudget()"
-            (ngModelChange)="hasBudget.set($event)"
-          >{{ 'admin.forms.hasBudget' | uiKitT }}</app-checkbox>
-        }
-        <fieldset class="fe__sub">
-          <legend class="cap fe__cap">{{ 'admin.forms.signatureRows' | uiKitT }}</legend>
-          @for (row of signatureRows(); track $index; let ri = $index; let last = $last) {
-            <div class="fe__sig">
-              <app-input
-                [label]="'admin.forms.signatureLabel' | uiKitT"
-                [ngModel]="row.label"
-                (ngModelChange)="setSignatureRow(ri, { label: $event })"
-              />
-              <app-input
-                [label]="'admin.forms.signatureSigner' | uiKitT"
-                [ngModel]="row.signer"
-                (ngModelChange)="setSignatureRow(ri, { signer: $event })"
-              />
-              <app-button-group>
-                <app-button variant="text" size="sm" [iconOnly]="true" [disabled]="ri === 0" [ariaLabel]="'admin.forms.signatureUp' | uiKitT" [title]="'admin.forms.signatureUp' | uiKitT" (click)="moveSignatureRow(ri, -1)"><app-icon name="chevron-up" /></app-button>
-                <app-button variant="text" size="sm" [iconOnly]="true" [disabled]="last" [ariaLabel]="'admin.forms.signatureDown' | uiKitT" [title]="'admin.forms.signatureDown' | uiKitT" (click)="moveSignatureRow(ri, 1)"><app-icon name="chevron-down" /></app-button>
-                <app-button variant="text" size="sm" [iconOnly]="true" [ariaLabel]="'admin.common.remove' | uiKitT" [title]="'admin.common.remove' | uiKitT" (click)="removeSignatureRow(ri)"><app-icon name="trash" /></app-button>
-              </app-button-group>
+      <div class="fe__meta">
+        <app-section [level]="2" [heading]="'admin.form.formCard' | uiKitT">
+          <app-i18n-input
+            [label]="'admin.forms.name' | uiKitT"
+            [value]="title()"
+            (valueChange)="title.set($event)"
+          />
+          @let code = contentLang.lang();
+          <div class="fe__area">
+            <label class="fe__areaLabel" for="fe-desc">{{ langFieldLabel('admin.forms.desc' | uiKitT, code) }}</label>
+            <textarea
+              id="fe-desc"
+              rows="3"
+              [ngModel]="description()[code] ?? ''"
+              (ngModelChange)="setDescription(code, $event)"
+              [attr.placeholder]="descFallback() || ('admin.forms.descPlaceholder' | uiKitT)"
+            ></textarea>
+          </div>
+          <div class="rowgroup rowgroup--settings">
+            @if (budgetOn()) {
+              <app-switch [ngModel]="hasBudget()" (ngModelChange)="hasBudget.set($event)">{{ 'admin.forms.hasBudget' | uiKitT }}</app-switch>
+            }
+            <app-switch [ngModel]="attachmentRequired()" (ngModelChange)="attachmentRequired.set($event)">{{ 'admin.forms.attachmentRequired' | uiKitT }}</app-switch>
+            <app-switch [ngModel]="cmpRequired()" (ngModelChange)="cmpRequired.set($event)">{{ 'admin.forms.cmpRequired' | uiKitT }}</app-switch>
+          </div>
+          @if (cmpRequired()) {
+            <app-input
+              type="number"
+              [label]="'admin.forms.cmpMinCount' | uiKitT"
+              [ngModel]="cmpMinCount()"
+              (ngModelChange)="cmpMinCount.set(+$event)"
+            />
+          }
+        </app-section>
+
+        <app-section [level]="2" [heading]="'admin.forms.signatureRows' | uiKitT">
+          @if (signatureRows().length > 0) {
+            <div class="rowgroup" role="list">
+              @for (row of signatureRows(); track $index; let ri = $index; let first = $first; let last = $last) {
+                <app-list-item role="listitem" [title]="row.label || row.signer" [sub]="row.label ? row.signer : null" (activate)="openSignature(ri)">
+                  <app-move-buttons
+                    trail
+                    [upLabel]="('admin.forms.signatureUp' | uiKitT) + ': ' + (row.label || row.signer)"
+                    [downLabel]="('admin.forms.signatureDown' | uiKitT) + ': ' + (row.label || row.signer)"
+                    [upDisabled]="first"
+                    [downDisabled]="last"
+                    (move)="moveSignatureRow(ri, $event)"
+                  />
+                  <app-button-group menu>
+                    <app-row-menu
+                      [label]="'admin.forms.rowMenu' | uiKitT: { name: row.label || row.signer }"
+                      [sections]="removeMenu('signature')"
+                      (selected)="removing.set({ kind: 'signature', index: ri })"
+                    />
+                  </app-button-group>
+                </app-list-item>
+              }
             </div>
           }
-          <app-button-group>
-            <app-button class="fe__inlineAdd" variant="text" size="sm" (click)="addSignatureRow()">
-              <app-icon name="plus" /> {{ 'admin.forms.signatureAdd' | uiKitT }}
-            </app-button>
-          </app-button-group>
-        </fieldset>
-        <app-checkbox
-          [ngModel]="attachmentRequired()"
-          (ngModelChange)="attachmentRequired.set($event)"
-        >{{ 'admin.forms.attachmentRequired' | uiKitT }}</app-checkbox>
-        <app-checkbox
-          [ngModel]="cmpRequired()"
-          (ngModelChange)="cmpRequired.set($event)"
-        >{{ 'admin.forms.cmpRequired' | uiKitT }}</app-checkbox>
-        @if (cmpRequired()) {
-          <app-input
-            class="fe__indent"
-            type="number"
-            [label]="'admin.forms.cmpMinCount' | uiKitT"
-            [ngModel]="cmpMinCount()"
-            (ngModelChange)="cmpMinCount.set(+$event)"
-          />
-        }
-      </section>
+          <app-add-row (add)="openSignature(null)">{{ 'admin.forms.signatureAdd' | uiKitT }}</app-add-row>
+        </app-section>
+      </div>
       }
 
       @if (page() === 'rules') {
-      <section class="fe__card fe__meta fe__rules" [attr.aria-labelledby]="'fe-rules-h'">
-        <h2 id="fe-rules-h" class="cap fe__cap">{{ 'admin.forms.rules.title' | uiKitT }}</h2>
-        @for (rule of rules(); track $index; let ri = $index) {
-          <div class="fe__rule" [attr.aria-label]="'admin.forms.rules.ruleN' | uiKitT: { n: ri + 1 }" role="group">
-            <div class="fe__ruleHead">
-              <span class="fe__ruleTitle">{{ 'admin.forms.rules.ruleN' | uiKitT: { n: ri + 1 } }}</span>
-              <app-button-group>
-                <app-move-buttons
-                  [upDisabled]="ri === 0"
-                  [downDisabled]="ri === rules().length - 1"
-                  (move)="moveRule(ri, $event)"
-                />
-                <app-button
-                  variant="text"
-                  size="sm"
-                  [iconOnly]="true"
-                  [ariaLabel]="'admin.forms.rules.remove' | uiKitT"
-                  [title]="'admin.forms.rules.remove' | uiKitT"
-                  (click)="removeRule(ri)"
-                ><app-icon name="trash" /></app-button>
-              </app-button-group>
+      <div class="fe__meta">
+        <app-section [level]="2" [heading]="'admin.forms.rules.title' | uiKitT">
+          @if (rules().length > 0) {
+            <div class="rowgroup" role="list">
+              @for (rule of rules(); track $index; let ri = $index; let first = $first; let last = $last) {
+                @let name = resolved(rule.message) || ('admin.forms.rules.ruleN' | uiKitT: { n: ri + 1 });
+                <app-list-item role="listitem" [title]="name" [sub]="severityLabel(rule.severity)" (activate)="openRule(ri)">
+                  @if (ruleErrors()[ri]) {
+                    <app-status-text status kind="error">{{ 'admin.common.errors' | uiKitT }}</app-status-text>
+                  }
+                  <app-move-buttons
+                    trail
+                    [upDisabled]="first"
+                    [downDisabled]="last"
+                    (move)="moveRule(ri, $event)"
+                  />
+                  <app-button-group menu>
+                    <app-row-menu
+                      [label]="'admin.forms.rowMenu' | uiKitT: { name: name }"
+                      [sections]="removeMenu('rule')"
+                      (selected)="removing.set({ kind: 'rule', index: ri })"
+                    />
+                  </app-button-group>
+                </app-list-item>
+              }
             </div>
-            <label class="fe__code">
-              <span class="fe__codeLabel">{{ 'admin.forms.rules.logic' | uiKitT }}</span>
-              <textarea
-                class="mono"
-                rows="3"
-                [ngModel]="rule.logic"
-                (ngModelChange)="setRule(ri, { logic: $event })"
-                [attr.aria-invalid]="ruleErrors()[ri] === 'admin.forms.rules.logicInvalid' ? 'true' : null"
-                placeholder='{">=":[{"var":"amount"},500]}'
-              ></textarea>
-            </label>
-            <app-i18n-input
-              [label]="'admin.forms.rules.message' | uiKitT"
-              [value]="rule.message"
-              (valueChange)="setRule(ri, { message: $event })"
-            />
-            <app-select
-              [label]="'admin.forms.rules.severity' | uiKitT"
-              [options]="severityOptions"
-              [ngModel]="rule.severity"
-              (ngModelChange)="setRule(ri, { severity: $event })"
-            />
-            @if (ruleErrors()[ri]; as problem) {
-              <p class="fe__alert" role="alert">{{ problem | uiKitT }}</p>
-            }
-          </div>
-        }
-        <app-button-group class="fe__ruleAdd">
-          <app-button variant="text" size="sm" (click)="addRule()">
-            <app-icon name="plus" /> {{ 'admin.forms.rules.add' | uiKitT }}
-          </app-button>
-        </app-button-group>
-      </section>
+          }
+          <app-add-row (add)="openRule(null)">{{ 'admin.forms.rules.add' | uiKitT }}</app-add-row>
+        </app-section>
+      </div>
       }
 
       @if (page() === 'versions') {
@@ -526,3 +494,82 @@
     </ng-template>
   </app-side-sheet>
 }
+
+@if (signatureEdit(); as edit) {
+  <app-dialog
+    [open]="true"
+    [heading]="(edit.index === null ? 'admin.forms.signatureNew' : 'admin.forms.signatureEdit') | uiKitT"
+    [closeLabel]="'action.close' | uiKitT"
+    [actions]="dialogActions(!edit.row.label.trim())"
+    (action)="onSignatureAction($event.key)"
+    (closed)="signatureEdit.set(null)"
+  >
+    <ng-template dialogBody>
+      <form class="fe__stack" (submit)="$event.preventDefault(); edit.row.label.trim() && onSignatureAction('apply')">
+        <app-input
+          name="label"
+          [label]="'admin.forms.signatureLabel' | uiKitT"
+          [ngModel]="edit.row.label"
+          (ngModelChange)="patchSignature({ label: $event })"
+        />
+        <app-input
+          name="signer"
+          [label]="'admin.forms.signatureSigner' | uiKitT"
+          [ngModel]="edit.row.signer"
+          (ngModelChange)="patchSignature({ signer: $event })"
+        />
+        <button type="submit" hidden></button>
+      </form>
+    </ng-template>
+  </app-dialog>
+}
+
+@if (ruleEdit(); as edit) {
+  <app-dialog
+    [open]="true"
+    size="md"
+    [heading]="edit.index === null ? ('admin.forms.rules.new' | uiKitT) : ('admin.forms.rules.ruleN' | uiKitT: { n: edit.index + 1 })"
+    [closeLabel]="'action.close' | uiKitT"
+    [actions]="dialogActions(ruleEditProblem() !== null)"
+    (action)="onRuleAction($event.key)"
+    (closed)="ruleEdit.set(null)"
+  >
+    <ng-template dialogBody>
+      <div class="fe__stack">
+        <label class="fe__code">
+          <span class="fe__codeLabel">{{ 'admin.forms.rules.logic' | uiKitT }}</span>
+          <textarea
+            class="mono"
+            rows="3"
+            [ngModel]="edit.rule.logic"
+            (ngModelChange)="patchRule({ logic: $event })"
+            [attr.aria-invalid]="ruleEditProblem() === 'admin.forms.rules.logicInvalid' ? 'true' : null"
+            placeholder='{">=":[{"var":"amount"},500]}'
+          ></textarea>
+        </label>
+        <app-i18n-input
+          [label]="'admin.forms.rules.message' | uiKitT"
+          [value]="edit.rule.message"
+          (valueChange)="patchRule({ message: $event })"
+        />
+        <app-select
+          [label]="'admin.forms.rules.severity' | uiKitT"
+          [options]="severityOptions"
+          [ngModel]="edit.rule.severity"
+          (ngModelChange)="patchRule({ severity: $event })"
+        />
+        @if (ruleEditProblem(); as problem) {
+          <p class="fe__alert" role="alert">{{ problem | uiKitT }}</p>
+        }
+      </div>
+    </ng-template>
+  </app-dialog>
+}
+
+<app-confirm-dialog
+  [open]="removing() !== null"
+  [title]="(removing()?.kind === 'rule' ? 'admin.forms.rules.remove' : 'admin.forms.signatureRemove') | uiKitT"
+  [confirmLabel]="'action.remove' | uiKitT"
+  (confirm)="confirmRemove()"
+  (cancel)="removing.set(null)"
+/>
