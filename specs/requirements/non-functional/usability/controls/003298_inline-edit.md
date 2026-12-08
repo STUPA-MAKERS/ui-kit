@@ -2,7 +2,7 @@
 id: "003298"
 title: A text renamed in place is app-inline-edit
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-08
 implementation:
