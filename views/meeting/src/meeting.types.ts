@@ -333,6 +333,9 @@ export interface Meeting {
   readonly canManage: boolean;
   /** Write the protocol and the agenda. The assigned protokollant or a manager may. */
   readonly canWrite: boolean;
+  /** Change the settings and the agenda items of the meeting without running it: the
+   *  manager, or a global right of the app that edits every meeting. */
+  readonly canEdit?: boolean;
   /** Open and close motions. */
   readonly canManageVotes: boolean;
   /** Eligible to vote in this meeting. */
