@@ -210,8 +210,13 @@
     // control and the line (`app-page-header`), so the frame starts that much higher and pads it
     // back, and the scroll edge does not cut the top of the buttons.
     --ph-overhang: max(0px, calc((var(--control-height) - var(--lh-d2)) / 2));
-    margin: calc(var(--space-6) - var(--ph-overhang)) var(--space-6) var(--space-6);
-    padding: var(--ph-overhang) 0 var(--space-2);
+    // The focus ring of a field at the side stands up to 5px outside it (3px wide and 2px
+    // away in the very high contrast), so the frame reaches that much further out and pads
+    // it back, and the scroll edge does not cut the ring.
+    --ring-room: 6px;
+    margin: calc(var(--space-6) - var(--ph-overhang)) calc(var(--space-6) - var(--ring-room))
+      var(--space-6);
+    padding: var(--ph-overhang) var(--ring-room) var(--space-2);
     border-radius: 0 0 var(--radius-field) var(--radius-field);
     overflow-y: auto;
     overscroll-behavior: contain;
