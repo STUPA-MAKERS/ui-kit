@@ -2,7 +2,7 @@
 id: "003323"
 title: The settings and lists of the form editor are row groups
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-08
 implementation:
