@@ -43,10 +43,9 @@ export class InlineEditComponent {
     });
   }
 
+  /** A pasted line break turns into a space: the binding writes the clean text back. */
   onInput(el: HTMLTextAreaElement): void {
-    const text = el.value.replace(/[\r\n]+/g, ' ');
-    if (text !== el.value) el.value = text;
-    this.value.set(text);
+    this.value.set(el.value.replace(/[\r\n]+/g, ' '));
     this.fit(el);
   }
 
@@ -64,7 +63,7 @@ export class InlineEditComponent {
   /** A browser without `field-sizing: content` grows the field by its scroll height. */
   private fit(el: HTMLTextAreaElement): void {
     if (typeof CSS !== 'undefined' && CSS.supports?.('field-sizing', 'content')) return;
-    el.style.height = 'auto';
-    el.style.height = `${el.scrollHeight}px`;
+    el.style.setProperty('height', 'auto');
+    el.style.setProperty('height', `${el.scrollHeight}px`);
   }
 }

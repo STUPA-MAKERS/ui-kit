@@ -24,6 +24,7 @@ describe('InlineEditComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     return {
+      fixture,
       host: fixture.componentInstance,
       field: screen.getByRole('textbox', { name: 'Titel' }) as HTMLTextAreaElement,
     };
@@ -37,9 +38,10 @@ describe('InlineEditComponent', () => {
   });
 
   it('keeps line breaks out and reports Enter, Escape and a blur', async () => {
-    const { host, field } = await setup();
+    const { fixture, host, field } = await setup();
     fireEvent.input(field, { target: { value: 'Raum\nA' } });
     expect(host.text()).toBe('Raum A');
+    fixture.detectChanges();
     expect(field.value).toBe('Raum A');
     fireEvent.keyDown(field, { key: 'Enter' });
     fireEvent.keyDown(field, { key: 'Escape' });
