@@ -279,6 +279,7 @@ specs/
 | [003238](requirements/non-functional/usability/controls/003238_search-hits-over-dialog.md) | The hits of a search field open over the dialog | approved |
 | [003239](requirements/non-functional/usability/controls/003239_tight-dialog-bottom-space.md) | A tight dialog without a footer keeps the space at its bottom | approved |
 | [003288](requirements/non-functional/usability/controls/003288_search-in-the-field.md) | A searchable picker searches in its own field | approved |
+| [003298](requirements/non-functional/usability/controls/003298_inline-edit.md) | A text renamed in place is app-inline-edit | approved |
 | [000192](requirements/non-functional/usability/layout/000192_one-geometry.md) | All list and detail pages share one geometry | approved |
 | [000193](requirements/non-functional/usability/layout/000193_scroll-edges.md) | A scroll area cuts at the edge of a surface | approved |
 | [000194](requirements/non-functional/usability/layout/000194_phone-breakpoint.md) | The phone layout starts below 768 px | approved |
