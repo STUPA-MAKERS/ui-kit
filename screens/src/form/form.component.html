@@ -243,6 +243,7 @@
         [heading]="field.label"
         [headingLang]="field.lang ?? null"
         [required]="!!field.required"
+        [hideHeading]="!!field.hideLabel"
       >
         @for (row of rows(tree, field.key); track $index; let i = $index) {
           <div class="frm__row">

@@ -245,6 +245,18 @@ describe('FormComponent', () => {
     expect(view.container.querySelector('legend')).toBeNull();
   });
 
+  it('keeps the heading of a repeat field with hideLabel for screen readers only', async () => {
+    const items = FORM_DEF.sections[1].fields.find((f) => f.key === 'items');
+    const def: FormDef = {
+      sections: [{ key: 's', fields: [{ ...items!, hideLabel: true } as FieldDef] }],
+    };
+    const { view } = await setup({ def });
+    const section = view.container.querySelector('app-section.frm__repeat');
+    expect(section?.querySelector('.section__head--hidden')).not.toBeNull();
+    expect(section?.querySelector('h3')?.textContent).toContain(items!.label);
+    expect(await runAxe(view.container)).toHaveNoViolations();
+  });
+
   it('shows a field of a repeat row only while another field of the row matches', async () => {
     const def: FormDef = {
       sections: [

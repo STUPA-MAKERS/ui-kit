@@ -79,6 +79,8 @@ export type RepeatFieldDef = FieldBase & {
   readonly min?: number;
   readonly max?: number;
   readonly addLabel: string;
+  /** Keeps the heading of the section for screen readers only. (spec 003321) */
+  readonly hideLabel?: boolean;
 };
 export type DisplayFieldDef = FieldBase & { readonly kind: 'display'; readonly text: string };
 /** A field that the app renders with an `appFormSlot` template of its key. (spec 002255) */
