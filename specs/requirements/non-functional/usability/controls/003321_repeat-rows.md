@@ -2,7 +2,7 @@
 id: "003321"
 title: A repeat field shows each row as one card
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
 updated: 2026-12-09
 tests:
@@ -17,8 +17,8 @@ scope:
 
 # A repeat field shows each row as one card
 
-`app-form` must show a `repeat` field (spec 002255) as one list below the label of the field. Each row must be one card. The card must show the fields of the row with their labels, in the widths of the fields. The card must have a delete button at its end. The name of the button must be the text `form.removeRow` of the kit with the number of the row. Below the rows, the field must show `app-add-row` with the `addLabel` of the field. The delete button must be absent at `min` rows. The add row must be absent at `max` rows. A row must not have a closed state.
+`app-form` must show a `repeat` field (spec 002255) as one `app-section` of the kit. The heading of the section must be the label of the field, with the required mark of the section when the field is required. The section must hold the rows as one list. Each row must be one card. The card must show the fields of the row with their labels, in the widths of the fields. The card must have a delete button at its end. The name of the button must be the text `form.removeRow` of the kit with the number of the row. Below the rows, the field must show `app-add-row` with the `addLabel` of the field. The delete button must be absent at `min` rows. The add row must be absent at `max` rows. A row must not have a closed state.
 
-Reason: A row of loose input boxes does not show where a row ends. One card per row shows it on each screen width. A row that is always open needs no extra press and no hidden state.
+Reason: A row of loose input boxes does not show where a row ends. The heading of the kit section looks the same as the other headings of the page. One card per row shows it on each screen width. A row that is always open needs no extra press and no hidden state.
 
-Test: Unit tests of `app-form`: each row is one card with its delete button, the add row adds a row, the delete button is absent at `min` rows, the add row is absent at `max` rows, and the jest-axe test.
+Test: Unit tests of `app-form`: the label of the field is the heading of an `app-section`, each row is one card with its delete button, the add row adds a row, the delete button is absent at `min` rows, the add row is absent at `max` rows, and the jest-axe test.

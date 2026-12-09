@@ -2,7 +2,7 @@
 id: "003379"
 title: A field of a repeat row can depend on another field of the row
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-09
 tests: []
