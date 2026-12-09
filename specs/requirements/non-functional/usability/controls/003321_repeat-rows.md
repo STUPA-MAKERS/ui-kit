@@ -6,8 +6,7 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-09
 tests:
-  - "screens/src/form/form.component.spec.ts:shows each row of a repeat group as one card and hides the add row at max"
-  - "screens/src/form/form.component.spec.ts:adds and removes rows of a repeat group within its limits"
+  - "screens/src/form/form.component.spec.ts:FormComponent"
 implementation:
   - screens/src/form/form.component.html
   - screens/src/form/form.component.scss
