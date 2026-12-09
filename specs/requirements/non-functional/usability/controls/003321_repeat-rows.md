@@ -2,7 +2,7 @@
 id: "003321"
 title: A repeat field shows each row as one card
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-09
 implementation: null
