@@ -20,6 +20,18 @@ export interface FieldBase {
   /** The language of the label when it is not the language of the page. */
   readonly lang?: string;
   readonly width?: 'full' | 'half';
+  /**
+   * In a row of a repeat field: the field shows only while the field `field` of the same
+   * row has one of `values`. A field that does not show is not checked and not in the
+   * value of the row (spec 003379). Outside a repeat field it has no effect.
+   */
+  readonly shownWhen?: ShownWhen;
+}
+
+/** The condition of a field of a repeat row on another field of the row (spec 003379). */
+export interface ShownWhen {
+  readonly field: string;
+  readonly values: readonly string[];
 }
 
 export type TextFieldDef = FieldBase & {

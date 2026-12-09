@@ -7,7 +7,7 @@ import { runAxe } from '../../../testing/a11y';
 import { FORM_DEF } from '../../../testing/screens';
 import { FormSlotDirective } from './form-slot.directive';
 import { FormComponent, type FormCommit, type FormValue } from './form.component';
-import { cleanValue, fieldError, validIban, withDefaults } from './form.rules';
+import { cleanValue, fieldError, shownIn, validIban, withDefaults } from './form.rules';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -231,6 +231,92 @@ describe('FormComponent', () => {
     expect(cards()[1].querySelector('button[aria-label="Eintrag 2 entfernen"]')).not.toBeNull();
     expect(screen.queryByRole('button', { name: /Posten hinzufügen/ })).toBeNull();
     expect(view.container.querySelector('app-add-row')).toBeNull();
+  });
+
+  it('shows the label of a repeat field as the heading of a kit section', async () => {
+    const items = FORM_DEF.sections[1].fields.find((f) => f.key === 'items');
+    const def: FormDef = {
+      sections: [{ key: 's', fields: [{ ...items!, required: true } as FieldDef] }],
+    };
+    const { view } = await setup({ def });
+    const section = view.container.querySelector('app-section.frm__repeat');
+    expect(section?.querySelector('h3')?.textContent).toContain(items!.label);
+    expect(section?.querySelector('.section__req')).not.toBeNull();
+    expect(view.container.querySelector('legend')).toBeNull();
+  });
+
+  it('shows a field of a repeat row only while another field of the row matches', async () => {
+    const def: FormDef = {
+      sections: [
+        {
+          key: 's',
+          fields: [
+            {
+              key: 'rows',
+              kind: 'repeat',
+              label: 'Zeilen',
+              addLabel: 'Zeile hinzufügen',
+              fields: [
+                {
+                  key: 'kind',
+                  kind: 'select',
+                  label: 'Art',
+                  options: [
+                    { value: 'text', label: 'Text' },
+                    { value: 'choice', label: 'Auswahl' },
+                  ],
+                },
+                {
+                  key: 'options',
+                  kind: 'text',
+                  label: 'Optionen',
+                  required: true,
+                  shownWhen: { field: 'kind', values: ['choice'] },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const { view, host, form } = await setup({ def });
+    host.value.set({
+      rows: [
+        { kind: 'text', options: 'alt' },
+        { kind: 'choice', options: 'Ja, Nein' },
+      ],
+    });
+    view.fixture.detectChanges();
+    await waitFor(() => expect(screen.getAllByLabelText(/Optionen/)).toHaveLength(1));
+    expect(form.valid()).toBe(true);
+    host.value.set({ rows: [{ kind: 'choice', options: '' }] });
+    view.fixture.detectChanges();
+    await waitFor(() => expect(screen.getAllByLabelText(/Optionen/)).toHaveLength(1));
+    expect(form.valid()).toBe(false);
+    host.value.set({ rows: [{ kind: 'text', options: '' }] });
+    view.fixture.detectChanges();
+    await waitFor(() => expect(screen.queryByLabelText(/Optionen/)).toBeNull());
+    expect(form.valid()).toBe(true);
+  });
+
+  it('leaves a field that does not show out of the value of its row', () => {
+    const fields: readonly FieldDef[] = [
+      {
+        key: 'rows',
+        kind: 'repeat',
+        label: 'Zeilen',
+        addLabel: '+',
+        fields: [
+          { key: 'kind', kind: 'text', label: 'Art' },
+          { key: 'options', kind: 'text', label: 'O', shownWhen: { field: 'kind', values: ['choice'] } },
+        ],
+      },
+      { key: 'top', kind: 'text', label: 'T', shownWhen: { field: 'none', values: ['x'] } },
+    ];
+    expect(
+      cleanValue(fields, { rows: [{ kind: 'text', options: 'a' }, { kind: 'choice', options: 'b' }], top: 'y' }),
+    ).toEqual({ rows: [{ kind: 'text' }, { kind: 'choice', options: 'b' }], top: 'y' });
+    expect(shownIn(fields[1]!, {})).toBe(false);
   });
 
   it('ticks options of a multi-select', async () => {

@@ -238,18 +238,17 @@
       }
     }
     @case ('repeat') {
-      <fieldset class="frm__group frm__repeat">
-        <legend class="frm__label" [attr.lang]="field.lang ?? null">
-          {{ field.label }}
-          @if (field.required) {
-            <span class="frm__req" aria-hidden="true">*</span>
-          }
-        </legend>
+      <app-section
+        class="frm__repeat"
+        [heading]="field.label"
+        [headingLang]="field.lang ?? null"
+        [required]="!!field.required"
+      >
         @for (row of rows(tree, field.key); track $index; let i = $index) {
           <div class="frm__row">
             <div class="frm__rowFields">
               @for (sub of field.fields; track sub.key) {
-                @if (visible(sub)) {
+                @if (visible(sub) && shownInRow(sub, row)) {
                   <div class="frm__field" [class.frm__field--half]="sub.width === 'half'">
                     <ng-container
                       *ngTemplateOutlet="
@@ -276,7 +275,7 @@
         @if (canAdd(tree, field)) {
           <app-add-row (add)="addRow(tree, field)">{{ field.addLabel }}</app-add-row>
         }
-      </fieldset>
+      </app-section>
       @if (err) {
         <app-error-text [inset]="true" [id]="errorId(field.key, path)">{{ err }}</app-error-text>
       }

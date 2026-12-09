@@ -5,8 +5,13 @@ kind: non-functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-09
-tests: []
-implementation: null
+tests:
+  - "screens/src/form/form.component.spec.ts:FormComponent"
+implementation:
+  - src/lib/form/form.types.ts
+  - screens/src/form/form.rules.ts
+  - screens/src/form/form.component.ts
+  - screens/src/form/form.component.html
 scope:
   - screens/src/form
   - src/lib/form

@@ -41,6 +41,7 @@ import {
   FileDropZoneComponent,
   IconComponent,
   InputComponent,
+  SectionComponent,
   SelectFieldComponent,
   SwitchComponent,
   TextareaComponent,
@@ -62,6 +63,7 @@ import {
   emptyRow,
   fieldError,
   sameValue,
+  shownIn,
   valueFields,
   withDefaults,
   type FieldError,
@@ -122,6 +124,7 @@ const INPUT_TYPE: Partial<Record<FieldDef['kind'], string>> = {
     IconComponent,
     InputComponent,
     MarkdownEditorComponent,
+    SectionComponent,
     SelectFieldComponent,
     SwitchComponent,
     TextareaComponent,
@@ -278,6 +281,11 @@ export class FormComponent {
 
   protected visible(field: FieldDef): boolean {
     return field.visible !== false;
+  }
+
+  /** Whether a field of a repeat row shows for the values of its row (spec 003379). */
+  protected shownInRow(field: FieldDef, row: Tree): boolean {
+    return shownIn(field, row().value());
   }
 
   protected touch(tree: Tree, key: string): void {
@@ -461,13 +469,19 @@ export class FormComponent {
       const current = (): FieldDef | undefined =>
         this.defsAt(this.fields(), repeatPath).find((f) => f.key === key);
       const path = p[key];
-      hidden(path, () => current()?.visible === false);
+      // In a repeat row, a field with `shownWhen` follows a field of its row (spec 003379).
+      const other = repeatPath.length && def.shownWhen ? p[def.shownWhen.field] : undefined;
+      const away = (valueOf: (p: AnyPath) => unknown): boolean => {
+        const when = current()?.shownWhen;
+        return !!other && !!when && !when.values.includes(String(valueOf(other) ?? ''));
+      };
+      hidden(path, ({ valueOf }) => current()?.visible === false || away(valueOf));
       disabled(path, () => !!current()?.disabled);
       // The required mark of the kit fields reads this rule through `[formField]`.
-      required(path, { when: () => !!current()?.required });
-      validate(path, ({ value }) => {
+      required(path, { when: ({ valueOf }) => !!current()?.required && !away(valueOf) });
+      validate(path, ({ value, valueOf }) => {
         const f = current();
-        const error = f ? fieldError(f, value()) : null;
+        const error = f && !away(valueOf) ? fieldError(f, value()) : null;
         return error ? { kind: error.kind } : undefined;
       });
       if (def.kind === 'repeat') {
@@ -504,7 +518,9 @@ export class FormComponent {
       if (fieldError(f, model[f.key])) return true;
       if (f.kind !== 'repeat') return false;
       const rows = Array.isArray(model[f.key]) ? (model[f.key] as FormValue[]) : [];
-      return rows.some((row) => f.fields.some((sub) => fieldError(sub, row[sub.key])));
+      return rows.some((row) =>
+        f.fields.some((sub) => shownIn(sub, row) && fieldError(sub, row[sub.key])),
+      );
     });
     return hit?.key ?? null;
   }
