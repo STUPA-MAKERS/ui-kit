@@ -41,20 +41,26 @@ import { UI_KIT_MEETING_TEXTS } from './meeting.texts';
 /** The ids of the row menu items of an agenda item. */
 type AgendaAction = 'done' | 'rename' | 'duration' | 'up' | 'down' | 'nonPublic' | 'remove' | 'todo' | 'link';
 
-/**
- * Rename an agenda item and set its mark "nicht öffentlich": the meeting lead with write
- * access, until the protocol is locked. A closed meeting keeps both.
- */
-export function canEditTop(meeting: Meeting, locked: boolean): boolean {
-  return meeting.canWrite && !locked;
+/** The person writes the meeting (`canWrite`) or edits it (`canEdit`). */
+function editsAgenda(meeting: Meeting): boolean {
+  return meeting.canWrite || !!meeting.canEdit;
 }
 
 /**
- * Add, reorder and remove agenda items: the meeting lead with write access, while the
- * meeting is planned or live and the protocol is not locked.
+ * Rename an agenda item and set its mark "nicht öffentlich": the meeting lead with write
+ * access or a person who edits the meeting, until the protocol is locked. A closed meeting
+ * keeps both.
+ */
+export function canEditTop(meeting: Meeting, locked: boolean): boolean {
+  return editsAgenda(meeting) && !locked;
+}
+
+/**
+ * Add, reorder and remove agenda items: the meeting lead with write access or a person who
+ * edits the meeting, while the meeting is planned or live and the protocol is not locked.
  */
 export function canChangeAgenda(meeting: Meeting, locked: boolean): boolean {
-  return meeting.canWrite && !locked && meeting.status !== 'closed';
+  return editsAgenda(meeting) && !locked && meeting.status !== 'closed';
 }
 
 /** A move of an agenda item from one position to another (0-based). */
