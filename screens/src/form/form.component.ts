@@ -31,6 +31,7 @@ import {
   type SchemaPath,
 } from '@angular/forms/signals';
 import {
+  AddRowComponent,
   ButtonComponent,
   CheckboxComponent,
   CurrencyInputComponent,
@@ -110,6 +111,7 @@ const INPUT_TYPE: Partial<Record<FieldDef['kind'], string>> = {
     NgTemplateOutlet,
     FormsModule,
     FormField,
+    AddRowComponent,
     ButtonComponent,
     CheckboxComponent,
     CurrencyInputComponent,

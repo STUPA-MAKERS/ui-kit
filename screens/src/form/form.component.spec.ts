@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, signal, viewChild } from '@angular/core';
 import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { UI_KIT_UPLOAD, type FormDef } from '@stupa-makers/ui-kit';
+import { UI_KIT_UPLOAD, type FieldDef, type FormDef } from '@stupa-makers/ui-kit';
 
 import { runAxe } from '../../../testing/a11y';
 import { FORM_DEF } from '../../../testing/screens';
@@ -216,6 +216,21 @@ describe('FormComponent', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Eintrag 1 entfernen' }));
     expect(screen.getAllByLabelText(/Was/)).toHaveLength(1);
     expect((screen.getByLabelText(/Was/) as HTMLInputElement).value).toBe('Miete');
+  });
+
+  it('shows each row of a repeat group as one card and hides the add row at max', async () => {
+    const items = FORM_DEF.sections[1].fields.find((f) => f.key === 'items');
+    const def: FormDef = {
+      sections: [{ key: 's', fields: [{ ...items!, max: 2 } as FieldDef] }],
+    };
+    const { view } = await setup({ def });
+    const cards = (): NodeListOf<Element> => view.container.querySelectorAll('.frm__row');
+    expect(cards()).toHaveLength(1);
+    await userEvent.click(screen.getByRole('button', { name: /Posten hinzufügen/ }));
+    expect(cards()).toHaveLength(2);
+    expect(cards()[1].querySelector('button[aria-label="Eintrag 2 entfernen"]')).not.toBeNull();
+    expect(screen.queryByRole('button', { name: /Posten hinzufügen/ })).toBeNull();
+    expect(view.container.querySelector('app-add-row')).toBeNull();
   });
 
   it('ticks options of a multi-select', async () => {

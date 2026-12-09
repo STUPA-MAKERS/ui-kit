@@ -274,10 +274,7 @@
           </div>
         }
         @if (canAdd(tree, field)) {
-          <app-button variant="secondary" (click)="addRow(tree, field)">
-            <app-icon name="plus" [size]="18" aria-hidden="true" />
-            {{ field.addLabel }}
-          </app-button>
+          <app-add-row (add)="addRow(tree, field)">{{ field.addLabel }}</app-add-row>
         }
       </fieldset>
       @if (err) {
