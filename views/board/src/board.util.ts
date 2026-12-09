@@ -51,6 +51,7 @@ export const LINK_ICON: Record<TodoLinkKind, IconName> = {
   todo: 'circleok',
   paperless: 'archive',
   nextcloud: 'cloud',
+  url: 'globe',
 };
 
 export const LINK_KIND_LABEL: Record<TodoLinkKind, UiKitTextKey> = {
@@ -68,6 +69,7 @@ export const LINK_KIND_LABEL: Record<TodoLinkKind, UiKitTextKey> = {
   todo: 'todos.linkKind.todo',
   paperless: 'todos.linkKind.paperless',
   nextcloud: 'todos.linkKind.nextcloud',
+  url: 'todos.linkKind.url',
 };
 
 /** The colour of a due date: overdue red, today and tomorrow amber. */

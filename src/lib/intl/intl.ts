@@ -293,6 +293,7 @@ export type UiKitBoardTextKey =
   | 'todos.linkKind.event'
   | 'todos.linkKind.paperless'
   | 'todos.linkKind.nextcloud'
+  | 'todos.linkKind.url'
   | 'todos.linkKind.todo'
   | 'todos.linkKind.vote'
   | 'todos.list.due'
