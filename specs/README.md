@@ -280,8 +280,8 @@ specs/
 | [003239](requirements/non-functional/usability/controls/003239_tight-dialog-bottom-space.md) | A tight dialog without a footer keeps the space at its bottom | approved |
 | [003288](requirements/non-functional/usability/controls/003288_search-in-the-field.md) | A searchable picker searches in its own field | approved |
 | [003298](requirements/non-functional/usability/controls/003298_inline-edit.md) | A text renamed in place is app-inline-edit | approved |
-| [003321](requirements/non-functional/usability/controls/003321_repeat-rows.md) | A repeat field shows its rows like the Kostenaufstellung | draft |
-| [003322](requirements/non-functional/usability/controls/003322_pick-field.md) | A pick field looks like a select and opens a dialog of the app | draft |
+| [003321](requirements/non-functional/usability/controls/003321_repeat-rows.md) | A repeat field shows each row as one card | draft |
+| [003322](requirements/non-functional/usability/controls/003322_pick-field.md) | A pick field looks like a select and opens a dialog of the app | removed |
 | [000192](requirements/non-functional/usability/layout/000192_one-geometry.md) | All list and detail pages share one geometry | approved |
 | [000193](requirements/non-functional/usability/layout/000193_scroll-edges.md) | A scroll area cuts at the edge of a surface | approved |
 | [000194](requirements/non-functional/usability/layout/000194_phone-breakpoint.md) | The phone layout starts below 768 px | approved |

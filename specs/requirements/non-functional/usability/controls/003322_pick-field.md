@@ -2,10 +2,9 @@
 id: "003322"
 title: A pick field looks like a select and opens a dialog of the app
 kind: non-functional
-status: draft
+status: removed
 owner: frederikbeimgraben
-updated: 2026-12-08
-implementation: null
+updated: 2026-12-09
 scope:
   - src/lib
 ---
