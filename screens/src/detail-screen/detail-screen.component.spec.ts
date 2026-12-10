@@ -88,11 +88,17 @@ describe('DetailScreenComponent', () => {
     view.fixture.componentRef.setInput('state', { state: 'error', message: 'Fehler', retry });
     view.fixture.detectChanges();
     expect(view.container.querySelector('app-empty-state')?.textContent).toContain('Fehler');
+    expect(view.container.querySelector('app-empty-state')).toHaveClass('es-host--fill');
     expect(screen.queryByRole('button', { name: 'Erneut versuchen' })).toBeNull();
     const opts = toast.mock.calls[0][0] as { action?: { label: string }; closed?: (how: string) => void };
     expect(opts.action?.label).toBe('Erneut versuchen');
     opts.closed?.('action');
     expect(retry).toHaveBeenCalled();
+  });
+
+  it('centres an empty state in the free area', async () => {
+    const { view } = await setUp({ state: { state: 'empty', icon: 'file', heading: 'Nichts gewählt' } });
+    expect(view.container.querySelector('app-empty-state')).toHaveClass('es-host--fill');
   });
 
   it('shows the visible tabs, keeps the open tab in the URL and emits it', async () => {

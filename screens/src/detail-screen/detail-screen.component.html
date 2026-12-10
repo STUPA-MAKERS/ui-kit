@@ -94,14 +94,14 @@
       @case ('empty') {
         @if (state(); as s) {
           @if (s.state === 'empty') {
-            <app-empty-state [icon]="s.icon" [heading]="s.heading" />
+            <app-empty-state [icon]="s.icon" fill [heading]="s.heading" />
           }
         }
       }
       @case ('error') {
         @if (state(); as s) {
           @if (s.state === 'error') {
-            <app-empty-state icon="alert" [heading]="s.message" />
+            <app-empty-state icon="alert" fill [heading]="s.message" />
           }
         }
       }
