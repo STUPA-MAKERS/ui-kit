@@ -281,6 +281,22 @@
         <app-error-text [inset]="true" [id]="errorId(field.key, path)">{{ err }}</app-error-text>
       }
     }
+    @case ('lookup') {
+      <app-lookup
+        [id]="id"
+        [label]="field.label"
+        [search]="field.search"
+        [placeholder]="field.placeholder ?? ''"
+        [emptyLabel]="field.emptyLabel"
+        [clearLabel]="field.clearLabel"
+        [icon]="field.icon ?? null"
+        [required]="!!field.required"
+        [disabled]="!!field.disabled"
+        [error]="err"
+        [value]="tree[field.key]().value()"
+        (valueChange)="pickLookup(tree, field.key, $event)"
+      />
+    }
     @case ('slot') {
       @if (slotTemplate(field.key); as tpl) {
         <ng-container

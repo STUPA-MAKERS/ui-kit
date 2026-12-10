@@ -41,6 +41,7 @@ import {
   FileDropZoneComponent,
   IconComponent,
   InputComponent,
+  LookupComponent,
   SectionComponent,
   SelectFieldComponent,
   SwitchComponent,
@@ -50,6 +51,7 @@ import {
   UI_KIT_UPLOAD,
   type FieldDef,
   type FormDef,
+  type LookupOption,
   type SelectFieldOption,
   type TreeOption,
   type UiKitTextKey,
@@ -129,6 +131,7 @@ const INPUT_TYPE: Partial<Record<FieldDef['kind'], string>> = {
     SwitchComponent,
     TextareaComponent,
     TimeInputComponent,
+    LookupComponent,
   ],
   templateUrl: './form.component.html',
   styleUrl: './form.component.scss',
@@ -276,6 +279,7 @@ export class FormComponent {
   }
 
   protected message(error: FieldError): string {
+    if (error.text) return error.text;
     return this.intl.translate(`form.${error.kind}` as UiKitTextKey, error.params as never);
   }
 
@@ -286,6 +290,12 @@ export class FormComponent {
   /** Whether a field of a repeat row shows for the values of its row (spec 003379). */
   protected shownInRow(field: FieldDef, row: Tree): boolean {
     return shownIn(field, row().value());
+  }
+
+  /** The choice of a lookup field (spec 003421). */
+  protected pickLookup(tree: Tree, key: string, option: LookupOption | null): void {
+    this.setValue(tree, key, option);
+    this.touch(tree, key);
   }
 
   protected touch(tree: Tree, key: string): void {

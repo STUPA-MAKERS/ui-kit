@@ -1,4 +1,6 @@
 import { InjectionToken } from '@angular/core';
+import type { Observable } from 'rxjs';
+import type { IconName } from '../icon/icons';
 
 import type { SelectOption } from '../select/select.component';
 
@@ -38,6 +40,8 @@ export type TextFieldDef = FieldBase & {
   readonly kind: 'text' | 'textarea' | 'email' | 'url' | 'iban';
   readonly maxLength?: number;
   readonly pattern?: string;
+  /** The error text when the value does not match `pattern` (spec 002255). */
+  readonly patternError?: string;
 };
 export type NumberFieldDef = FieldBase & {
   readonly kind: 'number' | 'money';
@@ -82,6 +86,23 @@ export type RepeatFieldDef = FieldBase & {
   /** Keeps the heading of the section for screen readers only. (spec 003321) */
   readonly hideLabel?: boolean;
 };
+/** One option of a lookup: a record that the app found (spec 003421). */
+export interface LookupOption {
+  readonly value: string;
+  readonly label: string;
+  readonly detail?: string;
+}
+/** The search of a lookup: the options for a query (spec 003421). */
+export type LookupSearch = (query: string) => Observable<readonly LookupOption[]>;
+/** A field that searches its options through the app; its value is a `LookupOption` or null. */
+export type LookupFieldDef = FieldBase & {
+  readonly kind: 'lookup';
+  readonly search: LookupSearch;
+  readonly placeholder?: string;
+  readonly emptyLabel: string;
+  readonly clearLabel: string;
+  readonly icon?: IconName;
+};
 export type DisplayFieldDef = FieldBase & { readonly kind: 'display'; readonly text: string };
 /** A field that the app renders with an `appFormSlot` template of its key. (spec 002255) */
 export type SlotFieldDef = FieldBase & { readonly kind: 'slot' };
@@ -97,6 +118,7 @@ export type FieldDef =
   | FileFieldDef
   | MarkdownFieldDef
   | RepeatFieldDef
+  | LookupFieldDef
   | DisplayFieldDef
   | SlotFieldDef;
 

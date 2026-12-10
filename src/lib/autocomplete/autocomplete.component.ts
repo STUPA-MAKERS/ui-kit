@@ -83,6 +83,16 @@ export class AutocompleteComponent<T> {
   /** The chosen text wraps instead of ending with an ellipsis (a name, an e-mail). */
   readonly wrapPicked = input(false);
   readonly optionLabel = input<(option: T) => string>((option) => String(option));
+  /** A required field: the label shows the required mark (spec 000502). */
+  readonly required = input(false);
+  readonly disabled = input(false);
+  /** The field has an error; `describedBy` names the element of its text. */
+  readonly invalid = input(false);
+  readonly describedBy = input<string | null>(null);
+  /** A search runs: the search icon turns (spec 003421). */
+  readonly busy = input(false);
+  /** A text in the list when it has no hits, for example "nothing found" (spec 003421). */
+  readonly note = input<string | null>(null);
 
   readonly queryChange = output<string>();
   readonly choose = output<T>();
@@ -94,7 +104,7 @@ export class AutocompleteComponent<T> {
   protected readonly active = signal(-1);
   private readonly dismissed = signal(false);
   protected readonly shown = computed(
-    () => this.open() && !this.dismissed() && this.options().length > 0,
+    () => this.open() && !this.dismissed() && (this.options().length > 0 || !!this.note()),
   );
 
   protected readonly spot = signal<FieldListPlace | null>(null);

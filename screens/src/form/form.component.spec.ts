@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, signal, viewChild } from '@angular/core';
 import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
+import { of } from 'rxjs';
 import { UI_KIT_UPLOAD, type FieldDef, type FormDef } from '@stupa-makers/ui-kit';
 
 import { runAxe } from '../../../testing/a11y';
@@ -101,6 +102,23 @@ describe('form rules', () => {
     expect(
       fieldError({ key: 'p', kind: 'text', label: 'P', pattern: '[A-Z]{2}' }, 'abc')?.kind,
     ).toBe('pattern');
+  });
+
+  /** 002255: the error text of a pattern comes from the app when it gives one. */
+  it('takes the pattern error text of the field', () => {
+    const field = { key: 'p', kind: 'text', label: 'P', pattern: '[0-9]+', patternError: 'Nur Ziffern' } as const;
+    expect(fieldError(field, 'abc')).toEqual({ kind: 'pattern', text: 'Nur Ziffern' });
+  });
+
+  /** 003421: a lookup field is empty with null and required like each field. */
+  it('checks a required lookup field', () => {
+    const field = {
+      key: 'l', kind: 'lookup', label: 'L', required: true,
+      search: () => of([]), emptyLabel: 'Nichts', clearLabel: 'Weg',
+    } as const;
+    expect(fieldError(field, null)?.kind).toBe('required');
+    expect(fieldError(field, { value: 'a', label: 'A' })).toBeNull();
+    expect(withDefaults([field], {})).toEqual({ l: null });
   });
 
   it('skips a hidden and a disabled field', () => {
@@ -365,6 +383,32 @@ describe('FormComponent', () => {
     await waitFor(() =>
       expect(view.fixture.componentInstance.values.at(-1)).toEqual({ files: [] }),
     );
+  });
+
+  /** 002255, 003421: the form shows a lookup field and the pattern error text of the app. */
+  it('renders a lookup field and the pattern error text', async () => {
+    const def: FormDef = {
+      sections: [
+        {
+          key: 's',
+          fields: [
+            { key: 'code', kind: 'text', label: 'Code', pattern: '[0-9]+', patternError: 'Nur Ziffern' },
+            {
+              key: 'app', kind: 'lookup', label: 'Antrag', required: true,
+              search: () => of([{ value: 'a', label: 'A-1 Rad' }]), emptyLabel: 'Nichts', clearLabel: 'Weg',
+            },
+          ],
+        },
+      ],
+    };
+    const view = await render(Host, { inputs: { def } });
+    expect(screen.getByRole('combobox', { name: /Antrag/ })).toBeTruthy();
+    await userEvent.type(screen.getByLabelText('Code'), 'ab');
+    await userEvent.tab();
+    expect(await screen.findByText('Nur Ziffern')).toBeTruthy();
+    view.fixture.componentInstance.form().showErrors();
+    view.fixture.detectChanges();
+    expect(await screen.findByText('Bitte ausfüllen.')).toBeTruthy();
   });
 
   it('renders a slot field from the template of the app and sets its value', async () => {

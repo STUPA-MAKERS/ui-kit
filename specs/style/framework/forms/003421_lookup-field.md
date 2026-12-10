@@ -5,7 +5,10 @@ kind: style
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-10
-implementation: null
+implementation:
+  - src/lib/lookup/lookup.component.ts
+  - src/lib/autocomplete/autocomplete.component.ts
+  - screens/src/form/form.component.ts
 scope:
   - src/lib
   - screens
