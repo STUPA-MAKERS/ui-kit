@@ -119,9 +119,9 @@
 }
 
 /* A phone prints a file through its share sheet; printing from a frame is unreliable
-   there (spec 003408). */
+   there (spec 003408). The bar in the selector outweighs the display of `.fv__btn`. */
 @include bp.phone {
-  .fv__print {
+  .fv__bar .fv__print {
     display: none;
   }
 }
