@@ -23,7 +23,7 @@ The viewer must show no print button:
 
 In Safari, and when the print copy fails, the button must open the file in a new tab, where the browser prints it.
 
-Reason: A person who reads a protocol, an Antrag PDF or a receipt in the viewer often wants it on paper. The toolbar of the browser's PDF viewer is small and missing for images, and its print button is not where the download and close buttons are. On a phone a PDF opens in the system viewer (spec 001081), and the share sheet prints an image.
+Reason: A person who reads a protocol, an Antrag PDF or a receipt in the viewer often wants it on paper. The toolbar of the PDF viewer of the browser is small, and an image has none. Its print button is not beside the download and close buttons. On a phone a PDF opens in the system viewer (spec 001081), and the share sheet prints an image.
 
-Test: Component test: the button appears after the load of an image and of a PDF, as the first button of the bar end, and calls the print with the URL and the kind; no button for a file without a preview and after an error.
-Unit test of the print: a PDF prints from a blob of type application/pdf in a hidden frame that is not display none, an answer without the PDF header and Safari open a new tab, the release removes the frame and revokes the blob.
+Test: Component test: the button appears after the load of an image and of a PDF, as the first button of the bar end. It calls the print with the URL and the kind. A file without a preview and a file with a load error have no button.
+Unit test of the print: a PDF prints from a blob of type application/pdf in a hidden frame that keeps its box. An answer without the PDF header opens a new tab, and so does Safari. The release removes the frame and revokes the blob.

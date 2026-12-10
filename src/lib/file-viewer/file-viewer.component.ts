@@ -58,7 +58,7 @@ const FOCUSABLE = [
  * Escape and the close button close the viewer.
  *
  * A loaded image or PDF has a print button in the top bar, left of the actions: it prints
- * only the file (spec 003408, see `printFile`). Phones show no print button.
+ * only the file (spec 003408), see `printFile`. Phones show no print button.
  *
  * Content with the attribute `viewerActions` goes into the top bar, left of the close
  * button (for example a download button). An action with the class `fv__btn` gets the
