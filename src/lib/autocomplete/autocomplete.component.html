@@ -1,6 +1,11 @@
 <div class="ac">
-  <div #box class="ac__box">
-    <label class="ac__label" [for]="inputId()">{{ label() }}</label>
+  <div #box class="ac__box" [class.ac__box--invalid]="invalid()" [class.ac__box--disabled]="disabled()">
+    <label class="ac__label" [for]="inputId()"
+      >{{ label() }}
+      @if (required()) {
+        <span class="kit-req" aria-hidden="true">*</span>
+      }
+    </label>
     @if (picked() !== null) {
       <span class="ac__picked">
         <ng-content select="[acPickedIcon]" />
@@ -10,6 +15,7 @@
         <button
           type="button"
           class="ac__clear"
+          [disabled]="disabled()"
           [attr.aria-label]="clearLabel()"
           [attr.title]="clearLabel()"
           (click)="cleared.emit()"
@@ -30,11 +36,16 @@
         [attr.aria-expanded]="shown()"
         [attr.aria-activedescendant]="shown() && active() >= 0 ? optionId(active()) : null"
         [placeholder]="placeholder()"
+        [disabled]="disabled()"
+        [attr.required]="required() ? '' : null"
+        [attr.aria-invalid]="invalid() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        [attr.aria-busy]="busy() ? 'true' : null"
         [value]="query()"
         (input)="onInput($event)"
         (keydown)="onKey($event)"
       />
-      <app-icon class="ac__icon" name="search" [size]="18" />
+      <app-icon class="ac__icon" [class.ac__icon--busy]="busy()" [name]="busy() ? 'reload' : 'search'" [size]="18" />
     }
   </div>
   @if (shown()) {
@@ -68,7 +79,10 @@
             }
           </button>
         </li>
+      } @empty {
+        <li class="ac__note" role="presentation">{{ note() }}</li>
       }
     </ul>
   }
+  <span class="ac__live" aria-live="polite">{{ shown() && options().length === 0 ? note() : '' }}</span>
 </div>

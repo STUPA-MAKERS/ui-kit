@@ -88,6 +88,7 @@ export * from './lib/locked-field/locked-field.component';
 export * from './lib/add-row/add-row.component';
 export * from './lib/infinite-scroll/infinite-scroll.directive';
 export * from './lib/autocomplete/autocomplete.component';
+export * from './lib/lookup/lookup.component';
 export * from './lib/textarea/textarea.component';
 export * from './lib/inline-edit/inline-edit.component';
 export * from './lib/file-picker/file-picker.component';

@@ -4,6 +4,8 @@ import type { FieldDef, FormDef } from '@stupa-makers/ui-kit';
 export interface FieldError {
   readonly kind: string;
   readonly params?: Readonly<Record<string, string | number>>;
+  /** A text of the app that the form shows in place of the text of the kit. */
+  readonly text?: string;
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -28,6 +30,8 @@ export function emptyValue(field: FieldDef): unknown {
     case 'multi-select':
     case 'file':
       return [];
+    case 'lookup':
+      return null;
     case 'repeat':
       return Array.from({ length: field.min ?? 0 }, () => emptyRow(field.fields));
     default:
@@ -164,7 +168,7 @@ export function fieldError(field: FieldDef, v: unknown): FieldError | null {
       if (field.kind === 'url' && !URL_RE.test(s.trim())) return { kind: 'url' };
       if (field.kind === 'iban' && !validIban(s)) return { kind: 'iban' };
       if (field.pattern && !new RegExp(`^(?:${field.pattern})$`, 'u').test(s))
-        return { kind: 'pattern' };
+        return field.patternError ? { kind: 'pattern', text: field.patternError } : { kind: 'pattern' };
       return null;
     }
     case 'number':

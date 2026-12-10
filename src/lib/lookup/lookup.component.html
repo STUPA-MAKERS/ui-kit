@@ -1,0 +1,33 @@
+<app-autocomplete
+  [inputId]="id()"
+  [label]="label()"
+  [placeholder]="placeholder()"
+  [clearLabel]="clearLabel()"
+  [required]="required()"
+  [disabled]="disabled()"
+  [invalid]="!!error()"
+  [describedBy]="error() ? errorId() : null"
+  [query]="query()"
+  [options]="hits()"
+  [open]="!!query().trim()"
+  [busy]="loading()"
+  [note]="note()"
+  [picked]="value()?.label ?? null"
+  [optionLabel]="optionLabel"
+  (queryChange)="onQuery($event)"
+  (choose)="choose($event)"
+  (cleared)="clear()"
+>
+  <app-icon acPickedIcon [hidden]="!icon()" [name]="icon() ?? 'search'" [size]="16" />
+  <ng-template let-o>
+    <span class="lk__option">
+      <span class="lk__label">{{ o.label }}</span>
+      @if (o.detail) {
+        <span class="lk__detail">{{ o.detail }}</span>
+      }
+    </span>
+  </ng-template>
+</app-autocomplete>
+@if (error()) {
+  <app-error-text [inset]="true" [id]="errorId()">{{ error() }}</app-error-text>
+}
