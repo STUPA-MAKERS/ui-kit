@@ -226,6 +226,14 @@ describe('ListDetailScreenComponent', () => {
     expect(drop).toBeDisabled();
   });
 
+  it('hides the floating button in the selection (spec 001811)', async () => {
+    const add: Action = { key: 'new', label: 'Neuer Antrag', icon: 'plus', priority: 'fab' };
+    await setUp({ state: 'ready', data: LIST_ROWS }, { selection: true, actions: [add] });
+    expect(screen.getByRole('button', { name: 'Neuer Antrag' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Mehrere auswählen' }));
+    expect(screen.queryByRole('button', { name: 'Neuer Antrag' })).toBeNull();
+  });
+
   it('selects every row and ends the selection', async () => {
     const { action } = await setUp({ state: 'ready', data: LIST_ROWS }, { selection: true });
     await userEvent.click(screen.getByRole('button', { name: 'Mehrere auswählen' }));
