@@ -14,8 +14,8 @@ export function downloadBlob(blob: Blob, filename: string): void {
 /** Follow the link of an action, as a press of an `<a href>` would. */
 export function openHref(href: string): void {
   const a = document.createElement('a');
-  a.href = href;
-  a.rel = 'noopener';
+  a.setAttribute('href', href);
+  a.setAttribute('rel', 'noopener');
   document.body.appendChild(a);
   a.click();
   a.remove();
