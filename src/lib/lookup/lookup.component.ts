@@ -38,6 +38,8 @@ export const LOOKUP_DELAY_MS = 250;
   imports: [AutocompleteComponent, ErrorTextComponent, IconComponent],
   templateUrl: './lookup.component.html',
   styleUrl: './lookup.component.scss',
+  // `id` names the input: the host must not keep the attribute too, or the label points at it.
+  host: { '[attr.id]': 'null' },
 })
 export class LookupComponent {
   readonly label = input.required<string>();

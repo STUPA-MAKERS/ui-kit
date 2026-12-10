@@ -103,6 +103,16 @@ describe('LookupComponent', () => {
     expect(screen.queryAllByRole('option')).toHaveLength(0);
   });
 
+  it('names the input with a static id and keeps no id on the host', async () => {
+    await render(
+      `<app-lookup id="booking-app" label="Antrag" emptyLabel="Nichts" clearLabel="Entfernen" [search]="search" />`,
+      { imports: [LookupComponent], componentProperties: { search: () => of(HITS) } },
+    );
+    const input = screen.getByRole('combobox', { name: 'Antrag' });
+    expect(input.id).toBe('booking-app');
+    expect(document.querySelectorAll('#booking-app')).toHaveLength(1);
+  });
+
   it('has no axe violations with open options and an error', async () => {
     const view = await render(Host);
     view.fixture.componentInstance.error.set('Bitte wählen');
