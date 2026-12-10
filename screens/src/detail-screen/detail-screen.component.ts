@@ -32,6 +32,7 @@ import {
   TabsComponent,
   UI_KIT_INTL,
   UiKitTranslatePipe,
+  openHref,
   placeActions,
   type Action,
   type LoadState,
@@ -290,7 +291,7 @@ export class DetailScreenComponent {
     this.sheetChange.emit({ key: COMMENTS_KEY, open });
   }
 
-  /** An action with a route navigates; every other action is emitted with its key. */
+  /** An action with a route navigates, one with a link follows it; every other action is emitted with its key. */
   protected run(item: Action | RowMenuItem): void {
     const key = 'key' in item ? item.key : item.id;
     if (key.startsWith(SHEET_ITEM)) {
@@ -300,6 +301,10 @@ export class DetailScreenComponent {
     const def = this.actions().find((a) => a.key === key);
     if (def?.route) {
       void this.router.navigate([...def.route.commands], { queryParams: def.route.query });
+      return;
+    }
+    if (def?.href) {
+      openHref(def.href);
       return;
     }
     this.action.emit({ key });

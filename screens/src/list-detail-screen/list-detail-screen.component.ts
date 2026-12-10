@@ -45,6 +45,7 @@ import {
   UI_KIT_INTL,
   UiKitTranslatePipe,
   loadedData,
+  openHref,
   placeActions,
   type Action,
   type FilterDef,
@@ -442,7 +443,7 @@ export class ListDetailScreenComponent implements ListPageState {
     this.action.emit({ key: a.key, ids });
   }
 
-  /** An action with a route navigates; every other action is emitted with its key. */
+  /** An action with a route navigates, one with a link follows it; every other action is emitted with its key. */
   protected run(item: Action | RowMenuItem): void {
     const key = 'key' in item ? item.key : item.id;
     if (key === SELECT_ITEM) {
@@ -456,6 +457,10 @@ export class ListDetailScreenComponent implements ListPageState {
       });
       return;
     }
+    if (def?.href) {
+      openHref(def.href);
+      return;
+    }
     this.action.emit({ key });
   }
 
@@ -464,11 +469,15 @@ export class ListDetailScreenComponent implements ListPageState {
     return [{ items: (row.actions ?? []).map(toMenuItem) }];
   }
 
-  /** An action of a row with a route navigates; every other one is emitted with the row. */
+  /** An action of a row with a route navigates, one with a link follows it; every other one is emitted with the row. */
   protected runRow(row: ListRow, item: RowMenuItem): void {
     const def = row.actions?.find((a) => a.key === item.id);
     if (def?.route) {
       void this.router.navigate([...def.route.commands], { queryParams: def.route.query });
+      return;
+    }
+    if (def?.href) {
+      openHref(def.href);
       return;
     }
     this.action.emit({ key: item.id, ids: [row.id] });
