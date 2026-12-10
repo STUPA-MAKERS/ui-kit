@@ -1,5 +1,6 @@
 @use '../../styles/press';
 @use '../../styles/display' as d;
+@use '../../styles/breakpoints' as bp;
 /* The viewer is dark in both themes, like the Nextcloud viewer: the file is the only
    bright surface. The colours are local, so they do not follow the light theme. */
 .fv {
@@ -115,6 +116,14 @@
 }
 .fv__actions:empty {
   display: none;
+}
+
+/* A phone prints a file through its share sheet; printing from a frame is unreliable
+   there (spec 003408). The bar in the selector outweighs the display of `.fv__btn`. */
+@include bp.phone {
+  .fv__bar .fv__print {
+    display: none;
+  }
 }
 
 /* --- Icon buttons on the dark backdrop -------------------------------------------- */

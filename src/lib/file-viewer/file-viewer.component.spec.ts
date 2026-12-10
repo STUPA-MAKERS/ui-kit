@@ -3,8 +3,14 @@ import { fireEvent, render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { runAxe } from '../../../testing/a11y';
 import { UI_KIT_INTL, type DefaultUiKitIntl } from '../intl/intl';
+import { printFile } from './file-print';
 import { FileViewerComponent } from './file-viewer.component';
 import { type FileViewerItem, fileViewerKind } from './file-viewer.types';
+
+jest.mock('./file-print', () => ({
+  printFile: jest.fn(() => Promise.resolve()),
+  releasePrintFrame: jest.fn(),
+}));
 
 const FILES: FileViewerItem[] = [
   { name: 'logo.png', url: '/api/attachments/1/download' },
@@ -302,6 +308,28 @@ describe('FileViewerComponent', () => {
     expect(screen.getByRole('link', { name: 'Herunterladen' })).toHaveFocus();
     sentinels[0].focus();
     expect(screen.getByRole('button', { name: 'Nächste Datei' })).toHaveFocus();
+  });
+
+  it.each([0, 1])('shows a print button once the file is loaded and prints the file (003408, item %i)', async (index) => {
+    const { fixture } = await setup({ index });
+    expect(screen.queryByRole('button', { name: 'Drucken' })).toBeNull();
+    fireEvent.load(document.querySelector('img, iframe') as HTMLElement);
+    fixture.detectChanges();
+    const button = screen.getByRole('button', { name: 'Drucken' });
+    const bar = document.querySelector('.fv__bar-end') as HTMLElement;
+    expect(bar.firstElementChild).toBe(button);
+    await userEvent.click(button);
+    expect(printFile).toHaveBeenLastCalledWith(FILES[index].url, index === 0 ? 'image' : 'pdf');
+  });
+
+  it('shows no print button for a file without preview or after an error (003408)', async () => {
+    const { host, fixture } = await setup({ index: 2 });
+    expect(screen.queryByRole('button', { name: 'Drucken' })).toBeNull();
+    host.index.set(0);
+    fixture.detectChanges();
+    fireEvent.error(screen.getByRole('img', { name: 'logo.png' }));
+    fixture.detectChanges();
+    expect(screen.queryByRole('button', { name: 'Drucken' })).toBeNull();
   });
 
   it('labels the controls in English', async () => {
