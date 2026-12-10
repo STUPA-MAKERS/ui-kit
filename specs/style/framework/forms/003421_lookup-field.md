@@ -2,7 +2,7 @@
 id: "003421"
 title: A lookup field searches its options through the app
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-10
 implementation: null
