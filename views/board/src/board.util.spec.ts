@@ -15,6 +15,7 @@ describe('linkTitle', () => {
   /** A cloud that does not answer, and no access (app spec 003257). */
   it('names an unreachable and a hidden Nextcloud file by its kind', () => {
     expect(LINK_ICON.nextcloud).toBe('cloud');
+    expect(LINK_ICON.document).toBe('form');
     expect(linkTitle({ kind: 'nextcloud', accessible: false, title: null, unavailable: true }, t)).toBe(
       'todos.link.unavailable:todos.linkKind.nextcloud',
     );

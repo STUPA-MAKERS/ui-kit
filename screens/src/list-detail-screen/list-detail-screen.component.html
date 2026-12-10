@@ -125,7 +125,7 @@
                   variant="text"
                   [iconOnly]="true"
                   [ariaLabel]="a.label"
-                  [disabled]="!selectedCount() || !!a.disabled"
+                  [disabled]="!selectedCount() || !!a.disabled || blocked().has(a.key)"
                   [loading]="!!a.busy"
                   (click)="runSelected(a)"
                   ><app-icon [name]="a.icon ?? 'check'"
@@ -177,15 +177,17 @@
       </div>
       }
 
-      @for (a of placed().fab; track a.key) {
-        <app-fab
-          [label]="a.label"
-          [icon]="a.icon ?? 'plus'"
-          [contained]="split()"
-          [disabled]="!!a.disabled"
-          [loading]="!!a.busy"
-          (activate)="run(a)"
-        />
+      @if (!selecting()) {
+        @for (a of placed().fab; track a.key) {
+          <app-fab
+            [label]="a.label"
+            [icon]="a.icon ?? 'plus'"
+            [contained]="split()"
+            [disabled]="!!a.disabled"
+            [loading]="!!a.busy"
+            (activate)="run(a)"
+          />
+        }
       }
     </section>
 

@@ -63,19 +63,29 @@ export function withDefaults(
   return { ...value, ...Object.fromEntries(filled) };
 }
 
+/**
+ * Whether a field of a repeat row shows for the values of its row (spec 003379): it has no
+ * `shownWhen`, or the other field of the row has one of the values.
+ */
+export function shownIn(field: FieldDef, row: Readonly<Record<string, unknown>>): boolean {
+  const when = field.shownWhen;
+  return !when || when.values.includes(String(row[when.field] ?? ''));
+}
+
 /** The value the app gets: no hidden field, numbers as numbers, repeat rows cleaned too. */
 export function cleanValue(
   fields: readonly FieldDef[],
   value: Readonly<Record<string, unknown>>,
+  row = false,
 ): Record<string, unknown> {
   return Object.fromEntries(
     fields
-      .filter((f) => f.kind !== 'display' && f.visible !== false)
+      .filter((f) => f.kind !== 'display' && f.visible !== false && (!row || shownIn(f, value)))
       .map((f): [string, unknown] => {
         const v = value[f.key];
         if (f.kind === 'repeat') {
           const rows = Array.isArray(v) ? v : [];
-          return [f.key, rows.map((row: Record<string, unknown>) => cleanValue(f.fields, row))];
+          return [f.key, rows.map((r: Record<string, unknown>) => cleanValue(f.fields, r, true))];
         }
         if (f.kind === 'number') return [f.key, toNumber(v)];
         return [f.key, plain(v)];

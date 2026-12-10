@@ -125,6 +125,8 @@ export interface ListRow {
   readonly code?: 'title' | 'meta';
   readonly actions?: readonly Action[];
   readonly selectable?: boolean;
+  /** Keys of selection bar actions that this row disables while it is selected (spec 003403). */
+  readonly blocks?: readonly string[];
   readonly swipe?: { readonly start?: Action; readonly end?: Action };
 }
 

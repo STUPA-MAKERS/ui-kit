@@ -3,7 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { ToastService, type Action, type LoadState, type ScreenHead, type ScreenTab, type SideSheetDef } from '@stupa-makers/ui-kit';
+import {
+  ToastService,
+  type Action,
+  type LoadState,
+  type ScreenHead,
+  type ScreenTab,
+  type SideSheetDef,
+} from '@stupa-makers/ui-kit';
 
 import { runAxe } from '../../../testing/a11y';
 import { DETAIL_HEAD, DETAIL_SHEETS, DETAIL_TABS } from '../../../testing/screens';
@@ -88,11 +95,22 @@ describe('DetailScreenComponent', () => {
     view.fixture.componentRef.setInput('state', { state: 'error', message: 'Fehler', retry });
     view.fixture.detectChanges();
     expect(view.container.querySelector('app-empty-state')?.textContent).toContain('Fehler');
+    expect(view.container.querySelector('app-empty-state')).toHaveClass('es-host--fill');
     expect(screen.queryByRole('button', { name: 'Erneut versuchen' })).toBeNull();
-    const opts = toast.mock.calls[0][0] as { action?: { label: string }; closed?: (how: string) => void };
+    const opts = toast.mock.calls[0][0] as {
+      action?: { label: string };
+      closed?: (how: string) => void;
+    };
     expect(opts.action?.label).toBe('Erneut versuchen');
     opts.closed?.('action');
     expect(retry).toHaveBeenCalled();
+  });
+
+  it('centres an empty state in the free area', async () => {
+    const { view } = await setUp({
+      state: { state: 'empty', icon: 'file', heading: 'Nichts gewählt' },
+    });
+    expect(view.container.querySelector('app-empty-state')).toHaveClass('es-host--fill');
   });
 
   it('shows the visible tabs, keeps the open tab in the URL and emits it', async () => {
@@ -116,6 +134,30 @@ describe('DetailScreenComponent', () => {
     });
     await userEvent.click(screen.getByRole('button', { name: 'Bearbeiten' }));
     expect(host.onAction).toHaveBeenCalledWith('edit');
+  });
+
+  it('follows the link of an action instead of emitting it', async () => {
+    const { host } = await setUp({
+      actions: [
+        {
+          key: 'download',
+          label: 'Herunterladen',
+          icon: 'download',
+          priority: 'head',
+          href: '/files/d-1',
+        },
+      ],
+    });
+    let pressed = '';
+    const click = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      pressed = this.getAttribute('href') ?? '';
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Herunterladen' }));
+    expect(pressed).toBe('/files/d-1');
+    expect(host.onAction).not.toHaveBeenCalled();
+    click.mockRestore();
   });
 
   it('opens a side sheet from its edge tab', async () => {

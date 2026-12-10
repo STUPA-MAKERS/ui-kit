@@ -55,6 +55,7 @@ specs/
 | [000165](requirements/functional/administration/admin/000165_admin-start.md) | Verwaltung keeps its frame widths | approved |
 | [001080](requirements/functional/administration/files/001080_download-opens-viewer.md) | A download of a viewable file opens the file viewer | approved |
 | [002281](requirements/functional/administration/files/002281_drop-zone.md) | A drop target accepts files by drag and drop | approved |
+| [003408](requirements/functional/administration/files/003408_viewer-print-button.md) | The file viewer has a print button | approved |
 | [000131](requirements/functional/applications/applications/000131_comments-button.md) | Comments open from a header button | approved |
 | [001185](requirements/functional/applications/applications/001185_apply-step-spacing.md) | The blocks of step 1 have one even spacing | approved |
 | [001703](requirements/functional/applications/applications/001703_bulk-result.md) | The bulk result shows success or error per element | approved |
@@ -280,6 +281,11 @@ specs/
 | [003239](requirements/non-functional/usability/controls/003239_tight-dialog-bottom-space.md) | A tight dialog without a footer keeps the space at its bottom | approved |
 | [003288](requirements/non-functional/usability/controls/003288_search-in-the-field.md) | A searchable picker searches in its own field | approved |
 | [003298](requirements/non-functional/usability/controls/003298_inline-edit.md) | A text renamed in place is app-inline-edit | approved |
+| [003321](requirements/non-functional/usability/controls/003321_repeat-rows.md) | A repeat field shows each row as one card | approved |
+| [003322](requirements/non-functional/usability/controls/003322_pick-field.md) | A pick field looks like a select and opens a dialog of the app | removed |
+| [003379](requirements/non-functional/usability/controls/003379_field-shown-by-row.md) | A field of a repeat row can depend on another field of the row | approved |
+| [003403](requirements/non-functional/usability/controls/003403_row-blocks-selection-action.md) | A selected row can disable an action of the selection bar | approved |
+| [003405](requirements/non-functional/usability/controls/003405_row-menu-detail-actions.md) | A list row has a ⋮ menu with the actions of its detail | approved |
 | [000192](requirements/non-functional/usability/layout/000192_one-geometry.md) | All list and detail pages share one geometry | approved |
 | [000193](requirements/non-functional/usability/layout/000193_scroll-edges.md) | A scroll area cuts at the edge of a surface | approved |
 | [000194](requirements/non-functional/usability/layout/000194_phone-breakpoint.md) | The phone layout starts below 768 px | approved |

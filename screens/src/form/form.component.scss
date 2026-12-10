@@ -217,17 +217,19 @@
 }
 
 .frm__repeat {
-  align-items: stretch;
+  display: block;
   width: 100%;
 }
-.frm__repeat > app-button {
-  align-self: flex-start;
-}
-// A row of a repeat group: its fields, and the remove button as high as a field (001910).
+// A row of a repeat group is one card: its fields, and the remove button as high as a
+// field at its end (001910, 003321).
 .frm__row {
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 .frm__rowFields {
   flex: 1 1 auto;

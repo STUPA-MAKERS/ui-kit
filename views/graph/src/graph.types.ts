@@ -8,6 +8,7 @@ export type GraphKind =
   | 'application'
   | 'meeting'
   | 'agenda_item'
+  | 'protocol'
   | 'vote'
   | 'appointment'
   | 'gremium'
@@ -16,7 +17,9 @@ export type GraphKind =
   | 'order'
   | 'event'
   | 'budget'
+  | 'plan_version'
   | 'todo'
+  | 'document'
   | 'paperless'
   | 'nextcloud'
   | 'url';
