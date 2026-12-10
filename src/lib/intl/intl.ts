@@ -297,6 +297,7 @@ export type UiKitBoardTextKey =
   | 'todos.linkKind.document'
   | 'todos.linkKind.protocol'
   | 'todos.linkKind.plan_version'
+  | 'todos.linkKind.url'
   | 'todos.linkKind.todo'
   | 'todos.linkKind.vote'
   | 'todos.list.due'

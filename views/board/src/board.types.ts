@@ -33,7 +33,8 @@ export type TodoLinkKind =
   | 'todo'
   | 'document'
   | 'paperless'
-  | 'nextcloud';
+  | 'nextcloud'
+  | 'url';
 export type TodoVoteStatus = 'draft' | 'open' | 'closed' | 'cancelled';
 export type TodoVoteResult = 'passed' | 'rejected' | 'tie' | 'elected' | 'runoff' | 'no_majority';
 

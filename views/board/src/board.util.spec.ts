@@ -1,4 +1,4 @@
-import { BOARD_ICON, LINK_ICON, linkTitle } from './board.util';
+import { BOARD_ICON, LINK_ICON, LINK_KIND_LABEL, linkTitle } from './board.util';
 
 describe('BOARD_ICON', () => {
   /** (spec 003131): a team board shows the icon of the tab Teams, not the Gremium icon. */
@@ -23,5 +23,12 @@ describe('linkTitle', () => {
       'todos.link.noAccess:todos.linkKind.nextcloud',
     );
     expect(linkTitle({ kind: 'nextcloud', accessible: true, title: 'Plan.pdf' }, t)).toBe('Plan.pdf');
+  });
+
+  /** A web address with its kind name and icon (app spec 003390). */
+  it('names a web address by its title', () => {
+    expect(LINK_ICON.url).toBe('globe');
+    expect(LINK_KIND_LABEL.url).toBe('todos.linkKind.url');
+    expect(linkTitle({ kind: 'url', accessible: true, title: 'Wiki' }, t)).toBe('Wiki');
   });
 });
