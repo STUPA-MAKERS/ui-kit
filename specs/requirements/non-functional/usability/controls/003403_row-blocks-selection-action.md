@@ -2,7 +2,7 @@
 id: "003403"
 title: A selected row can disable an action of the selection bar
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-10
 implementation:
