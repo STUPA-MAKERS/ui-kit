@@ -423,6 +423,16 @@ export class ListDetailScreenComponent implements ListPageState {
     if (this.selecting()) this.toggleRow(row, !this.isSelected(row));
   }
 
+  /** The actions that a selected row blocks (spec 003403). */
+  protected readonly blocked = computed<ReadonlySet<string>>(
+    () =>
+      new Set(
+        this.selectableRows()
+          .filter((r) => this.selectedIds().has(r.id))
+          .flatMap((r) => r.blocks ?? []),
+      ),
+  );
+
   /** An action of the selection bar is emitted with the ids of the selected rows. */
   protected runSelected(a: Action): void {
     const ids = this.selectableRows()
