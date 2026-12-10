@@ -2,7 +2,7 @@
 id: "003405"
 title: A list row has a ⋮ menu with the actions of its detail
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-10
 implementation: null
