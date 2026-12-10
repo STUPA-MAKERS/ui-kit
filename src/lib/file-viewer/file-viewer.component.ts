@@ -21,6 +21,7 @@ import { IconComponent } from '../icon/icon.component';
 import { showInTopLayer } from '../popover/anchored-popover';
 import { UI_KIT_INTL } from '../intl/intl';
 import { UiKitTranslatePipe } from '../intl/translate.pipe';
+import { printFile, releasePrintFrame } from './file-print';
 import { type FileViewerItem, type FileViewerKind, fileViewerKind } from './file-viewer.types';
 
 export type { FileViewerItem, FileViewerKind } from './file-viewer.types';
@@ -55,6 +56,9 @@ const FOCUSABLE = [
  * With more than one item, chevron buttons at the left and right edge, the arrow keys and
  * a horizontal swipe move through the list. Navigation stops at the ends.
  * Escape and the close button close the viewer.
+ *
+ * A loaded image or PDF has a print button in the top bar, left of the actions: it prints
+ * only the file (spec 003408, see `printFile`). Phones show no print button.
  *
  * Content with the attribute `viewerActions` goes into the top bar, left of the close
  * button (for example a download button). An action with the class `fv__btn` gets the
@@ -134,6 +138,11 @@ export class FileViewerComponent implements OnDestroy {
       : null;
   });
 
+  /** The shown file can be printed: a loaded image or PDF (spec 003408). */
+  protected readonly printable = computed(
+    () => this.kind() !== 'other' && this.state() === 'ready' && !!this.current()?.url,
+  );
+
   /** Back to 'loading' for every new file. */
   protected readonly state = linkedSignal<string | undefined, LoadState>({
     source: () => this.current()?.url,
@@ -169,6 +178,14 @@ export class FileViewerComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.unlockScroll();
+    releasePrintFrame();
+  }
+
+  /** Prints the shown file, not the page (spec 003408). */
+  print(): void {
+    const item = this.current();
+    if (!item || !this.printable()) return;
+    void printFile(item.url, this.kind());
   }
 
   close(): void {
@@ -298,6 +315,7 @@ export class FileViewerComponent implements OnDestroy {
 
   private onClosed(): void {
     this.unlockScroll();
+    releasePrintFrame();
     const target = this.previouslyFocused;
     this.previouslyFocused = null;
     if (target && typeof target.focus === 'function') target.focus();

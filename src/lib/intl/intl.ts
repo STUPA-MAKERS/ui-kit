@@ -114,6 +114,7 @@ export type UiKitCoreTextKey =
   | 'viewer.position'
   | 'viewer.error'
   | 'viewer.noPreview'
+  | 'viewer.print'
   | 'editorTable.columnMenu'
   | 'editorTable.rowMenu'
   | 'editorSlash.menu'
@@ -1006,6 +1007,7 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'viewer.position': '{n} von {total}',
     'viewer.error': 'Die Datei kann nicht angezeigt werden.',
     'viewer.noPreview': 'Für diese Datei gibt es keine Vorschau.',
+    'viewer.print': 'Drucken',
     'editorTable.columnMenu': 'Spalte',
     'editorTable.rowMenu': 'Zeile',
     'editorSlash.menu': 'Befehle',
@@ -1237,6 +1239,7 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'viewer.position': '{n} of {total}',
     'viewer.error': 'The file cannot be displayed.',
     'viewer.noPreview': 'There is no preview for this file.',
+    'viewer.print': 'Print',
     'editorTable.columnMenu': 'Column',
     'editorTable.rowMenu': 'Row',
     'editorSlash.menu': 'Commands',

@@ -21,6 +21,17 @@
         (mouseenter)="updateTitleTooltip(name)"
       >{{ current()?.name }}</h2>
       <div class="fv__bar-end">
+        @if (printable()) {
+          <button
+            type="button"
+            class="fv__btn fv__print"
+            [attr.aria-label]="'viewer.print' | uiKitT"
+            [attr.title]="'viewer.print' | uiKitT"
+            (click)="print()"
+          >
+            <app-icon name="printer" [size]="20" />
+          </button>
+        }
         <div class="fv__actions"><ng-content select="[viewerActions]" /></div>
         <button
           #closeButton
