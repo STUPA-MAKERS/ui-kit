@@ -23,12 +23,18 @@ import { ListDetailScreenComponent } from './list-detail-screen.component';
 class StubDetail {}
 
 const SEND: Action = { key: 'send', label: 'Nachricht senden', icon: 'mail' };
+const DROP: Action = { key: 'delete', label: 'Löschen', icon: 'trash' };
 
 type Rows = LoadState<readonly ListRow[] | readonly ListGroup[]>;
 
 async function setUp(
   rows: Rows,
-  extra: { actions?: readonly Action[]; search?: boolean; selection?: boolean } = {},
+  extra: {
+    actions?: readonly Action[];
+    search?: boolean;
+    selection?: boolean;
+    selectionActions?: readonly Action[];
+  } = {},
 ) {
   const action = jest.fn();
   const query = jest.fn();
@@ -41,7 +47,7 @@ async function setUp(
       search: extra.search === false ? null : { placeholder: 'Anträge durchsuchen' },
       filters: LIST_FILTERS,
       actions: extra.actions ?? [],
-      selection: extra.selection ? { actions: [SEND] } : null,
+      selection: extra.selection ? { actions: extra.selectionActions ?? [SEND] } : null,
     },
     on: { action, query, more },
     providers: [
@@ -204,6 +210,20 @@ describe('ListDetailScreenComponent', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: 'Zuschuss Sommerfest auswählen' }));
     await userEvent.click(send);
     expect(action).toHaveBeenCalledWith({ key: 'send', ids: ['1'] });
+  });
+
+  it('disables an action that a selected row blocks (spec 003403)', async () => {
+    const rows = LIST_ROWS.map((r, i) => (i === 0 ? { ...r, blocks: ['delete'] } : r));
+    await setUp({ state: 'ready', data: rows }, { selection: true, selectionActions: [SEND, DROP] });
+    await userEvent.click(screen.getByRole('button', { name: 'Mehrere auswählen' }));
+    const send = screen.getByRole('button', { name: 'Nachricht senden' });
+    const drop = screen.getByRole('button', { name: 'Löschen' });
+    await userEvent.click(screen.getByRole('checkbox', { name: `${LIST_ROWS[1].title} auswählen` }));
+    expect(send).toBeEnabled();
+    expect(drop).toBeEnabled();
+    await userEvent.click(screen.getByRole('checkbox', { name: `${LIST_ROWS[0].title} auswählen` }));
+    expect(send).toBeEnabled();
+    expect(drop).toBeDisabled();
   });
 
   it('selects every row and ends the selection', async () => {

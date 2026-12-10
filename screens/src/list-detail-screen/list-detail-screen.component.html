@@ -125,7 +125,7 @@
                   variant="text"
                   [iconOnly]="true"
                   [ariaLabel]="a.label"
-                  [disabled]="!selectedCount() || !!a.disabled"
+                  [disabled]="!selectedCount() || !!a.disabled || blocked().has(a.key)"
                   [loading]="!!a.busy"
                   (click)="runSelected(a)"
                   ><app-icon [name]="a.icon ?? 'check'"
