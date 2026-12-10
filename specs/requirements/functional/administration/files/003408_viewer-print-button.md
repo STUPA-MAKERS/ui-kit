@@ -2,7 +2,7 @@
 id: "003408"
 title: The file viewer has a print button
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-10
 implementation: null
