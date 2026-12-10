@@ -191,6 +191,28 @@ describe('ListDetailScreenComponent', () => {
   });
 
   // (spec 000493)
+  it('follows the link of a row action instead of emitting it', async () => {
+    const rows: readonly ListRow[] = [
+      {
+        id: 'r-1',
+        title: 'Beamer',
+        actions: [{ key: 'download', label: 'Herunterladen', href: '/files/r-1' }],
+      },
+    ];
+    const { action } = await setUp({ state: 'ready', data: rows });
+    let pressed = '';
+    const click = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      pressed = this.getAttribute('href') ?? '';
+    });
+    await userEvent.click(screen.getByRole('button', { name: /: Beamer/ }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Herunterladen' }));
+    expect(pressed).toBe('/files/r-1');
+    expect(action).not.toHaveBeenCalled();
+    click.mockRestore();
+  });
+
   it('has no axe violations', async () => {
     const { view } = await setUp({ state: 'ready', data: LIST_GROUPS });
     expect(await runAxe(view.container)).toHaveNoViolations();
@@ -214,14 +236,21 @@ describe('ListDetailScreenComponent', () => {
 
   it('disables an action that a selected row blocks (spec 003403)', async () => {
     const rows = LIST_ROWS.map((r, i) => (i === 0 ? { ...r, blocks: ['delete'] } : r));
-    await setUp({ state: 'ready', data: rows }, { selection: true, selectionActions: [SEND, DROP] });
+    await setUp(
+      { state: 'ready', data: rows },
+      { selection: true, selectionActions: [SEND, DROP] },
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Mehrere auswählen' }));
     const send = screen.getByRole('button', { name: 'Nachricht senden' });
     const drop = screen.getByRole('button', { name: 'Löschen' });
-    await userEvent.click(screen.getByRole('checkbox', { name: `${LIST_ROWS[1].title} auswählen` }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: `${LIST_ROWS[1].title} auswählen` }),
+    );
     expect(send).toBeEnabled();
     expect(drop).toBeEnabled();
-    await userEvent.click(screen.getByRole('checkbox', { name: `${LIST_ROWS[0].title} auswählen` }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: `${LIST_ROWS[0].title} auswählen` }),
+    );
     expect(send).toBeEnabled();
     expect(drop).toBeDisabled();
   });

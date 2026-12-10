@@ -1,4 +1,4 @@
-import { downloadBlob } from './download.util';
+import { downloadBlob, openHref } from './download.util';
 
 describe('downloadBlob', () => {
   const realCreate = URL.createObjectURL;
@@ -51,6 +51,22 @@ describe('downloadBlob', () => {
     });
     downloadBlob(new Blob(['data']), 'report-2026.csv');
     expect(captured).toBe('report-2026.csv');
+    clickSpy.mockRestore();
+  });
+});
+
+describe('openHref', () => {
+  it('presses an anchor with the link and removes it', () => {
+    let pressed = '';
+    const clickSpy = jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      expect(document.body.contains(this)).toBe(true);
+      pressed = this.getAttribute('href') ?? '';
+    });
+    openHref('/api/documents/d-1/pdf');
+    expect(pressed).toBe('/api/documents/d-1/pdf');
+    expect(document.querySelector('a')).toBeNull();
     clickSpy.mockRestore();
   });
 });
