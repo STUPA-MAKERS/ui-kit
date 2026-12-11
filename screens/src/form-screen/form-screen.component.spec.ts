@@ -8,7 +8,11 @@ import { runAxe } from '../../../testing/a11y';
 import { matchOnly } from '../../../testing/media';
 import { FORM_DEF } from '../../../testing/screens';
 import type { FormValue } from '../form/form.component';
-import { FormScreenComponent, type FormScreenDiscard } from './form-screen.component';
+import {
+  FormScreenComponent,
+  type FormScreenAction,
+  type FormScreenDiscard,
+} from './form-screen.component';
 
 const DEF: FormDef = {
   sections: [
@@ -31,10 +35,12 @@ const DEF: FormDef = {
         [errors]="errors()"
         [submit]="{ label: 'Buchung anlegen', busy: busy() }"
         [discard]="discard()"
+        [action]="action()"
         (valueChange)="value.set($event)"
         (submit)="onSubmit($event)"
         (discard)="onDiscard()"
         (cancel)="onCancel()"
+        (action)="onAction()"
       />
     </div>
   `,
@@ -43,16 +49,23 @@ class Host {
   readonly def = input<FormDef>(DEF);
   readonly width = input(800);
   readonly discard = input<FormScreenDiscard | null>(null);
+  readonly action = input<FormScreenAction | null>(null);
   readonly value = signal<FormValue>({});
   readonly errors = signal<Record<string, string>>({});
   readonly busy = signal(false);
   onSubmit = jest.fn();
   onDiscard = jest.fn(() => this.value.set({ title: '' }));
   onCancel = jest.fn();
+  onAction = jest.fn();
 }
 
 async function setup(
-  inputs: Partial<{ def: FormDef; width: number; discard: FormScreenDiscard }> = {},
+  inputs: Partial<{
+    def: FormDef;
+    width: number;
+    discard: FormScreenDiscard;
+    action: FormScreenAction;
+  }> = {},
 ) {
   const view = await render(Host, { inputs });
   return { view, host: view.fixture.componentInstance };
@@ -75,6 +88,18 @@ describe('FormScreenComponent', () => {
     await userEvent.type(screen.getByLabelText(/Titel/), 'Miete');
     await userEvent.click(await screen.findByRole('button', { name: /Buchung anlegen/ }));
     expect(host.onSubmit).toHaveBeenCalledWith({ title: 'Miete' });
+  });
+
+  it('(spec 002242) shows the action as a FAB before Speichern, also without changes', async () => {
+    const { host } = await setup({ action: { label: 'Drucken', icon: 'printer' } });
+    const print = screen.getByRole('button', { name: /Drucken/ });
+    expect(print.closest('app-fab')?.classList.contains('fab--neutral')).toBe(true);
+    expect(screen.queryByRole('button', { name: /Buchung anlegen/ })).toBeNull();
+    await userEvent.click(print);
+    expect(host.onAction).toHaveBeenCalled();
+    await userEvent.type(screen.getByLabelText(/Titel/), 'Miete');
+    const fabs = Array.from(document.querySelectorAll('app-fab')).map((f) => f.textContent?.trim());
+    expect(fabs).toEqual(['Drucken', 'Buchung anlegen']);
   });
 
   it('does not submit an invalid form and shows its errors', async () => {

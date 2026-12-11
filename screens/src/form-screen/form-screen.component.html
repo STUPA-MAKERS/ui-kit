@@ -34,12 +34,23 @@
     />
   </div>
 
-  @if (dirty() || busy()) {
+  @if (changed() || action()) {
     <app-fab-group>
-      @if (phone() && discard(); as d) {
+      @if (changed() && phone() && discard(); as d) {
         <app-fab icon="undo" tone="neutral" [label]="d.label" (activate)="onDiscard()" />
       }
-      <app-fab icon="check" [label]="submit().label" [loading]="busy()" (activate)="onSubmit()" />
+      @if (action(); as a) {
+        <app-fab
+          [icon]="a.icon"
+          tone="neutral"
+          [label]="a.label"
+          [loading]="!!a.busy"
+          (activate)="acted.emit()"
+        />
+      }
+      @if (changed()) {
+        <app-fab icon="check" [label]="submit().label" [loading]="busy()" (activate)="onSubmit()" />
+      }
     </app-fab-group>
   }
 
