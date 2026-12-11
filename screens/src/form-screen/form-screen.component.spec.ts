@@ -102,6 +102,18 @@ describe('FormScreenComponent', () => {
     expect(fabs).toEqual(['Drucken', 'Buchung anlegen']);
   });
 
+  it('(spec 002242) shows only the icon of the action beside Speichern on a phone', async () => {
+    const restore = matchOnly(MEDIA.phone);
+    try {
+      await setup({ action: { label: 'Drucken', icon: 'printer' } });
+      expect(screen.getByRole('button', { name: /Drucken/ }).textContent).toContain('Drucken');
+      await userEvent.type(screen.getByLabelText(/Titel/), 'Miete');
+      expect(screen.getByRole('button', { name: 'Drucken' }).textContent?.trim()).toBe('');
+    } finally {
+      restore();
+    }
+  });
+
   it('does not submit an invalid form and shows its errors', async () => {
     const { host } = await setup();
     const title = screen.getByLabelText(/Titel/);

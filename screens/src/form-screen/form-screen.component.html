@@ -44,6 +44,7 @@
           [icon]="a.icon"
           tone="neutral"
           [label]="a.label"
+          [iconOnly]="phone() && changed()"
           [loading]="!!a.busy"
           (activate)="acted.emit()"
         />
