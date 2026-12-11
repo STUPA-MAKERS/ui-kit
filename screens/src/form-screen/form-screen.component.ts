@@ -45,6 +45,13 @@ export interface FormScreenDiscard {
   readonly label: string;
 }
 
+/** One more action of the page: a neutral FAB before the submit button (spec 002242). */
+export interface FormScreenAction {
+  readonly label: string;
+  readonly icon: IconName;
+  readonly busy?: boolean;
+}
+
 /**
  * The form screen (spec 002242): the head bar of "Antrag bearbeiten" (001890)
  * with the icon, the title and "Abbrechen", the kit form, and "Speichern" floating at the
@@ -91,6 +98,7 @@ export class FormScreenComponent {
   readonly errors = input<Readonly<Record<string, string>>>({});
   readonly submit = input.required<FormScreenSubmit>();
   readonly discard = input<FormScreenDiscard | null>(null);
+  readonly action = input<FormScreenAction | null>(null);
 
   readonly valueChange = output<FormValue>();
   /** The person pressed the submit button and the form is valid. */
@@ -99,6 +107,8 @@ export class FormScreenComponent {
   readonly discarded = output<void>({ alias: 'discard' });
   /** "Abbrechen": the page closes the form; it asks first while there are changes. */
   readonly cancelled = output<void>({ alias: 'cancel' });
+  /** The person pressed the FAB of `action`. */
+  readonly acted = output<void>({ alias: 'action' });
 
   protected readonly intl = inject(UI_KIT_INTL);
   private readonly nav = inject(ListDetailNav, { optional: true });
@@ -111,6 +121,8 @@ export class FormScreenComponent {
   /** The form has changes the page has not saved. */
   protected readonly dirty = computed(() => this.kitForm().dirty());
   protected readonly busy = computed(() => !!this.submit().busy);
+  /** Speichern floats while there are changes or the save runs. */
+  protected readonly changed = computed(() => this.dirty() || this.busy());
   /** On a phone "Verwerfen" floats beside "Speichern", so the head keeps room for the title. */
   protected readonly phone = computed(() => this.width() === 'phone');
   private readonly width = injectWidthClass();
