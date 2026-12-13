@@ -380,6 +380,30 @@
           }
         </app-section>
 
+        <app-section [level]="2" [heading]="'admin.forms.audience' | uiKitT">
+          <div class="rowgroup rowgroup--settings">
+            <app-switch [ngModel]="audiencePublic()" (ngModelChange)="audiencePublic.set($event)">{{ 'admin.forms.audiencePublic' | uiKitT }}</app-switch>
+          </div>
+          @if (!audiencePublic()) {
+            @if (sortedTeams().length > 0) {
+              <div class="rowgroup" role="list">
+                @for (team of sortedTeams(); track team.id; let ti = $index) {
+                  <app-list-item role="listitem" [title]="team.name">
+                    <app-button-group menu>
+                      <app-row-menu
+                        [label]="'admin.forms.rowMenu' | uiKitT: { name: team.name }"
+                        [sections]="removeMenu('team')"
+                        (selected)="removing.set({ kind: 'team', index: ti })"
+                      />
+                    </app-button-group>
+                  </app-list-item>
+                }
+              </div>
+            }
+            <app-add-row (add)="teamAdd.emit()">{{ 'admin.forms.audienceTeamAdd' | uiKitT }}</app-add-row>
+          }
+        </app-section>
+
         <app-section [level]="2" [heading]="'admin.forms.signatureRows' | uiKitT">
           @if (signatureRows().length > 0) {
             <div class="rowgroup" role="list">
@@ -568,7 +592,7 @@
 
 <app-confirm-dialog
   [open]="removing() !== null"
-  [title]="(removing()?.kind === 'rule' ? 'admin.forms.rules.remove' : 'admin.forms.signatureRemove') | uiKitT"
+  [title]="removeTitle() | uiKitT"
   [confirmLabel]="'action.remove' | uiKitT"
   (confirm)="confirmRemove()"
   (cancel)="removing.set(null)"

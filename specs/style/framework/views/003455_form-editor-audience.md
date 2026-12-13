@@ -2,7 +2,7 @@
 id: "003455"
 title: The tab Formular of the form editor sets the audience
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-13
 implementation:
