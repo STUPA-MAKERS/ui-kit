@@ -221,7 +221,7 @@ export class FormEditorViewComponent {
   /** Comparison-offers rule: required + minimum count. */
   readonly cmpRequired = model(false);
   readonly cmpMinCount = model(2);
-  /** "Öffentlich": every person may file the Antragsart (spec 003455, app spec 003450). */
+  /** "Öffentlich": every person may file the Antragsart (spec 003455). */
   readonly audiencePublic = model(true);
   /** The teams of the audience while "Öffentlich" is off (spec 003455). */
   readonly audienceTeams = model<readonly AudienceTeam[]>([]);

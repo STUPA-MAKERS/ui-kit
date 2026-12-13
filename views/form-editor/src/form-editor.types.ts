@@ -138,7 +138,7 @@ export interface SignatureRow {
   readonly signer: string;
 }
 
-/** A team of the audience of an Antragsart (spec 003455, app spec 003450). */
+/** A team of the audience of an Antragsart (spec 003455). */
 export interface AudienceTeam {
   readonly id: string;
   readonly name: string;
