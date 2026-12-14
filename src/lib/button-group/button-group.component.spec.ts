@@ -81,7 +81,7 @@ describe('ButtonGroupComponent', () => {
     it('cuts tips and notches with rounded masks, a V gap of 2px and a selected last segment', () => {
       const path = STYLE.slice(STYLE.indexOf('.btn-grp.btn-grp.btn-grp.btn-grp--path'));
       expect(path).toMatch(/%20A/);
-      expect(path).toMatch(/margin-inline-start: -9\.668px;/);
+      expect(path).toMatch(/margin-inline-start: -10px;/);
       expect(path).toMatch(/:last-child \.btn \{[^}]*background-color: var\(--color-selected\)/);
       expect(path).toMatch(/@include d\.on\(veryHigh\)[\s\S]*:last-child \.btn::before/);
     });
