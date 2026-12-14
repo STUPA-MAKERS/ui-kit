@@ -364,6 +364,12 @@
   app-date-block.db--live .db {
     outline: none;
   }
+  // On a selected row (yellow) the row turns its text black; the date block stays black with
+  // a white day, so it keeps its contrast.
+  .li--on app-date-block .db {
+    background: var(--vh-bg);
+    color: var(--vh-fg);
+  }
 
   // The detail pane of a split page is a box that cuts its content at the bottom: it has
   // the white edge of a surface.
