@@ -2,9 +2,11 @@
 id: "002291"
 title: The shell shows the footer only on a screen that asks for it
 kind: non-functional
-status: approved
+status: replaced
 owner: frederikbeimgraben
 updated: 2026-11-20
+replaced_by:
+  - "003490"
 implementation: null
 scope:
   - shell

@@ -2,9 +2,11 @@
 id: "000677"
 title: A public page has a title of 28 px
 kind: non-functional
-status: approved
+status: replaced
 owner: frederikbeimgraben
 updated: 2026-11-20
+replaced_by:
+  - "003493"
 implementation: null
 scope:
   - shell
