@@ -358,6 +358,7 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__s
 
 
 
+
 // The variant `path` (`variant="path"`, spec 003501): a path of pages. Each segment but the last
 // ends in a tip to the right, each segment but the first has a notch on the left for the tip
 // before it, so the gap of 2px between them is a V. The shapes are masks of the pill: paths with
@@ -409,7 +410,7 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__s
     inset: 0;
     z-index: -1;
     background: var(--vh-bg);
-    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M4.738%205.109%20A2%202%200%200%201%206.402%202%20L60%202%20L60%2038%20L6.402%2038%20A2%202%200%200%201%204.738%2034.891%20L10.597%2026.102%20A11%2011%200%200%200%2010.597%2013.898%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%202%20L0%202%20A18%2018%200%200%201%200%2038%20L0%2038%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 2px / calc(100% - 40px) calc(100% - 4px) no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M5.682%205.029%20A2%202%200%200%201%207.397%202%20L60%202%20L60%2038%20L7.397%2038%20A2%202%200%200%201%205.682%2034.971%20L11.269%2025.659%20A11%2011%200%200%200%2011.269%2014.341%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%202%20L0%202%20A18%2018%200%200%201%200%2038%20L0%2038%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 2px / calc(100% - 40px) calc(100% - 4px) no-repeat;
   }
   .btn-grp.btn-grp.btn-grp--path #{$-host}:only-child .btn::before {
     mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M20%202%20L20%2038%20L20%2038%20A18%2018%200%200%201%2020%202%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%202%20L0%202%20A18%2018%200%200%201%200%2038%20L0%2038%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 2px / calc(100% - 40px) calc(100% - 4px) no-repeat;
