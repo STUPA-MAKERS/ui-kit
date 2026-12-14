@@ -177,6 +177,17 @@
   overflow-wrap: anywhere;
 }
 
+// The copyright line of "Info" (spec 003491): plain text above the legal links.
+.hm__note {
+  margin: 0;
+  padding: 6px var(--space-4) 8px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+.hm--sheet .hm__note {
+  padding-inline: var(--space-2);
+}
+
 .hm--sheet {
   padding-bottom: var(--space-2);
   border-bottom: var(--border-width) solid var(--color-border);

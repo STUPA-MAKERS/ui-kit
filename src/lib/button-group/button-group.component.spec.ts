@@ -65,4 +65,25 @@ describe('ButtonGroupComponent', () => {
     );
     expect(STYLE).not.toMatch(/\.btn--icon, \.rm__trigger:not\(\.rm__trigger--text\)\) \{[^}]*--icon-size: 20px/);
   });
+
+  // (spec 003501)
+  describe('variant path', () => {
+    it('marks the group as a path', async () => {
+      await render(
+        `<app-button-group label="Pfad" variant="path"><app-button>Start</app-button><app-button>Protokolle</app-button></app-button-group>`,
+        { imports: [ButtonGroupComponent, ButtonComponent] },
+      );
+      const group = screen.getByRole('group', { name: 'Pfad' });
+      expect(group.classList).toContain('btn-grp--path');
+      expect(await runAxe(group)).toHaveNoViolations();
+    });
+
+    it('cuts tips and notches with rounded masks, a V gap of 2px and a selected last segment', () => {
+      const path = STYLE.slice(STYLE.indexOf('.btn-grp.btn-grp.btn-grp.btn-grp--path'));
+      expect(path).toMatch(/%20A/);
+      expect(path).toMatch(/margin-inline-start: -9\.668px;/);
+      expect(path).toMatch(/:last-child \.btn \{[^}]*background-color: var\(--color-selected\)/);
+      expect(path).toMatch(/@include d\.on\(veryHigh\)[\s\S]*:last-child \.btn::before/);
+    });
+  });
 });

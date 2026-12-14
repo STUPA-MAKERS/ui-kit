@@ -352,14 +352,13 @@ export class DemoAboutPage {
   }
 }
 
-/** A public list with the wide column, as Öffentliche Protokolle: crumbs, lede and a pill. */
+/** A public list, as Öffentliche Protokolle: crumbs, lede and a pill. */
 @Component({
   selector: 'sc-demo-public-list',
   imports: [PublicScreenComponent, ScreenBodyDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-public-screen
-      width="wide"
       [head]="{ title: 'Öffentliche Protokolle' }"
       lede="Finalisierte Protokolle der öffentlichen Gremien als öffentliche Fassung."
       [crumbs]="[

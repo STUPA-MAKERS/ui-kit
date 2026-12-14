@@ -1,4 +1,6 @@
 import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { PageFrame } from '@stupa-makers/ui-kit';
 import { provideRouter } from '@angular/router';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
@@ -30,6 +32,29 @@ describe('FrameworkPublicHeaderComponent', () => {
     expect(screen.getByRole('button', { name: 'Hilfe' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Anmelden' }));
     expect(action).toHaveBeenCalledWith('signIn');
+  });
+
+  it('shows the crumbs of the screen after the logo as a path, the last one current (spec 003492)', async () => {
+    const { view } = await setUp();
+    TestBed.inject(PageFrame).crumbs.set([
+      { label: 'Start', link: { commands: ['/'] } },
+      { label: 'Öffentliche Protokolle' },
+    ]);
+    view.detectChanges();
+    const path = screen.getByRole('group', { name: 'Pfad' });
+    expect(path.classList).toContain('btn-grp--path');
+    expect(screen.getByRole('link', { name: 'Start' })).toHaveAttribute('href', '/');
+    expect(screen.getByText('Öffentliche Protokolle').closest('a')).toHaveAttribute('aria-current', 'page');
+    TestBed.inject(PageFrame).crumbs.set([]);
+  });
+
+  it('shows the menu Info between Hilfe and the actions (spec 003491)', async () => {
+    await setUp();
+    const help = screen.getByRole('button', { name: 'Hilfe' });
+    const info = screen.getByRole('button', { name: 'Info' });
+    const signIn = screen.getByRole('button', { name: 'Anmelden' });
+    expect(help.compareDocumentPosition(info) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(info.compareDocumentPosition(signIn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   // (spec 000493)

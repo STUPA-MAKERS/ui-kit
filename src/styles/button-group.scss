@@ -354,3 +354,60 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__s
   width: var(--control-height);
   min-width: 0;
 }
+
+
+// The variant `path` (`variant="path"`, spec 003501): a path of pages. Each segment but the last
+// ends in a tip to the right, each segment but the first has a notch on the left for the tip
+// before it, so the gap of 2px between them is a V. The shapes are masks of the pill: paths with
+// rounded corners (the tip 7px, its shoulders 6px, the notch corners 4px) in pieces of 20px,
+// and half-round outer ends. The notch is the tip grown by the gap, so the gap is 2px along
+// the whole V. The masks are drawn for a segment of 40px, the control height. The segments
+// overlap by the depth of the tip, less the gap. The last segment is the current page and is
+// selected.
+.btn-grp.btn-grp.btn-grp.btn-grp--path {
+  --btn-grp-h: var(--control-height);
+  gap: 0;
+}
+.btn-grp--path #{$-host} + #{$-host} {
+  margin-inline-start: -9.668px;
+}
+.btn-grp.btn-grp.btn-grp--path .btn {
+  height: 40px;
+  padding-inline: 30px 22px;
+  border-radius: 0;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M3.635%206.058%20A4%204%200%200%201%207.065%200%20L60%200%20L60%2040%20L7.065%2040%20A4%204%200%200%201%203.635%2033.942%20L9.222%2024.63%20A9%209%200%200%200%209.222%2015.37%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M-40%200%20L4.603%200%20A6%206%200%200%201%209.748%202.913%20L17.839%2016.399%20A7%207%200%200%201%2017.839%2023.601%20L9.748%2037.087%20A6%206%200%200%201%204.603%2040%20L-40%2040%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 0px / calc(100% - 40px) calc(100% - 0px) no-repeat;
+}
+.btn-grp.btn-grp.btn-grp--path #{$-host}:first-child .btn {
+  padding-inline-start: 22px;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M20%200%20L20%2040%20L20%2040%20A20%2020%200%200%201%2020%200%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M-40%200%20L4.603%200%20A6%206%200%200%201%209.748%202.913%20L17.839%2016.399%20A7%207%200%200%201%2017.839%2023.601%20L9.748%2037.087%20A6%206%200%200%201%204.603%2040%20L-40%2040%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 0px / calc(100% - 40px) calc(100% - 0px) no-repeat;
+}
+.btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn {
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M3.635%206.058%20A4%204%200%200%201%207.065%200%20L60%200%20L60%2040%20L7.065%2040%20A4%204%200%200%201%203.635%2033.942%20L9.222%2024.63%20A9%209%200%200%200%209.222%2015.37%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%200%20L0%200%20A20%2020%200%200%201%200%2040%20L0%2040%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 0px / calc(100% - 40px) calc(100% - 0px) no-repeat;
+  background-color: var(--color-selected);
+  color: var(--color-on-selected);
+}
+.btn-grp.btn-grp.btn-grp--path #{$-host}:only-child .btn {
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M20%200%20L20%2040%20L20%2040%20A20%2020%200%200%201%2020%200%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%200%20L0%200%20A20%2020%200%200%201%200%2040%20L0%2040%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 0px / calc(100% - 40px) calc(100% - 0px) no-repeat;
+}
+// Very high contrast: the segments are yellow with black text like every button of a group,
+// the black page shows the V gaps. The current page is black with a yellow edge of 2px, drawn
+// as a black inner shape 2px inside the same mask.
+@include d.on(veryHigh) {
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn {
+    --color-text: var(--vh-hi);
+    background-color: var(--vh-hi) !important;
+    color: var(--vh-hi) !important;
+    isolation: isolate;
+  }
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--vh-bg);
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M4.405%205.109%20A2%202%200%200%201%206.069%202%20L60%202%20L60%2038%20L6.069%2038%20A2%202%200%200%201%204.405%2034.891%20L10.265%2026.102%20A11%2011%200%200%200%2010.265%2013.898%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%202%20L0%202%20A18%2018%200%200%201%200%2038%20L0%2038%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 2px / calc(100% - 40px) calc(100% - 4px) no-repeat;
+  }
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:only-child .btn::before {
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M20%202%20L20%2038%20L20%2038%20A18%2018%200%200%201%2020%202%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%202%20L0%202%20A18%2018%200%200%201%200%2038%20L0%2038%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 2px / calc(100% - 40px) calc(100% - 4px) no-repeat;
+  }
+}

@@ -1,6 +1,6 @@
 /**
  * Style contract of the frame. jsdom does no layout, so this spec reads the styles: the
- * height of a fill page, the place of the toasts on a phone and the empty footer.
+ * height of a fill page, the place of the toasts on a phone .
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -38,7 +38,4 @@ describe('shell styles', () => {
     expect(rule(shell, '.frame--topbar')).toMatch(/--app-top-safe-area: 0px;/);
   });
 
-  it('gives an empty footer no box and no safe-area padding', () => {
-    expect(rule(shell, '.frame__footer:empty')).toMatch(/display: none;/);
-  });
 });

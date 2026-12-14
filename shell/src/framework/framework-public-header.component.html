@@ -9,6 +9,23 @@
       <img class="pub__mark" [src]="markSrc()" alt="" />
     </a>
   </nav>
+  @if (crumbs().length) {
+    <app-button-group class="pub__crumbs" variant="path" [label]="'public.crumbs' | uiKitT">
+      @for (c of crumbs(); track $index; let last = $last) {
+        @if (c.link && !last) {
+          <a
+            appButton="tonal"
+            [routerLink]="c.link.commands"
+            [queryParams]="c.link.query"
+            [fragment]="c.link.fragment"
+            >{{ c.label }}</a
+          >
+        } @else {
+          <a appButton="tonal" [attr.aria-current]="last ? 'page' : null">{{ c.label }}</a>
+        }
+      }
+    </app-button-group>
+  }
   <span class="pub__spacer"></span>
 
   @if (config.languages.length > 1) {
@@ -34,6 +51,9 @@
     />
     @if (helpItems().length > 0) {
       <app-shell-menu variant="header" [items]="helpItems()" (action)="action.emit($event)" />
+    }
+    @if (config.info) {
+      <app-shell-menu variant="header" menu="info" [note]="infoNote()" [items]="infoItems()" />
     }
     @for (item of headActions(); track item.key) {
       @if (item.route; as route) {

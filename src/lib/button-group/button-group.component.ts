@@ -39,6 +39,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     role: 'group',
     '[attr.aria-label]': 'label()',
     '[class.btn-grp--main]': 'main()',
+    '[class.btn-grp--path]': "variant() === 'path'",
   },
   template: '<ng-content />',
 })
@@ -53,4 +54,11 @@ export class ButtonGroupComponent {
    * actions at the end of every dialog, sheet, popover and inline form have one size.
    */
   readonly main = input(false);
+
+  /**
+   * `path`: a path of pages ("Start › Öffentliche Protokolle"). Each segment points to the
+   * next one with a tip, the gaps are V shapes, and the last segment, the current page, is
+   * selected (spec 003501).
+   */
+  readonly variant = input<'default' | 'path'>('default');
 }

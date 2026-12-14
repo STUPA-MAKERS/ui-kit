@@ -1,45 +1,27 @@
-// A copy of the public pages of STUPA-Workflow: `.as` (Erklärung zur Barrierefreiheit, the
-// narrow text column) and the `list-page` mixin of the public protocols (the wide column).
+// A public screen fills the content area and the window height like a signed-in page: the
+// head stays in place and only the body scrolls. The body cuts hard at its top edge (003492).
 
 :host {
   display: flex;
-  flex: 1 0 auto;
-  justify-content: center;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .pub {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
-  gap: var(--space-5);
-  width: min(45rem, 100%);
-  padding-block: var(--space-6);
-}
-:host(.pub--wide) .pub {
-  gap: var(--space-4);
-  width: min(67.5rem, 100%);
+  min-height: 0;
+  width: 100%;
 }
 
-.pub__crumbs {
+.pub__body {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--fs-sm);
-}
-.pub__crumbs a {
-  color: var(--color-text-muted);
-  text-decoration: none;
-}
-@media (hover: hover) {
-  .pub__crumbs a:hover {
-    color: var(--color-text);
-    text-decoration: underline;
-  }
-}
-.pub__crumbs a:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: var(--space-5);
 }

@@ -45,8 +45,9 @@ export type ShellMenuVariant = 'rail' | 'header' | 'sheet';
 /**
  * `help`: "Hilfe" with the handbook and "Problem melden".
  * `a11y`: "Barrierefreiheit" with the group "Darstellung" and the statement (spec 000647).
+ * `info`: "Info" with the copyright line (`note`) and the legal links (spec 003491).
  */
-export type ShellMenuKind = 'help' | 'a11y';
+export type ShellMenuKind = 'help' | 'a11y' | 'info';
 
 /** A switch of the group "Darstellung": `dark` is the theme, the rest are display settings. */
 export type DisplayKey = 'dark' | DisplayChoice;
@@ -63,6 +64,13 @@ const DISPLAY_ROWS: readonly {
   { key: 'contrast', icon: 'half', label: 'menu.display.contrast' },
   { key: 'veryHigh', icon: 'eye', label: 'menu.display.veryHigh' },
 ];
+
+const MENU_TITLE: Record<ShellMenuKind, UiKitTextKey> = {
+  help: 'menu.help',
+  a11y: 'menu.a11y',
+  info: 'menu.info',
+};
+const MENU_ICON: Record<ShellMenuKind, IconName> = { help: 'help', a11y: 'eye', info: 'info' };
 
 /** Space between the trigger and the popover, and the least distance to the viewport edge. */
 const GAP = 8;
@@ -115,8 +123,10 @@ export class ShellMenuComponent {
 
   readonly variant = input<ShellMenuVariant>('rail');
   readonly menu = input<ShellMenuKind>('help');
-  /** The entries of "Hilfe". */
+  /** The entries of "Hilfe", or the legal links of "Info". */
   readonly items = input<readonly Action[]>([]);
+  /** The copyright line at the top of "Info"; empty shows no line. (spec 003491) */
+  readonly note = input('');
   /**
    * The route of the accessibility statement, or the address of a statement on another site,
    * which opens in a new tab. (spec 002798)
@@ -134,10 +144,8 @@ export class ShellMenuComponent {
   readonly action = output<string>();
 
   /** The name on the trigger, the popover, the sheet and the caption in "Mehr". */
-  readonly title = computed<UiKitTextKey>(() =>
-    this.menu() === 'a11y' ? 'menu.a11y' : 'menu.help',
-  );
-  readonly icon = computed<IconName>(() => (this.menu() === 'a11y' ? 'eye' : 'help'));
+  readonly title = computed<UiKitTextKey>(() => MENU_TITLE[this.menu()]);
+  readonly icon = computed<IconName>(() => MENU_ICON[this.menu()]);
 
   /** An entry was used: the sheet that holds the inline menu closes. */
   readonly navigated = output<void>();

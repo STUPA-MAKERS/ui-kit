@@ -133,7 +133,13 @@ export function demoConfig(): FrameworkConfig {
         { key: 'report', label: 'Problem melden', icon: 'alert', href: 'https://forms.example.org/problem' },
       ]),
     },
-    footer: { links: [{ label: 'Über', link: { commands: ['/demo/about'] } }] },
+    info: {
+      note: signal('© Demo-Studierendenschaft'),
+      items: signal([
+        { key: 'about', label: 'Über', route: { commands: ['/demo/about'] } },
+        { key: 'privacy', label: 'Datenschutz', href: 'https://example.org/privacy' },
+      ]),
+    },
     a11yStatement: { commands: ['/demo/about'] },
     reportBarrier: signal('https://forms.example.org/barriere'),
     languages: [

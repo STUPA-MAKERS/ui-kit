@@ -147,6 +147,7 @@ export type UiKitCoreTextKey =
   | 'shell.markWarn'
   | 'menu.help'
   | 'menu.a11y'
+  | 'menu.info'
   | 'menu.display'
   | 'menu.display.reset'
   | 'menu.display.dark'
@@ -1044,6 +1045,7 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'shell.markWarn': 'Achtung',
     'menu.help': 'Hilfe',
     'menu.a11y': 'Barrierefreiheit',
+    'menu.info': 'Info',
     'menu.display': 'Darstellung',
     'menu.display.reset': 'Systemeinstellungen verwenden',
     'menu.display.dark': 'Dunkles Design',
@@ -1276,6 +1278,7 @@ export const UI_KIT_DEFAULT_MESSAGES: UiKitTexts<UiKitCoreTextKey> = {
     'shell.markWarn': 'attention',
     'menu.help': 'Help',
     'menu.a11y': 'Accessibility',
+    'menu.info': 'Info',
     'menu.display': 'Display',
     'menu.display.reset': 'Use system settings',
     'menu.display.dark': 'Dark theme',

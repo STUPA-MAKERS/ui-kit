@@ -53,15 +53,14 @@ describe('listDetailRoutes', () => {
 });
 
 describe('screenRoute', () => {
-  it('turns the frame off for bare and asks for the footer', async () => {
+  it('turns the frame off for bare', async () => {
     const route = screenRoute({
       path: 'beamer',
       title: 'Beamer',
       component: ListPage,
       frame: 'bare',
-      footer: true,
     });
-    expect(route.data).toEqual({ [FOCUS_H1]: true, chrome: false, footer: true });
+    expect(route.data).toEqual({ [FOCUS_H1]: true, chrome: false });
     expect(await loaded(route)).toBe(ListPage);
   });
 

@@ -82,7 +82,7 @@ describe('frameworkParts', () => {
       search: false,
       help: false,
       account: false,
-      footer: false,
+      info: false,
     });
   });
 
@@ -91,7 +91,7 @@ describe('frameworkParts', () => {
       search: true,
       help: true,
       account: true,
-      footer: true,
+      info: true,
     });
   });
 

@@ -38,7 +38,6 @@ export interface ScreenRouteOptions {
   readonly title: string;
   readonly component: ScreenComponent;
   readonly frame?: 'rail' | 'public' | 'bare';
-  readonly footer?: boolean;
   readonly canMatch?: readonly CanMatchFn[];
 }
 
@@ -73,7 +72,7 @@ export function listDetailRoutes(o: ListDetailRouteOptions): Route {
 
 /**
  * The route of any other screen, with the title, the focus move and the frame data of the
- * shell (`chrome: false` for `bare`, `footer`). (spec 002262)
+ * shell (`chrome: false` for `bare`). (spec 002262)
  */
 export function screenRoute(o: ScreenRouteOptions): Route {
   return {
@@ -84,7 +83,6 @@ export function screenRoute(o: ScreenRouteOptions): Route {
       [FOCUS_H1]: true,
       ...(o.frame === 'bare' ? { chrome: false } : {}),
       ...(o.frame === 'public' ? { frame: 'public' } : {}),
-      ...(o.footer ? { footer: true } : {}),
     },
     canDeactivate: [leaveUnsaved],
     loadComponent: load(o.component),

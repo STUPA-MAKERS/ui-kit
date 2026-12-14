@@ -20,31 +20,28 @@ import {
   ButtonLinkComponent,
   EmptyStateComponent,
   IconComponent,
+  PageFrame,
   PageHeaderComponent,
   SkeletonComponent,
   ToastService,
   UI_KIT_INTL,
   type Action,
+  type FrameCrumb,
   type LoadState,
-  type RouteLink,
   type ScreenHead,
 } from '@stupa-makers/ui-kit';
 
 import { ScreenBodyDirective } from '../detail-screen/detail-screen.component';
 
-/** One step of the crumb trail above the title ("Start › Öffentliche Protokolle"). */
-export interface PublicCrumb {
-  readonly label: string;
-  /** Without a link the step is the current page. */
-  readonly link?: RouteLink;
-}
+/** One step of the crumb trail in the public header ("Start › Öffentliche Protokolle"). */
+export type PublicCrumb = FrameCrumb;
 
 /**
  * The public screen (002245): a copy of the public pages of STUPA-Workflow (Erklärung zur
- * Barrierefreiheit, Öffentliche Protokolle, Beschlüsse). The shell draws the public frame (header
- * and footer, 001356); the screen draws the column: the crumb trail, the title in 28 px (000677),
- * the lede, the pill buttons and the body. `narrow` is the text column of 45rem, `wide` the
- * column of 67.5rem of the lists; both are centred (000201).
+ * Barrierefreiheit, Öffentliche Protokolle, Beschlüsse). The shell draws the public frame (the
+ * header with the crumbs of the screen, 001356); the screen draws the title in 28 px at the top
+ * left (003493), the lede, the pill buttons and the body. It fills the content area and the
+ * window height, and only the body scrolls (003492).
  */
 @Component({
   selector: 'app-public-screen',
@@ -63,7 +60,6 @@ export interface PublicCrumb {
   ],
   templateUrl: './public-screen.component.html',
   styleUrl: './public-screen.component.scss',
-  host: { '[class.pub--wide]': "width() === 'wide'" },
 })
 export class PublicScreenComponent {
   readonly head = input.required<ScreenHead>();
@@ -73,7 +69,6 @@ export class PublicScreenComponent {
   readonly crumbs = input<readonly PublicCrumb[]>([]);
   /** The pill buttons under the lede ("Beschlüsse"): a route is a link, else an (action). */
   readonly actions = input<readonly Action[]>([]);
-  readonly width = input<'narrow' | 'wide'>('narrow');
   /** The rows of the skeleton while it loads (Barrierefreiheit 6, Protokolle 4). */
   readonly skeletonRows = input(6);
   /** The text of a load error, for the face (002405). */
@@ -99,6 +94,21 @@ export class PublicScreenComponent {
 
   constructor() {
     this.toastOnError();
+    this.tellFrame();
+  }
+
+  /** The screen fills the window, and the public header shows its crumbs (003492). */
+  private tellFrame(): void {
+    const frame = inject(PageFrame);
+    frame.fill.set(true);
+    effect(() => {
+      const crumbs = this.crumbs();
+      untracked(() => frame.crumbs.set(crumbs));
+    });
+    inject(DestroyRef).onDestroy(() => {
+      frame.fill.set(false);
+      frame.crumbs.set([]);
+    });
   }
 
   /** A load error is a toast with Erneut versuchen, as `app-load-error` of the app shows it. */

@@ -13,6 +13,7 @@ import {
   ButtonGroupComponent,
   ButtonLinkComponent,
   FilterSelectComponent,
+  PageFrame,
   ThemeService,
   UiKitTranslatePipe,
   type Action,
@@ -25,8 +26,8 @@ import { FRAMEWORK } from './framework';
 type ThemedSrc = string | { readonly light: string; readonly dark: string };
 
 /**
- * The top bar of the public frame: the wordmark (the mark on a phone), the language, the menus
- * "Barrierefreiheit" and "Hilfe", and the public actions of the config, for example "Anmelden".
+ * The top bar of the public frame: the wordmark (the mark on a phone), the crumbs of the screen, the language, the menus
+ * "Barrierefreiheit", "Hilfe" and "Info" (spec 003491), and the public actions of the config, for example "Anmelden".
  * The dark theme is the switch in "Barrierefreiheit", because one setting has one switch on a
  * screen (000593). The bar sticks to the top; it is solid in the page colour and ends in the
  * hairline of a scrolled head once content runs under it (002010).
@@ -52,6 +53,9 @@ export class FrameworkPublicHeaderComponent {
   protected readonly config = inject(FRAMEWORK);
   private readonly theme = inject(ThemeService);
 
+  /** The crumb trail of the public screen, after the logo (spec 003492); none on a phone. */
+  protected readonly crumbs = inject(PageFrame).crumbs;
+
   /** An action or a help entry without a route was chosen: its key. */
   readonly action = output<string>();
 
@@ -59,6 +63,8 @@ export class FrameworkPublicHeaderComponent {
   protected readonly under = signal(false);
 
   protected readonly helpItems = computed<readonly Action[]>(() => this.config.help?.items() ?? []);
+  protected readonly infoNote = computed(() => this.config.info?.note() ?? '');
+  protected readonly infoItems = computed<readonly Action[]>(() => this.config.info?.items() ?? []);
   protected readonly headActions = computed<readonly Action[]>(
     () => this.config.publicHead?.actions() ?? [],
   );
