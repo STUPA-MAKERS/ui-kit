@@ -7,6 +7,7 @@ import {
   inject,
   input,
   model,
+  output,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -53,6 +54,7 @@ import {
   type TabItem,
 } from '@stupa-makers/ui-kit';
 import type {
+  AudienceTeam,
   ComputedFormat,
   FieldHints,
   FieldType,
@@ -105,6 +107,16 @@ const POSITION_HINTS: readonly { readonly key: keyof FieldHints; readonly label:
   { key: 'noFileTitle', label: 'admin.form.hint.noFileTitle' },
   { key: 'noFileBody', label: 'admin.form.hint.noFileBody' },
 ];
+
+/** What a ⋮ menu of the tabs Formular and Regeln removes. */
+type RemoveKind = 'signature' | 'rule' | 'team';
+
+/** The label of the removal of each kind, also the title of its confirmation. */
+const REMOVE_LABEL: Readonly<Record<RemoveKind, UiKitFormEditorTextKey>> = {
+  signature: 'admin.forms.signatureRemove',
+  rule: 'admin.forms.rules.remove',
+  team: 'admin.forms.audienceTeamRemove',
+};
 
 /** The tabs of the editor and their labels, in their order. */
 const PAGE_TABS: readonly { readonly id: FormEditorPage; readonly label: UiKitFormEditorTextKey }[] = [
@@ -209,6 +221,16 @@ export class FormEditorViewComponent {
   /** Comparison-offers rule: required + minimum count. */
   readonly cmpRequired = model(false);
   readonly cmpMinCount = model(2);
+  /** "Öffentlich": every person may file the Antragsart (spec 003455). */
+  readonly audiencePublic = model(true);
+  /** The teams of the audience while "Öffentlich" is off (spec 003455). */
+  readonly audienceTeams = model<readonly AudienceTeam[]>([]);
+  /** The add row "Team hinzufügen": the app opens its team picker (spec 003455). */
+  readonly teamAdd = output<void>();
+  /** The teams of the audience in the order of their names. */
+  protected readonly sortedTeams = computed(() =>
+    [...this.audienceTeams()].sort((a, b) => a.name.localeCompare(b.name)),
+  );
   /** The rules across fields (app spec 001670); the logic stays text while it is typed. */
   readonly rules = model<readonly RuleDraft[]>([]);
   /** The selected question: its card has an outline. */
@@ -243,7 +265,7 @@ export class FormEditorViewComponent {
     return edit ? ruleProblem(edit.rule) : null;
   });
   /** The signature row or the rule whose removal waits for the confirmation. */
-  protected readonly removing = signal<{ readonly kind: 'signature' | 'rule'; readonly index: number } | null>(null);
+  protected readonly removing = signal<{ readonly kind: RemoveKind; readonly index: number } | null>(null);
   /**
    * Which cards show their advanced options (⋯). The key is "gi:qi". A change of the
    * structure (move, drop, delete, duplicate) re-keys it, see `restructure`.
@@ -795,10 +817,16 @@ export class FormEditorViewComponent {
   }
 
   /** The ⋮ menu of a signature row or a rule: one item that removes it after a confirmation. */
-  protected removeMenu(kind: 'signature' | 'rule'): RowMenuSection[] {
-    const label = this.i18n.translate(kind === 'rule' ? 'admin.forms.rules.remove' : 'admin.forms.signatureRemove');
+  protected removeMenu(kind: RemoveKind): RowMenuSection[] {
+    const label = this.i18n.translate(REMOVE_LABEL[kind]);
     return [{ items: [{ id: 'remove', label, icon: 'trash', danger: true }] }];
   }
+
+  /** The title of the confirmation of a removal. */
+  protected readonly removeTitle = computed(() => {
+    const target = this.removing();
+    return target ? REMOVE_LABEL[target.kind] : REMOVE_LABEL.signature;
+  });
 
   /** The confirmation of a removal: the signature row or the rule goes. */
   protected confirmRemove(): void {
@@ -808,6 +836,10 @@ export class FormEditorViewComponent {
     }
     if (target?.kind === 'rule') {
       this.rules.update((list) => list.filter((_, i) => i !== target.index));
+    }
+    if (target?.kind === 'team') {
+      const id = this.sortedTeams()[target.index]?.id;
+      this.audienceTeams.update((list) => list.filter((t) => t.id !== id));
     }
     this.removing.set(null);
   }

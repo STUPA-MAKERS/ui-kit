@@ -138,5 +138,11 @@ export interface SignatureRow {
   readonly signer: string;
 }
 
+/** A team of the audience of an Antragsart (spec 003455). */
+export interface AudienceTeam {
+  readonly id: string;
+  readonly name: string;
+}
+
 /** The open tab of the form editor (app spec 003171). */
 export type FormEditorPage = 'questions' | 'form' | 'rules' | 'versions';
