@@ -1,7 +1,7 @@
 ---
 id: "003501"
 title: The button group has the variant path with arrow gaps
-kind: style
+kind: non-functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-14

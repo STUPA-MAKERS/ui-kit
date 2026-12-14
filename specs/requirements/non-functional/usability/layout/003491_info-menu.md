@@ -1,7 +1,7 @@
 ---
 id: "003491"
 title: The menu Info holds the copyright line and the legal links
-kind: functional
+kind: non-functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-14
