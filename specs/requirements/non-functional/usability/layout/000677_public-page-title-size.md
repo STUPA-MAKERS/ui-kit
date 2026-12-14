@@ -7,7 +7,6 @@ owner: frederikbeimgraben
 updated: 2026-11-20
 replaced_by:
   - "003493"
-implementation: null
 scope:
   - shell
 ---
