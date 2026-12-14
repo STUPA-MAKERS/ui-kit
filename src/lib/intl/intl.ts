@@ -447,7 +447,6 @@ export type UiKitFlowEditorTextKey =
   | 'admin.flow.redo'
   | 'admin.flow.removeState'
   | 'admin.flow.removeTransition'
-  | 'admin.flow.replacedTarget'
   | 'admin.flow.requiresAction'
   | 'admin.flow.stateInspector'
   | 'admin.flow.terminal'
