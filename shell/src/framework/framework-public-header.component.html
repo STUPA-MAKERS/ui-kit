@@ -10,13 +10,7 @@
     </a>
   </nav>
   @if (crumbs().length) {
-    <app-button-group
-      #path
-      class="pub__crumbs"
-      [class.pub__crumbs--tight]="tight()"
-      variant="path"
-      [label]="'public.crumbs' | uiKitT"
-    >
+    <app-button-group #path class="pub__crumbs" [class.pub__crumbs--tight]="tight()" variant="path" [label]="'public.crumbs' | uiKitT">
       @for (s of segments(); track $index) {
         @if (s.item.link && !s.last) {
           <a
@@ -24,23 +18,12 @@
             [routerLink]="s.item.link.commands"
             [queryParams]="s.item.link.query"
             [fragment]="s.item.link.fragment"
+            >@if (s.more) {<span class="sr-only">{{ s.item.label }}</span><span class="pub__more" aria-hidden="true"></span>} @else { {{ s.item.label }} }</a
           >
-            @if (s.more) {
-              <span class="sr-only">{{ s.item.label }}</span
-              ><span class="pub__more" aria-hidden="true"></span>
-            } @else {
-              {{ s.item.label }}
-            }
-          </a>
         } @else {
-          <a appButton="tonal" [attr.aria-current]="s.last ? 'page' : null">
-            @if (s.more) {
-              <span class="sr-only">{{ s.item.label }}</span
-              ><span class="pub__more" aria-hidden="true"></span>
-            } @else {
-              {{ s.item.label }}
-            }
-          </a>
+          <a appButton="tonal" [attr.aria-current]="s.last ? 'page' : null"
+            >@if (s.more) {<span class="sr-only">{{ s.item.label }}</span><span class="pub__more" aria-hidden="true"></span>} @else { {{ s.item.label }} }</a
+          >
         }
       }
     </app-button-group>
@@ -69,19 +52,10 @@
       (action)="action.emit($event)"
     />
     @if (helpItems().length > 0) {
-      <app-shell-menu
-        variant="header"
-        [items]="helpItems()"
-        (action)="action.emit($event)"
-      />
+      <app-shell-menu variant="header" [items]="helpItems()" (action)="action.emit($event)" />
     }
     @if (config.info) {
-      <app-shell-menu
-        variant="header"
-        menu="info"
-        [note]="infoNote()"
-        [items]="infoItems()"
-      />
+      <app-shell-menu variant="header" menu="info" [note]="infoNote()" [items]="infoItems()" />
     }
     @for (item of headActions(); track item.key) {
       @if (item.route; as route) {
@@ -90,19 +64,14 @@
           [routerLink]="route.commands"
           [queryParams]="route.query"
           [fragment]="route.fragment"
-        >
-          @if (item.icon) {
+          >@if (item.icon) {
             <app-icon [name]="item.icon" />
           }
           {{ item.label }}</a
         >
       } @else {
-        <app-button
-          variant="outlined"
-          [disabled]="item.disabled ?? false"
-          (click)="action.emit(item.key)"
-        >
-          @if (item.icon) {
+        <app-button variant="outlined" [disabled]="item.disabled ?? false" (click)="action.emit(item.key)"
+          >@if (item.icon) {
             <app-icon [name]="item.icon" />
           }
           {{ item.label }}</app-button
