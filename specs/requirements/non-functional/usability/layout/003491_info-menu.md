@@ -2,7 +2,7 @@
 id: "003491"
 title: The menu Info holds the copyright line and the legal links
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-15
 implementation: null

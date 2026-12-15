@@ -357,7 +357,7 @@ specs/
 | [003244](requirements/non-functional/usability/layout/003244_dialog-body-round-frame.md) | The body of a dialog scrolls in a round frame | approved |
 | [003290](requirements/non-functional/usability/layout/003290_form-head-icon-corner.md) | The icon of a form head stands as far from the side as from the top | approved |
 | [003490](requirements/non-functional/usability/layout/003490_no-footer.md) | The shell shows no footer | approved |
-| [003491](requirements/non-functional/usability/layout/003491_info-menu.md) | The menu Info holds the copyright line and the legal links | draft |
+| [003491](requirements/non-functional/usability/layout/003491_info-menu.md) | The menu Info holds the copyright line and the legal links | approved |
 | [003492](requirements/non-functional/usability/layout/003492_public-screen-fills.md) | A public screen fills the window like a signed-in page | approved |
 | [003493](requirements/non-functional/usability/layout/003493_public-title-top-left.md) | Every public page has its title of 28 px at the top left | approved |
 | [003494](requirements/non-functional/usability/layout/003494_wizard-fills-window.md) | The wizard screen is one window high with a wide sheet | approved |

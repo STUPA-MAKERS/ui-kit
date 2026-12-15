@@ -91,15 +91,6 @@ import { FOCUS_H1 } from './routes';
           (action)="action.emit($event)"
         />
       }
-      @if (shell.current() === 'rail' && parts().info) {
-        <app-shell-menu
-          shellRailTools
-          variant="rail"
-          menu="info"
-          [note]="infoNote()"
-          [items]="infoItems()"
-        />
-      }
       @if (shell.current() === 'rail') {
         <app-shell-menu
           shellMore
@@ -116,15 +107,6 @@ import { FOCUS_H1 } from './routes';
           variant="sheet"
           [items]="helpItems()"
           (action)="action.emit($event)"
-        />
-      }
-      @if (shell.current() === 'rail' && parts().info) {
-        <app-shell-menu
-          shellMore
-          variant="sheet"
-          menu="info"
-          [note]="infoNote()"
-          [items]="infoItems()"
         />
       }
 
@@ -277,8 +259,6 @@ export class FrameworkShellComponent {
   }
 
   protected readonly helpItems = computed<readonly Action[]>(() => this.config.help?.items() ?? []);
-  protected readonly infoNote = computed(() => this.config.info?.note() ?? '');
-  protected readonly infoItems = computed<readonly Action[]>(() => this.config.info?.items() ?? []);
 }
 
 function leaf(snapshot: ActivatedRouteSnapshot): ActivatedRouteSnapshot {

@@ -68,8 +68,8 @@ export interface FrameworkConfig {
   readonly publicHead?: { readonly actions: Signal<readonly Action[]> };
   readonly help?: { readonly items: Signal<readonly Action[]>; readonly wikiUrl?: string };
   /**
-   * The menu "Info" (spec 003491): the copyright line and the legal links. The shell has no
-   * footer (spec 003490).
+   * The menu "Info" of the public header (spec 003491): the copyright line and the legal links.
+   * The shell has no footer (spec 003490).
    */
   readonly info?: { readonly note: Signal<string>; readonly items: Signal<readonly Action[]> };
   /** The route of the statement, or the address of a statement on another site (002798). */
@@ -156,12 +156,10 @@ export function frameworkParts(config: FrameworkConfig): Signal<{
   readonly search: boolean;
   readonly help: boolean;
   readonly account: boolean;
-  readonly info: boolean;
 }> {
   return computed(() => ({
     search: config.ports.search !== undefined,
     help: (config.help?.items().length ?? 0) > 0,
     account: config.ports.session.person() !== null,
-    info: config.info !== undefined,
   }));
 }
