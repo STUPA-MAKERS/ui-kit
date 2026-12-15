@@ -91,6 +91,20 @@
   :host(.ph--centre) .ph__title {
     text-align: center;
   }
+  // The actions stand at the end over the bar, and the title keeps the same room on both
+  // sides, so it stays on the centre of the page.
+  :host(.ph--centre) .ph__bar {
+    position: relative;
+    flex-wrap: nowrap;
+  }
+  :host(.ph--centre) .ph__bar:has(> .ph__actions:not(:empty)) > .ph__text {
+    padding-inline: 48px;
+  }
+  :host(.ph--centre) .ph__actions {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
 }
 
 // The menu is projected content, so the match goes through ::ng-deep.
