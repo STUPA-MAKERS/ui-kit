@@ -395,24 +395,31 @@ $-host: ':is(app-button, a.btn-link, app-row-menu, app-move-buttons, .btn-grp__s
   mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M20%200%20L20%2040%20L20%2040%20A20%2020%200%200%201%2020%200%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%200%20L0%200%20A20%2020%200%200%201%200%2040%20L0%2040%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 0px / calc(100% - 40px) calc(100% - 0px) no-repeat;
 }
 // Very high contrast: the segments are yellow with black text like every button of a group,
-// the black page shows the V gaps. The current page is black with a yellow edge of 2px, drawn
-// as a black inner shape 2px inside the same mask.
+// the black page shows the V gaps. The current page is black with a yellow edge of 2px: its own
+// fill is black, `::before` lays the yellow shape over it and `::after` the black inner shape
+// 2px inside the same mask, both under the label. So the fill behind the label is black.
 @include d.on(veryHigh) {
   .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn {
     --color-text: var(--vh-hi);
-    background-color: var(--vh-hi) !important;
+    background-color: var(--vh-bg) !important;
     color: var(--vh-hi) !important;
     isolation: isolate;
   }
-  .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn::before {
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn::before,
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
+  }
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn::before {
+    background: var(--vh-hi);
+  }
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:last-child .btn::after {
     background: var(--vh-bg);
     mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M5.682%205.029%20A2%202%200%200%201%207.397%202%20L60%202%20L60%2038%20L7.397%2038%20A2%202%200%200%201%205.682%2034.971%20L11.269%2025.659%20A11%2011%200%200%200%2011.269%2014.341%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%202%20L0%202%20A18%2018%200%200%201%200%2038%20L0%2038%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 2px / calc(100% - 40px) calc(100% - 4px) no-repeat;
   }
-  .btn-grp.btn-grp.btn-grp--path #{$-host}:only-child .btn::before {
+  .btn-grp.btn-grp.btn-grp--path #{$-host}:only-child .btn::after {
     mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M20%202%20L20%2038%20L20%2038%20A18%2018%200%200%201%2020%202%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") left top / 20px 40px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2040%27%20width%3D%2720%27%20height%3D%2740%27%3E%3Cpath%20d%3D%27M0%202%20L0%202%20A18%2018%200%200%201%200%2038%20L0%2038%20Z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E") right top / 20px 40px no-repeat, linear-gradient(#000,#000) 20px 2px / calc(100% - 40px) calc(100% - 4px) no-repeat;
   }
 }
