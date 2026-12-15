@@ -118,6 +118,12 @@ export class PageHeaderComponent {
    */
   readonly display = input(false);
 
+  /**
+   * Show the title only to a screen reader. A public page is named by the path of its header
+   * (003493).
+   */
+  readonly hiddenTitle = input(false);
+
   /** The id of the title element, for an `aria-labelledby` of the region it names. */
   readonly titleId = input<string | null>(null);
 

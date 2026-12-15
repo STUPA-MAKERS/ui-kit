@@ -3,6 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Directive,
   TemplateRef,
   computed,
@@ -26,6 +27,7 @@ import {
   IconComponent,
   ListDetailBarComponent,
   ListDetailNavDirective,
+  PageFrame,
   SectionComponent,
   StepperComponent,
   ToastService,
@@ -136,7 +138,8 @@ interface ReviewSection {
  * footer of the sheet. A choice step can come first, a summary last. Weiter checks the
  * fields of the step; the step is in the URL (`step`, counted from 1).
  *
- * On a phone the stepper goes, the sheet takes the width, and with `leave` the bar at the
+ * On a desktop the screen is one window high with a wide sheet, and only the body of the step
+ * scrolls (003494). On a phone the stepper goes, the sheet takes the width, and with `leave` the bar at the
  * top shows the back arrow and the title.
  */
 @Component({
@@ -159,6 +162,7 @@ interface ReviewSection {
   ],
   templateUrl: './wizard-screen.component.html',
   styleUrl: './wizard-screen.component.scss',
+  host: { '[class.wz--fill]': '!phone()' },
 })
 export class WizardScreenComponent {
   readonly head = input.required<ScreenHead>();
@@ -270,6 +274,17 @@ export class WizardScreenComponent {
 
   constructor() {
     this.followUrl();
+    this.fillWindow();
+  }
+
+  /** On a desktop the screen is one window high, and only the body of the step scrolls (003494). */
+  private fillWindow(): void {
+    const frame = inject(PageFrame);
+    effect(() => {
+      const fill = !this.phone();
+      untracked(() => frame.fill.set(fill));
+    });
+    inject(DestroyRef).onDestroy(() => frame.fill.set(false));
   }
 
   protected onValue(value: FormValue): void {

@@ -63,6 +63,9 @@
       </a>
     }
   } @else {
+    @if (menu() === 'info' && note()) {
+      <p class="hm__note">{{ note() }}</p>
+    }
     @for (item of items(); track item.key) {
       @if (item.route; as route) {
         <a

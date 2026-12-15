@@ -4,8 +4,8 @@ import type { IconName } from '@stupa-makers/ui-kit';
  * The frame around a page.
  *
  * - `rail`: a signed-in person. The navigation rail at the start edge, or the bottom bar
- *   on a phone. The footer shows only on a route with `footer: true`.
- * - `public`: nobody signed in. The public header and the footer, always.
+ *   on a phone.
+ * - `public`: nobody signed in. The public header.
  * - `bare`: only the page (for example a projector view). The shell also takes this frame
  *   by itself on a route with `chrome: false`.
  * - `pending`: the session is not known yet. Only the page, so no frame flashes up and

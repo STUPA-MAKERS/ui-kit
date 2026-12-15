@@ -56,9 +56,9 @@ import type { ShellBrand, ShellFrame, ShellNavItem } from '../shell.types';
  * - `keyboardOpen`: the on-screen keyboard is open, so the phone bar may step aside.
  *
  * The shell reads the route data of the active routes: `wide` (no width cap), `fab` (on a
- * phone the foot of the page keeps room for a floating button), `footer` (the footer
- * shows in the rail frame), `chrome: false` (no frame) and `fill` (the page fills the
- * viewport, as {@link PageFrame}`.fill`).
+ * phone the foot of the page keeps room for a floating button), `chrome: false` (no
+ * frame) and `fill` (the page fills the viewport, as {@link PageFrame}`.fill`). The shell
+ * has no footer (spec 003490).
  *
  * Content slots:
  * - `[shellRailTools]`: in the rail above the end entries (a help menu).
@@ -68,7 +68,6 @@ import type { ShellBrand, ShellFrame, ShellNavItem } from '../shell.types';
  *   of the rail and at the end of "More".
  * - `[shellMore]`: extra groups in "More" (a help menu).
  * - `[shellPublicHeader]`: the header of the public frame.
- * - `[shellFooter]`: the footer (public frame, and `footer` routes of the rail frame).
  * - `[shellMain]`: content in the main area before the outlet, in every frame. With
  *   `outlet` false it takes the place of the page, for example a gate that shows a load
  *   or offline state until the app is ready.
@@ -83,8 +82,7 @@ import type { ShellBrand, ShellFrame, ShellNavItem } from '../shell.types';
  *
  * The toasts sit at the bottom end. On a phone they sit above the bottom bar
  * (`--app-bottom-inset`), and an app that hides the bar for the keyboard sets the inset to 0.
- * A `fill` page is one screen high, so only its panes scroll; it shows no footer. An empty
- * footer slot leaves no box.
+ * A `fill` page is one screen high, so only its panes scroll.
  *
  * A `<ng-template appNavMark let-key let-part="part">` gives each entry a mark.
  */
@@ -151,23 +149,15 @@ export class ShellComponent {
   readonly fab = signal(false);
   /** Route data `chrome: false` turns the frame off. */
   private readonly chrome = signal(true);
-  /** Route data `footer: true`. */
-  private readonly footerRoute = signal(false);
   /** Route data `fill: true`. */
   private readonly fillRoute = signal(false);
 
-  /** The page fills the viewport: no footer, a small foot gap. */
+  /** The page fills the viewport, with a small foot gap. */
   readonly fill = computed(() => this.fillRoute() || this.pageFrame.fill());
 
   /** The frame in effect. */
   readonly current = computed<ShellFrame>(() => (this.chrome() ? this.frame() : 'bare'));
 
-  /** The footer shows: always in the public frame, else only where the route asks for it. */
-  readonly footer = computed(() => {
-    const frame = this.current();
-    if (frame === 'public') return true;
-    return frame === 'rail' && this.footerRoute() && !this.fill();
-  });
 
   constructor() {
     this.router.events
@@ -198,7 +188,6 @@ export class ShellComponent {
     const flag = (key: string, value: boolean): boolean => chain.some((r) => r.data[key] === value);
     this.wide.set(flag('wide', true));
     this.fab.set(flag('fab', true));
-    this.footerRoute.set(flag('footer', true));
     this.fillRoute.set(flag('fill', true));
     this.chrome.set(!flag('chrome', false));
   }

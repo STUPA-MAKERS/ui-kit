@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import { TestBed } from '@angular/core/testing';
 import { render, screen, waitFor } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { MEDIA, ToastService, type FormDef } from '@stupa-makers/ui-kit';
+import { MEDIA, PageFrame, ToastService, type FormDef } from '@stupa-makers/ui-kit';
 
 import { runAxe } from '../../../testing/a11y';
 import { matchOnly } from '../../../testing/media';
@@ -216,6 +216,30 @@ describe('WizardScreenComponent', () => {
       expect(bar?.textContent).toContain('Antrag stellen');
       await userEvent.click(screen.getByRole('button', { name: 'Zur Startseite' }));
       expect(host.onLeave).toHaveBeenCalledTimes(1);
+    } finally {
+      restore();
+    }
+  });
+
+  // (spec 003494)
+  it('fills the window on a desktop, with a scrolling body and a fixed footer', async () => {
+    const { view } = await setup();
+    const frame = TestBed.inject(PageFrame);
+    expect(frame.fill()).toBe(true);
+    expect(view.container.querySelector('app-wizard-screen')?.classList).toContain('wz--fill');
+    const sheet = view.container.querySelector('.wz__sheet');
+    expect(sheet?.querySelector(':scope > .wz__body')).not.toBeNull();
+    expect(sheet?.querySelector(':scope > .wz__nav')).not.toBeNull();
+    view.fixture.destroy();
+    expect(frame.fill()).toBe(false);
+  });
+
+  it('keeps the phone layout without fill', async () => {
+    const restore = matchOnly(MEDIA.phone);
+    try {
+      const { view } = await setup({ width: 360 });
+      expect(TestBed.inject(PageFrame).fill()).toBe(false);
+      expect(view.container.querySelector('app-wizard-screen')?.classList).not.toContain('wz--fill');
     } finally {
       restore();
     }

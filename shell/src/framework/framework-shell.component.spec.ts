@@ -48,6 +48,11 @@ describe('FrameworkShellComponent', () => {
     expect(screen.getAllByRole('button', { name: 'Hilfe' }).length).toBeGreaterThan(0);
   });
 
+  it('has no menu Info in the rail and in "Mehr" (spec 003491)', async () => {
+    await setUp(fullConfig());
+    expect(screen.queryByRole('button', { name: 'Info' })).toBeNull();
+  });
+
   it('shows the entries of the config in the rail frame', async () => {
     await setUp(fullConfig());
     expect(screen.getAllByRole('link', { name: /Anträge/ }).length).toBeGreaterThan(0);

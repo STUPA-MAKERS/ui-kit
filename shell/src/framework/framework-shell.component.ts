@@ -170,18 +170,6 @@ import { FOCUS_H1 } from './routes';
         <app-framework-search shellOverlays />
       }
 
-      @if (footerShown()) {
-        <nav shellFooter class="fw-footer">
-          @for (link of config.footer?.links ?? []; track link.label) {
-            <a
-              [routerLink]="link.link.commands"
-              [queryParams]="link.link.query"
-              [fragment]="link.link.fragment"
-              >{{ link.label }}</a
-            >
-          }
-        </nav>
-      }
     </app-shell>
   `,
   styles: `
@@ -201,13 +189,6 @@ import { FOCUS_H1 } from './routes';
     }
     .fw-mark--warn {
       background: var(--color-warning);
-    }
-    .fw-footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: center;
-      padding: 16px;
     }
   `,
 })
@@ -278,7 +259,6 @@ export class FrameworkShellComponent {
   }
 
   protected readonly helpItems = computed<readonly Action[]>(() => this.config.help?.items() ?? []);
-  protected readonly footerShown = computed(() => this.parts().footer);
 }
 
 function leaf(snapshot: ActivatedRouteSnapshot): ActivatedRouteSnapshot {

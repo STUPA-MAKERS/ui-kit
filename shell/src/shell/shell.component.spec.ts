@@ -21,7 +21,7 @@ class StubPage {}
 
 const ROUTES: Routes = [
   { path: 'dashboard', component: StubPage },
-  { path: 'protocols', component: StubPage, data: { footer: true } },
+  { path: 'protocols', component: StubPage },
   { path: 'tasks', component: StubPage },
   { path: 'beamer', component: StubPage, data: { chrome: false } },
   { path: 'start', component: StubPage, data: { fab: true } },
@@ -63,7 +63,6 @@ const TEMPLATE = `
     <div shellAccount class="account">Konto von Mia</div>
     <div shellMore class="more-extra">Hilfe-Gruppe</div>
     <header shellPublicHeader class="public-header">Anmelden</header>
-    <footer shellFooter>© Studierendenschaft</footer>
     @if (!outlet()) {
       <p shellMain>Offline</p>
     }
@@ -123,11 +122,12 @@ describe('ShellComponent', () => {
       expect(container.querySelector('.palette')).toBeNull();
     });
 
-    it('frames a signed-out visitor with the public header and the footer, without navigation', async () => {
+    it('frames a signed-out visitor with the public header, without navigation and footer (spec 003490)', async () => {
       const { container } = await setup({ frame: 'public' });
       expect(container.querySelector('.public-header')).not.toBeNull();
       expect(mainNav()).not.toBeInTheDocument();
-      expect(screen.getByRole('contentinfo')).toHaveTextContent('© Studierendenschaft');
+      expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+      expect(container.querySelector('.frame__footer')).toBeNull();
       expect(container.querySelector('.palette')).toBeNull();
     });
 
@@ -362,28 +362,12 @@ describe('ShellComponent', () => {
     });
   });
 
-  describe('footer and fill', () => {
-    it('shows the footer of a signed-in page only on a route with `footer`', async () => {
+  describe('fill', () => {
+    it('shows no footer on any route (spec 003490)', async () => {
       const { router, fixture } = await setup();
-      await router.navigateByUrl('/tasks');
-      fixture.detectChanges();
-      expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
       await router.navigateByUrl('/protocols');
       fixture.detectChanges();
-      expect(screen.getByRole('contentinfo')).toBeInTheDocument();
-    });
-
-    it('leaves the footer out while the page fills the viewport', async () => {
-      const view = await setup();
-      await view.router.navigateByUrl('/protocols');
-      view.fixture.detectChanges();
-      view.pageFrame.fill.set(true);
-      view.fixture.detectChanges();
       expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
-      expect(view.container.querySelector('main')).toHaveClass('main--fill');
-      view.pageFrame.fill.set(false);
-      view.fixture.detectChanges();
-      expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     });
 
     it('fills the viewport on a route with `fill`', async () => {
@@ -395,20 +379,6 @@ describe('ShellComponent', () => {
       await router.navigateByUrl('/tasks');
       fixture.detectChanges();
       expect(container.querySelector('.frame')).not.toHaveClass('frame--fill');
-    });
-
-    it('leaves the footer box empty when the app projects no footer', async () => {
-      const { container } = await render(
-        `<app-shell frame="public" [nav]="[]" [barKeys]="[]" [brand]="brand" />`,
-        {
-          imports: [ShellComponent],
-          componentProperties: { brand: BRAND },
-          providers: [provideRouter(ROUTES)],
-        },
-      );
-      const footer = container.querySelector('.frame__footer');
-      expect(footer).not.toBeNull();
-      expect(footer?.childNodes).toHaveLength(0);
     });
   });
 

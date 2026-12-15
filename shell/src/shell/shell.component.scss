@@ -1,3 +1,5 @@
+@use '../../../src/styles/breakpoints' as bp;
+
 // The installed iOS app has the black-translucent status bar (`apple-mobile-web-app-status-bar-style`),
 // so the page reaches under it and the top chrome pads by the top inset.
 :host {
@@ -108,6 +110,14 @@
 .frame--public .main {
   --main-pad-top: var(--space-6);
 }
+// On a phone the title of a public page stands 8 px below the header (003493).
+// On a phone the path stands in a bar at the bottom (003492), so the content keeps its room.
+@include bp.phone {
+  .frame--public .main {
+    --main-pad-top: var(--space-2);
+    --main-pad-bottom: calc(var(--space-3) + 40px + var(--space-3) + env(safe-area-inset-bottom, 0px));
+  }
+}
 
 // A fill page is one screen high, so only its panes scroll. The frame is the viewport high,
 // the body takes what the phone top bar leaves, and `.main` takes what the public header
@@ -149,22 +159,15 @@ app-toast {
   display: contents;
 }
 
-// The installed app shows no footer in the rail frame. The public frame keeps its footer, so a
-// visitor who opens a link there still finds the imprint.
+// The installed app keeps room for the home indicator at the foot of the rail frame.
 @media all and (display-mode: standalone) {
-  .frame--rail .frame__footer,
-  .frame--phone .frame__footer {
-    display: none;
-  }
   .frame--rail .main {
     --main-pad-bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
     --pane-foot-gap: calc(var(--layout-gutter) + env(safe-area-inset-bottom));
   }
 }
-.frame--public .frame__footer {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-// No footer is projected: no box and no safe-area padding.
-.frame__footer:empty {
-  display: none;
+
+// A public page uses the full width of the content area, like a signed-in page (003492).
+.frame--public .main.page-shell {
+  max-width: none;
 }

@@ -78,6 +78,12 @@ describe('PageHeaderComponent', () => {
     expect(host.classList.contains('ph--display')).toBe(true);
   });
 
+  /** 003493: a public page shows its title only to a screen reader. */
+  it('keeps the title as the h1 for a screen reader when hiddenTitle is set', async () => {
+    await setup({ hiddenTitle: true });
+    expect(screen.getByRole('heading', { level: 1, name: 'Applications' })).toHaveClass('sr-only');
+  });
+
   it('shows the meta text in the title block, not in the actions slot', async () => {
     const host = await setup({ meta: 'Version 3' });
     const meta = host.querySelector('.ph__heading .ph__meta');

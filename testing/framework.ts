@@ -45,7 +45,10 @@ export function fullConfig(texts: Record<string, string> = {}): FrameworkConfig 
     brand: { name: 'Demo', home: '/', mark: { light: '/l.svg', dark: '/d.svg' }, accent: '#0a7' },
     account: { items: signal([{ key: 'profile', label: 'Profil' }]) },
     help: { items: signal([{ key: 'wiki', label: 'Wiki' }]), wikiUrl: 'https://wiki.example' },
-    footer: { links: [{ label: 'Impressum', link: { commands: ['/imprint'] } }] },
+    info: {
+      note: signal('© Demo'),
+      items: signal([{ key: 'imprint', label: 'Impressum', route: { commands: ['/imprint'] } }]),
+    },
     languages: [
       { value: 'de', label: 'Deutsch' },
       { value: 'en', label: 'English' },

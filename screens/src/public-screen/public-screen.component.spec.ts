@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { ToastService, type Action, type LoadState } from '@stupa-makers/ui-kit';
+import { PageFrame, ToastService, type Action, type LoadState } from '@stupa-makers/ui-kit';
 
 import { runAxe } from '../../../testing/a11y';
 import { ScreenBodyDirective } from '../detail-screen/detail-screen.component';
@@ -31,7 +31,6 @@ const HOME: Action = { key: 'home', label: 'Zur Startseite', route: { commands: 
         [crumbs]="crumbs"
         [actions]="actions"
         [state]="state()"
-        [width]="column()"
         [skeletonRows]="4"
         [emptyAction]="home"
         (action)="onAction($event)"
@@ -43,7 +42,6 @@ const HOME: Action = { key: 'home', label: 'Zur Startseite', route: { commands: 
 })
 class Host {
   readonly width = input(1200);
-  readonly column = input<'narrow' | 'wide'>('wide');
   readonly crumbs = CRUMBS;
   readonly actions = ACTIONS;
   readonly home = HOME;
@@ -51,19 +49,38 @@ class Host {
   onAction = jest.fn();
 }
 
-async function setup(inputs: Partial<{ width: number; column: 'narrow' | 'wide' }> = {}) {
+async function setup(inputs: Partial<{ width: number }> = {}) {
   const view = await render(Host, { inputs, providers: [provideRouter([])] });
   return { view, host: view.fixture.componentInstance };
 }
 
 describe('PublicScreenComponent', () => {
-  it('shows the crumbs, the title, the lede and the body', async () => {
+  it('gives its crumbs to the public header and fills the window (spec 003492)', async () => {
+    const { view } = await setup();
+    const frame = TestBed.inject(PageFrame);
+    expect(frame.crumbs()).toEqual(CRUMBS);
+    expect(frame.fill()).toBe(true);
+    expect(screen.queryByRole('navigation')).toBeNull();
+    view.fixture.destroy();
+    expect(frame.crumbs()).toEqual([]);
+    expect(frame.fill()).toBe(false);
+  });
+
+  it('scrolls only its body', async () => {
+    const { view } = await setup();
+    const body = view.container.querySelector('.pub__body');
+    expect(body?.textContent).toContain('Sitzung des AStA');
+    expect(view.container.querySelector('app-page-header')?.closest('.pub__body')).toBeNull();
+  });
+
+  /** 003493: the path names the page, so the title is only for a screen reader on every width. */
+  it('keeps the title as a heading of level 1 only for a screen reader', async () => {
     await setup();
-    const crumbs = screen.getByRole('navigation', { name: 'Pfad' });
-    expect(crumbs.querySelector('a')?.getAttribute('href')).toBe('/');
-    expect(
-      screen.getByText('Öffentliche Protokolle', { selector: 'span' }).getAttribute('aria-current'),
-    ).toBe('page');
+    expect(screen.getByRole('heading', { level: 1, name: 'Öffentliche Protokolle' })).toHaveClass('sr-only');
+  });
+
+  it('shows the title, the lede and the body', async () => {
+    await setup();
     expect(screen.getByRole('heading', { level: 1, name: 'Öffentliche Protokolle' })).toBeTruthy();
     expect(screen.getByText('Finalisierte Protokolle der öffentlichen Gremien.')).toBeTruthy();
     expect(screen.getByText('Sitzung des AStA')).toBeTruthy();
@@ -76,11 +93,6 @@ describe('PublicScreenComponent', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: /Drucken/ }));
     expect(host.onAction).toHaveBeenCalledWith({ key: 'print' });
-  });
-
-  it('marks the wide column on the host', async () => {
-    const { view } = await setup({ column: 'wide' });
-    expect(view.container.querySelector('app-public-screen')?.classList).toContain('pub--wide');
   });
 
   it('shows the skeleton rows while it loads', async () => {
