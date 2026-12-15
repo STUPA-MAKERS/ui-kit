@@ -64,17 +64,26 @@
           [routerLink]="route.commands"
           [queryParams]="route.query"
           [fragment]="route.fragment"
+          [attr.aria-label]="phone() && item.icon ? item.label : null"
           >@if (item.icon) {
             <app-icon [name]="item.icon" />
           }
-          {{ item.label }}</a
+          @if (!phone() || !item.icon) {
+            {{ item.label }}
+          }</a
         >
       } @else {
-        <app-button variant="outlined" [disabled]="item.disabled ?? false" (click)="action.emit(item.key)"
+        <app-button
+          variant="outlined"
+          [disabled]="item.disabled ?? false"
+          [ariaLabel]="phone() && item.icon ? item.label : ''"
+          (click)="action.emit(item.key)"
           >@if (item.icon) {
             <app-icon [name]="item.icon" />
           }
-          {{ item.label }}</app-button
+          @if (!phone() || !item.icon) {
+            {{ item.label }}
+          }</app-button
         >
       }
     }

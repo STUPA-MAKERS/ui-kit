@@ -38,6 +38,23 @@ describe('FrameworkPublicHeaderComponent', () => {
     await setUp();
     const signIn = screen.getByRole('button', { name: 'Anmelden' });
     expect(signIn.querySelector('app-icon')).not.toBeNull();
+    expect(signIn).toHaveTextContent('Anmelden');
+  });
+
+  it('shows only the icon of such an action on a phone, the label stays its name (spec 001356)', async () => {
+    const media = window.matchMedia;
+    window.matchMedia = jest.fn((q: string) => ({
+      matches: q.includes('max-width'), media: q, onchange: null,
+      addEventListener: jest.fn(), removeEventListener: jest.fn(), addListener: jest.fn(), removeListener: jest.fn(), dispatchEvent: jest.fn(),
+    })) as unknown as typeof window.matchMedia;
+    try {
+      await setUp();
+      const signIn = screen.getByRole('button', { name: 'Anmelden' });
+      expect(signIn.querySelector('app-icon')).not.toBeNull();
+      expect(signIn).not.toHaveTextContent('Anmelden');
+    } finally {
+      window.matchMedia = media;
+    }
   });
 
   it('shows the crumbs of the screen after the logo as a path, the last one current (spec 003492)', async () => {
