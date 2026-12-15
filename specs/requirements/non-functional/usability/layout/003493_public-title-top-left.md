@@ -1,10 +1,10 @@
 ---
 id: "003493"
-title: Every public page has its title of 28 px at the top left
+title: A public page shows its title only on a phone
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-12-14
+updated: 2026-12-15
 replaces:
   - "000677"
 implementation: null
@@ -12,10 +12,10 @@ scope:
   - shell
 ---
 
-# Every public page has its title of 28 px at the top left
+# A public page shows its title only on a phone
 
-The title of every public page must have a font size of 28 px and must stand at the top left of the content, at the gutter. This applies also to the login page. The start page keeps a larger welcome title, centred over its content, and its content is centred in the window height. The error pages keep their small title below the status number.
+Above the width of a phone, a public page must not show its title as visible text, because the path in the public header names the page. The title must stay a heading of level 1 for a screen reader. On a phone the public header has no path, so the title must stand at the top left of the content, at the gutter, with a font size of 28 px. This applies also to the login page. The start page keeps its larger welcome title, centred over its content, on every screen, and its content is centred in the window height. The error pages keep their small title below the status number.
 
-Reason: The same title in the same place on each page makes the public pages look like one site.
+Reason: The path already names the page, and a second name takes room. On a phone the title is the only name of the page.
 
-Test: A style test of the start page and the login page expects the login title to use the same size token and the same start position as a public screen, and the start page title to be centred.
+Test: A unit test of the public screen checks that the title is a heading of level 1 that is hidden above the phone width and visible on a phone, and a style test of the start page expects its title to be centred.
