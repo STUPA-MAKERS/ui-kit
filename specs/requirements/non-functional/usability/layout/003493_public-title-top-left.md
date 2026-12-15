@@ -2,7 +2,7 @@
 id: "003493"
 title: A public page shows its title only on a phone
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-15
 replaces:

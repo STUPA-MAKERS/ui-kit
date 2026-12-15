@@ -83,6 +83,14 @@ describe('PublicScreenComponent', () => {
     expect(style).toMatch(/@include bp\.not-phone \{[\s\S]*\.ph__title \{[\s\S]*clip: rect\(0, 0, 0, 0\)/);
   });
 
+  /** 003493: on a phone the title is large (the display size) and centred, as on the login page. */
+  it('shows the title large and centred on a phone', async () => {
+    await setup();
+    expect(document.querySelector('app-page-header')?.classList).toContain('ph--display');
+    const style = readFileSync(join(__dirname, 'public-screen.component.scss'), 'utf8');
+    expect(style).toMatch(/@include bp\.phone \{[\s\S]*\.ph__heading \{\s*justify-content: center;[\s\S]*\.ph__title \{\s*text-align: center;/);
+  });
+
   it('shows the title, the lede and the body', async () => {
     await setup();
     expect(screen.getByRole('heading', { level: 1, name: 'Öffentliche Protokolle' })).toBeTruthy();

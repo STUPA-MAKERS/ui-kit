@@ -1,6 +1,7 @@
 <article class="pub" [attr.aria-labelledby]="titleId">
   <app-page-header
     [flush]="true"
+    [display]="true"
     [class.pub__head--bare]="!lede() && !actions().length"
     [title]="head().title" [subtitle]="lede()" [titleId]="titleId">
     @if (actions().length) {
