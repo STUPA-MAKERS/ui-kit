@@ -2,9 +2,9 @@
 id: "003491"
 title: The menu Info holds the copyright line and the legal links
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-12-14
+updated: 2026-12-15
 implementation: null
 scope:
   - shell
@@ -12,8 +12,8 @@ scope:
 
 # The menu Info holds the copyright line and the legal links
 
-The button group of the public header must have the button "Info" between "Hilfe" and "Anmelden". The rail must have the entry "Info" directly after "Hilfe". On a phone, "Mehr" must show "Info" directly after "Hilfe". Each of them must open the menu "Info". The menu must show the copyright line and the legal links of the framework config, the same in each frame.
+The button group of the public header must have the button "Info" between "Hilfe" and "Anmelden". The button must open the menu "Info". The menu must show the copyright line and the legal links of the framework config. The rail and "Mehr" must not have an entry "Info".
 
-Reason: The footer is gone (spec 003490), and its content must stay one click away on every screen, with and without a login.
+Reason: The footer is gone (spec 003490), and its content must stay one click away on every public screen. A person with a login does not need it in the rail.
 
-Test: A unit test of the shell checks the button in the public header, the entry in the rail and in "Mehr", and the content of the menu.
+Test: A unit test of the shell checks the button in the public header, the content of the menu, and that the rail and "Mehr" have no entry "Info".
