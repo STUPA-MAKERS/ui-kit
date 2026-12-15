@@ -84,6 +84,10 @@ export class FrameworkPublicHeaderComponent {
     this.phone() ? shortSegments(this.crumbs().length, this.shortCount()) : new Set<number>(),
   );
 
+  /** Every segment before the current one is short; only now may the current name shrink. */
+  protected readonly tight = computed(
+    () => this.phone() && this.crumbs().length > 0 && this.short().size >= this.crumbs().length - 1,
+  );
   private readonly path = viewChild('path', { read: ElementRef });
 
   /** An action or a help entry without a route was chosen: its key. */

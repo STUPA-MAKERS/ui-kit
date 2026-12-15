@@ -10,7 +10,7 @@
     </a>
   </nav>
   @if (crumbs().length) {
-    <app-button-group #path class="pub__crumbs" variant="path" [label]="'public.crumbs' | uiKitT">
+    <app-button-group #path class="pub__crumbs" [class.pub__crumbs--tight]="tight()" variant="path" [label]="'public.crumbs' | uiKitT">
       @for (c of crumbs(); track $index; let last = $last; let i = $index) {
         @if (c.link && !last) {
           <a
