@@ -107,8 +107,15 @@
     max(var(--space-4), var(--app-right-safe-area));
 }
 
+// A public page keeps the gutters of the signed-in pages (003492): the gutter below the header,
+// and a fill page the gutter below its panes.
 .frame--public .main {
-  --main-pad-top: var(--space-6);
+  --main-pad-top: var(--layout-gutter);
+}
+@include bp.not-phone {
+  .frame--public .main.main--fill {
+    --main-pad-bottom: var(--pane-foot-gap);
+  }
 }
 // On a phone the title of a public page stands 8 px below the header (003493).
 // On a phone the path stands in a bar at the bottom (003492), so the content keeps its room.
