@@ -33,13 +33,30 @@ import { FRAMEWORK } from './framework';
 type ThemedSrc = string | { readonly light: string; readonly dark: string };
 
 /**
- * The segments of a path of `n` segments that show only "…" when `count` of them are short
+ * The segments of a path of `n` segments that are hidden when `count` of them are short
  * (003492): the middle ones from the second on, then the first. The current (last) segment is
  * never short.
  */
 export function shortSegments(n: number, count: number): ReadonlySet<number> {
   const order = n > 1 ? [...Array.from({ length: n - 2 }, (_, i) => i + 1), 0] : [];
   return new Set(order.slice(0, Math.max(0, count)));
+}
+
+/** One shown segment of a path: an item, or one "…" in place of the hidden items before it. */
+export interface PathSegment<T> {
+  readonly item: T;
+  readonly last: boolean;
+  readonly more: boolean;
+}
+
+/**
+ * The segments of a path with its hidden items folded into one "…" (003492). The "…" stands in
+ * place of the hidden items and carries the last hidden item, so it links to that page.
+ */
+export function foldSegments<T>(items: readonly T[], hidden: ReadonlySet<number>): readonly PathSegment<T>[] {
+  return items.flatMap((item, i) =>
+    hidden.has(i) && hidden.has(i + 1) ? [] : [{ item, last: i === items.length - 1, more: hidden.has(i) }],
+  );
 }
 
 /**
@@ -84,6 +101,7 @@ export class FrameworkPublicHeaderComponent {
     this.phone() ? shortSegments(this.crumbs().length, this.shortCount()) : new Set<number>(),
   );
 
+  protected readonly segments = computed(() => foldSegments(this.crumbs(), this.short()));
   /** Every segment before the current one is short; only now may the current name shrink. */
   protected readonly tight = computed(
     () => this.phone() && this.crumbs().length > 0 && this.short().size >= this.crumbs().length - 1,

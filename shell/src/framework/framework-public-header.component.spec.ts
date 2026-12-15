@@ -8,7 +8,7 @@ import userEvent from '@testing-library/user-event';
 import { runAxe } from '../../../testing/a11y';
 import { fullConfig } from '../../../testing/framework';
 import { provideFramework } from './framework';
-import { FrameworkPublicHeaderComponent, shortSegments } from './framework-public-header.component';
+import { FrameworkPublicHeaderComponent, foldSegments, shortSegments } from './framework-public-header.component';
 
 async function setUp() {
   const action = jest.fn();
@@ -59,15 +59,25 @@ describe('FrameworkPublicHeaderComponent', () => {
     expect([...shortSegments(0, -1)]).toEqual([]);
   });
 
-  /** 003492: on a phone the path shortens until it fits; a short segment keeps its name for a screen reader. */
-  it('shows "…" for a segment that does not fit on a phone', async () => {
+  /** 003492: all hidden segments show as one "…" that carries the last hidden one. */
+  it('folds the hidden segments into one "…"', () => {
+    const fold = (hidden: number[]) =>
+      foldSegments(['a', 'b', 'c', 'd'], new Set(hidden)).map((s) => (s.more ? `…${s.item}` : s.item) + (s.last ? '!' : ''));
+    expect(fold([])).toEqual(['a', 'b', 'c', 'd!']);
+    expect(fold([1])).toEqual(['a', '…b', 'c', 'd!']);
+    expect(fold([1, 2])).toEqual(['a', '…c', 'd!']);
+    expect(fold([1, 2, 0])).toEqual(['…c', 'd!']);
+  });
+
+  /** 003492: on a phone the path shortens until it fits; the one "…" names its page to a screen reader. */
+  it('shows one "…" for the segments that do not fit on a phone', async () => {
     const media = window.matchMedia;
     window.matchMedia = jest.fn((q: string) => ({
       matches: q.includes('max-width'), media: q, onchange: null,
       addEventListener: jest.fn(), removeEventListener: jest.fn(), addListener: jest.fn(), removeListener: jest.fn(), dispatchEvent: jest.fn(),
     })) as unknown as typeof window.matchMedia;
     const sw = jest.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (this: HTMLElement) {
-      return this.classList.contains('pub__crumbs') && this.querySelectorAll('[aria-hidden="true"]').length < 2 ? 500 : 0;
+      return this.classList.contains('pub__crumbs') ? 500 : 0;
     });
     const cw = jest.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(300);
     try {
@@ -80,8 +90,10 @@ describe('FrameworkPublicHeaderComponent', () => {
       view.detectChanges();
       await view.fixture.whenStable();
       view.detectChanges();
-      expect(screen.getByRole('link', { name: 'Öffentliche Protokolle' })).toContainHTML('pub__more');
-      expect(screen.getByRole('link', { name: 'Start' })).toContainHTML('pub__more');
+      const more = screen.getByRole('link', { name: 'Öffentliche Protokolle' });
+      expect(more).toContainHTML('pub__more');
+      expect(more).toHaveAttribute('href', '/protocols');
+      expect(screen.queryByRole('link', { name: 'Start' })).not.toBeInTheDocument();
       expect(screen.getByText('Studierendenparlament').closest('a')).toHaveAttribute('aria-current', 'page');
       window.dispatchEvent(new Event('resize'));
       TestBed.inject(PageFrame).crumbs.set([]);

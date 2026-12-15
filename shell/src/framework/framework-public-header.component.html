@@ -11,18 +11,18 @@
   </nav>
   @if (crumbs().length) {
     <app-button-group #path class="pub__crumbs" [class.pub__crumbs--tight]="tight()" variant="path" [label]="'public.crumbs' | uiKitT">
-      @for (c of crumbs(); track $index; let last = $last; let i = $index) {
-        @if (c.link && !last) {
+      @for (s of segments(); track $index) {
+        @if (s.item.link && !s.last) {
           <a
             appButton="tonal"
-            [routerLink]="c.link.commands"
-            [queryParams]="c.link.query"
-            [fragment]="c.link.fragment"
-            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span class="pub__more" aria-hidden="true"></span>} @else { {{ c.label }} }</a
+            [routerLink]="s.item.link.commands"
+            [queryParams]="s.item.link.query"
+            [fragment]="s.item.link.fragment"
+            >@if (s.more) {<span class="sr-only">{{ s.item.label }}</span><span class="pub__more" aria-hidden="true"></span>} @else { {{ s.item.label }} }</a
           >
         } @else {
-          <a appButton="tonal" [attr.aria-current]="last ? 'page' : null"
-            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span class="pub__more" aria-hidden="true"></span>} @else { {{ c.label }} }</a
+          <a appButton="tonal" [attr.aria-current]="s.last ? 'page' : null"
+            >@if (s.more) {<span class="sr-only">{{ s.item.label }}</span><span class="pub__more" aria-hidden="true"></span>} @else { {{ s.item.label }} }</a
           >
         }
       }
