@@ -64,12 +64,18 @@
           [routerLink]="route.commands"
           [queryParams]="route.query"
           [fragment]="route.fragment"
-          >{{ item.label }}</a
+          >@if (item.icon) {
+            <app-icon [name]="item.icon" />
+          }
+          {{ item.label }}</a
         >
       } @else {
-        <app-button variant="outlined" [disabled]="item.disabled ?? false" (click)="action.emit(item.key)">{{
-          item.label
-        }}</app-button>
+        <app-button variant="outlined" [disabled]="item.disabled ?? false" (click)="action.emit(item.key)"
+          >@if (item.icon) {
+            <app-icon [name]="item.icon" />
+          }
+          {{ item.label }}</app-button
+        >
       }
     }
   </app-button-group>

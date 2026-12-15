@@ -15,7 +15,7 @@ async function setUp() {
   const config = {
     ...fullConfig(),
     reportBarrier: signal('https://forms.example.org/barriere'),
-    publicHead: { actions: signal([{ key: 'signIn', label: 'Anmelden' }]) },
+    publicHead: { actions: signal([{ key: 'signIn', label: 'Anmelden', icon: 'user' as const }]) },
   };
   const view = await render(FrameworkPublicHeaderComponent, {
     providers: [provideRouter([]), provideFramework(config)],
@@ -32,6 +32,12 @@ describe('FrameworkPublicHeaderComponent', () => {
     expect(screen.getByRole('button', { name: 'Hilfe' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Anmelden' }));
     expect(action).toHaveBeenCalledWith('signIn');
+  });
+
+  it('shows the icon of an action in front of its label (spec 001356)', async () => {
+    await setUp();
+    const signIn = screen.getByRole('button', { name: 'Anmelden' });
+    expect(signIn.querySelector('app-icon')).not.toBeNull();
   });
 
   it('shows the crumbs of the screen after the logo as a path, the last one current (spec 003492)', async () => {
