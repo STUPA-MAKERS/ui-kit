@@ -111,9 +111,11 @@
   --main-pad-top: var(--space-6);
 }
 // On a phone the title of a public page stands 8 px below the header (003493).
+// On a phone the path stands in a bar at the bottom (003492), so the content keeps its room.
 @include bp.phone {
   .frame--public .main {
     --main-pad-top: var(--space-2);
+    --main-pad-bottom: calc(var(--space-3) + 40px + var(--space-3) + env(safe-area-inset-bottom, 0px));
   }
 }
 

@@ -8,7 +8,7 @@ import userEvent from '@testing-library/user-event';
 import { runAxe } from '../../../testing/a11y';
 import { fullConfig } from '../../../testing/framework';
 import { provideFramework } from './framework';
-import { FrameworkPublicHeaderComponent } from './framework-public-header.component';
+import { FrameworkPublicHeaderComponent, shortSegments } from './framework-public-header.component';
 
 async function setUp() {
   const action = jest.fn();
@@ -46,6 +46,50 @@ describe('FrameworkPublicHeaderComponent', () => {
     expect(screen.getByRole('link', { name: 'Start' })).toHaveAttribute('href', '/');
     expect(screen.getByText('Öffentliche Protokolle').closest('a')).toHaveAttribute('aria-current', 'page');
     TestBed.inject(PageFrame).crumbs.set([]);
+  });
+
+  /** 003492: the middle segments from the second on get short first, the first one last. */
+  it('shortens the segments before the current one in order', () => {
+    expect([...shortSegments(4, 0)]).toEqual([]);
+    expect([...shortSegments(4, 1)]).toEqual([1]);
+    expect([...shortSegments(4, 2)]).toEqual([1, 2]);
+    expect([...shortSegments(4, 3)]).toEqual([1, 2, 0]);
+    expect([...shortSegments(4, 9)]).toEqual([1, 2, 0]);
+    expect([...shortSegments(1, 1)]).toEqual([]);
+    expect([...shortSegments(0, -1)]).toEqual([]);
+  });
+
+  /** 003492: on a phone the path shortens until it fits; a short segment keeps its name for a screen reader. */
+  it('shows "…" for a segment that does not fit on a phone', async () => {
+    const media = window.matchMedia;
+    window.matchMedia = jest.fn((q: string) => ({
+      matches: q.includes('max-width'), media: q, onchange: null,
+      addEventListener: jest.fn(), removeEventListener: jest.fn(), addListener: jest.fn(), removeListener: jest.fn(), dispatchEvent: jest.fn(),
+    })) as unknown as typeof window.matchMedia;
+    const sw = jest.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains('pub__crumbs') && this.querySelectorAll('[aria-hidden="true"]').length < 2 ? 500 : 0;
+    });
+    const cw = jest.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(300);
+    try {
+      const { view } = await setUp();
+      TestBed.inject(PageFrame).crumbs.set([
+        { label: 'Start', link: { commands: ['/'] } },
+        { label: 'Öffentliche Protokolle', link: { commands: ['/protocols'] } },
+        { label: 'Studierendenparlament' },
+      ]);
+      view.detectChanges();
+      await view.fixture.whenStable();
+      view.detectChanges();
+      expect(screen.getByRole('link', { name: 'Öffentliche Protokolle' })).toHaveTextContent('…');
+      expect(screen.getByRole('link', { name: 'Start' })).toHaveTextContent('…');
+      expect(screen.getByText('Studierendenparlament').closest('a')).toHaveAttribute('aria-current', 'page');
+      window.dispatchEvent(new Event('resize'));
+      TestBed.inject(PageFrame).crumbs.set([]);
+    } finally {
+      sw.mockRestore();
+      cw.mockRestore();
+      window.matchMedia = media;
+    }
   });
 
   it('shows the menu Info between Hilfe and the actions (spec 003491)', async () => {

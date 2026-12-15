@@ -1,11 +1,16 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
+  effect,
+  ElementRef,
   inject,
   output,
   signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -13,6 +18,8 @@ import {
   ButtonGroupComponent,
   ButtonLinkComponent,
   FilterSelectComponent,
+  MEDIA,
+  mediaQuery,
   PageFrame,
   ThemeService,
   UiKitTranslatePipe,
@@ -24,6 +31,16 @@ import { ShellMenuComponent } from '../shell-menu/shell-menu.component';
 import { FRAMEWORK } from './framework';
 
 type ThemedSrc = string | { readonly light: string; readonly dark: string };
+
+/**
+ * The segments of a path of `n` segments that show only "…" when `count` of them are short
+ * (003492): the middle ones from the second on, then the first. The current (last) segment is
+ * never short.
+ */
+export function shortSegments(n: number, count: number): ReadonlySet<number> {
+  const order = n > 1 ? [...Array.from({ length: n - 2 }, (_, i) => i + 1), 0] : [];
+  return new Set(order.slice(0, Math.max(0, count)));
+}
 
 /**
  * The top bar of the public frame: the wordmark (the mark on a phone), the crumbs of the screen, the language, the menus
@@ -53,8 +70,21 @@ export class FrameworkPublicHeaderComponent {
   protected readonly config = inject(FRAMEWORK);
   private readonly theme = inject(ThemeService);
 
-  /** The crumb trail of the public screen, after the logo (spec 003492); none on a phone. */
+  /**
+   * The crumb trail of the public screen (spec 003492): after the logo, on a phone in a bar
+   * at the bottom of the window.
+   */
   protected readonly crumbs = inject(PageFrame).crumbs;
+
+  protected readonly phone = mediaQuery(MEDIA.phone);
+
+  /** How many segments show only "…", so the path fits into the bar of a phone. */
+  protected readonly shortCount = signal(0);
+  protected readonly short = computed(() =>
+    this.phone() ? shortSegments(this.crumbs().length, this.shortCount()) : new Set<number>(),
+  );
+
+  private readonly path = viewChild('path', { read: ElementRef });
 
   /** An action or a help entry without a route was chosen: its key. */
   readonly action = output<string>();
@@ -78,6 +108,23 @@ export class FrameworkPublicHeaderComponent {
   );
 
   constructor() {
+    effect(() => {
+      this.crumbs();
+      this.phone();
+      untracked(() => this.shortCount.set(0));
+    });
+    // One more short segment per render until the path fits or only the current one is left.
+    afterRenderEffect(() => {
+      const el = this.path()?.nativeElement as HTMLElement | undefined;
+      const count = this.shortCount();
+      const most = Math.max(0, this.crumbs().length - 1);
+      if (el && this.phone() && count < most && el.scrollWidth > el.clientWidth) {
+        this.shortCount.set(count + 1);
+      }
+    });
+    const reset = (): void => this.shortCount.set(0);
+    window.addEventListener('resize', reset, { passive: true });
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('resize', reset));
     const state = { frame: 0 };
     const check = (): void => {
       state.frame = 0;

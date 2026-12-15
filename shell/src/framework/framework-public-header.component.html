@@ -10,18 +10,20 @@
     </a>
   </nav>
   @if (crumbs().length) {
-    <app-button-group class="pub__crumbs" variant="path" [label]="'public.crumbs' | uiKitT">
-      @for (c of crumbs(); track $index; let last = $last) {
+    <app-button-group #path class="pub__crumbs" variant="path" [label]="'public.crumbs' | uiKitT">
+      @for (c of crumbs(); track $index; let last = $last; let i = $index) {
         @if (c.link && !last) {
           <a
             appButton="tonal"
             [routerLink]="c.link.commands"
             [queryParams]="c.link.query"
             [fragment]="c.link.fragment"
-            >{{ c.label }}</a
+            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span aria-hidden="true">…</span>} @else { {{ c.label }} }</a
           >
         } @else {
-          <a appButton="tonal" [attr.aria-current]="last ? 'page' : null">{{ c.label }}</a>
+          <a appButton="tonal" [attr.aria-current]="last ? 'page' : null"
+            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span aria-hidden="true">…</span>} @else { {{ c.label }} }</a
+          >
         }
       }
     </app-button-group>

@@ -2,7 +2,7 @@
 id: "003492"
 title: A public screen fills the window like a signed-in page
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-15
 implementation: null
