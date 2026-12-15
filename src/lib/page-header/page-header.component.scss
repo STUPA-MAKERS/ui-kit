@@ -83,6 +83,16 @@
   }
 }
 
+// A centred title on a phone (003493).
+@include bp.phone {
+  :host(.ph--centre) .ph__heading {
+    justify-content: center;
+  }
+  :host(.ph--centre) .ph__title {
+    text-align: center;
+  }
+}
+
 // The menu is projected content, so the match goes through ::ng-deep.
 @include bp.phone {
   :host ::ng-deep .ph__bar:has(> .ph__actions > app-row-menu:only-child),

@@ -2,7 +2,7 @@
 id: "003493"
 title: A public page shows its title only on a phone
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
 updated: 2026-12-15
 replaces:
@@ -14,7 +14,7 @@ scope:
 
 # A public page shows its title only on a phone
 
-Above the width of a phone, a public page must not show its title as visible text, because the path in the public header names the page. The title must stay a heading of level 1 for a screen reader. On a phone the public header has no path, so the title of each public page must have the size of the welcome title of the start page and stand centred above the content, as on the login page. On the login page the title stands in the middle of the free room above its tiles. The start page keeps its larger welcome title, centred over its content, on every screen, and its content is centred in the window height. The error pages keep their small title below the status number.
+Above the width of a phone, a public page must not show its title as visible text, because the path in the public header names the page. The title must stay a heading of level 1 for a screen reader. On a phone the public header has no path, so the title of each public page, the login page included, must have the size of the welcome title of the start page and stand centred above the content, 8 px below the public header. The start page keeps its larger welcome title, centred over its content, on every screen, and its content is centred in the window height. The error pages keep their small title below the status number.
 
 Reason: The path already names the page, and a second name takes room. On a phone the title is the only name of the page.
 

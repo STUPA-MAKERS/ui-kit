@@ -2,6 +2,7 @@
   <app-page-header
     [flush]="true"
     [display]="true"
+    [centre]="true"
     [class.pub__head--bare]="!lede() && !actions().length"
     [title]="head().title" [subtitle]="lede()" [titleId]="titleId">
     @if (actions().length) {

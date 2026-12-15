@@ -53,6 +53,7 @@ describe('PageHeaderComponent', () => {
     expect(host.classList.contains('ph--rail')).toBe(false);
     expect(host.classList.contains('ph--pane')).toBe(false);
     expect(host.classList.contains('ph--display')).toBe(false);
+    expect(host.classList.contains('ph--centre')).toBe(false);
   });
 
   /** The parent spaces its children with a gap, so the margin of the header must go. */
@@ -76,6 +77,12 @@ describe('PageHeaderComponent', () => {
   it('keeps the large title on a phone when display is set', async () => {
     const host = await setup({ display: true });
     expect(host.classList.contains('ph--display')).toBe(true);
+  });
+
+  /** 003493: a public page centres its title on a phone. */
+  it('centres the title on a phone when centre is set', async () => {
+    const host = await setup({ centre: true });
+    expect(host.classList.contains('ph--centre')).toBe(true);
   });
 
   it('shows the meta text in the title block, not in the actions slot', async () => {

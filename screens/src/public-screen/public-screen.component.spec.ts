@@ -86,9 +86,9 @@ describe('PublicScreenComponent', () => {
   /** 003493: on a phone the title is large (the display size) and centred, as on the login page. */
   it('shows the title large and centred on a phone', async () => {
     await setup();
-    expect(document.querySelector('app-page-header')?.classList).toContain('ph--display');
-    const style = readFileSync(join(__dirname, 'public-screen.component.scss'), 'utf8');
-    expect(style).toMatch(/@include bp\.phone \{[\s\S]*\.ph__heading \{\s*justify-content: center;[\s\S]*\.ph__title \{\s*text-align: center;/);
+    const head = document.querySelector('app-page-header')?.classList;
+    expect(head).toContain('ph--display');
+    expect(head).toContain('ph--centre');
   });
 
   it('shows the title, the lede and the body', async () => {

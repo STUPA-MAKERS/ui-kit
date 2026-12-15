@@ -1,3 +1,5 @@
+@use '../../../src/styles/breakpoints' as bp;
+
 // The installed iOS app has the black-translucent status bar (`apple-mobile-web-app-status-bar-style`),
 // so the page reaches under it and the top chrome pads by the top inset.
 :host {
@@ -107,6 +109,12 @@
 
 .frame--public .main {
   --main-pad-top: var(--space-6);
+}
+// On a phone the title of a public page stands 8 px below the header (003493).
+@include bp.phone {
+  .frame--public .main {
+    --main-pad-top: var(--space-2);
+  }
 }
 
 // A fill page is one screen high, so only its panes scroll. The frame is the viewport high,

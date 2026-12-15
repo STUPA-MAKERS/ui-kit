@@ -54,6 +54,7 @@ import { ListDetailNav, dockInListDetailBar } from '../list-detail/list-detail-n
     '[class.ph--rail]': 'rail()',
     '[class.ph--pane]': 'pane()',
     '[class.ph--display]': 'display()',
+    '[class.ph--centre]': 'centre()',
   },
   templateUrl: './page-header.component.html',
   styleUrl: './page-header.component.scss',
@@ -117,6 +118,12 @@ export class PageHeaderComponent {
    * title is otherwise h1 (22/28). A greeting at the top of a start page uses it.
    */
   readonly display = input(false);
+
+  /**
+   * Centre the title on a phone. A public page names itself so there, as its header has no
+   * path (003493).
+   */
+  readonly centre = input(false);
 
   /** The id of the title element, for an `aria-labelledby` of the region it names. */
   readonly titleId = input<string | null>(null);

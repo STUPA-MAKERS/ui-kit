@@ -53,13 +53,3 @@
   }
 }
 
-// On a phone the header has no path, so the title is the name of the page: large and centred,
-// as on the login page (003493).
-@include bp.phone {
-  .pub ::ng-deep .ph__heading {
-    justify-content: center;
-  }
-  .pub ::ng-deep .ph__title {
-    text-align: center;
-  }
-}
