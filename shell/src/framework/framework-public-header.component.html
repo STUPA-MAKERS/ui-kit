@@ -18,11 +18,11 @@
             [routerLink]="c.link.commands"
             [queryParams]="c.link.query"
             [fragment]="c.link.fragment"
-            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span aria-hidden="true">⋯</span>} @else { {{ c.label }} }</a
+            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span class="pub__more" aria-hidden="true">⋯</span>} @else { {{ c.label }} }</a
           >
         } @else {
           <a appButton="tonal" [attr.aria-current]="last ? 'page' : null"
-            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span aria-hidden="true">⋯</span>} @else { {{ c.label }} }</a
+            >@if (short().has(i)) {<span class="sr-only">{{ c.label }}</span><span class="pub__more" aria-hidden="true">⋯</span>} @else { {{ c.label }} }</a
           >
         }
       }
