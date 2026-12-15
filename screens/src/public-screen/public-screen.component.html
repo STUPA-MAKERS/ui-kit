@@ -1,5 +1,8 @@
 <article class="pub" [attr.aria-labelledby]="titleId">
-  <app-page-header [flush]="true" [title]="head().title" [subtitle]="lede()" [titleId]="titleId">
+  <app-page-header
+    [flush]="true"
+    [class.pub__head--bare]="!lede() && !actions().length"
+    [title]="head().title" [subtitle]="lede()" [titleId]="titleId">
     @if (actions().length) {
       <app-button-group actions>
         @for (a of actions(); track a.key) {

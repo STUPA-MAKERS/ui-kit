@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -71,6 +73,14 @@ describe('PublicScreenComponent', () => {
     const body = view.container.querySelector('.pub__body');
     expect(body?.textContent).toContain('Sitzung des AStA');
     expect(view.container.querySelector('app-page-header')?.closest('.pub__body')).toBeNull();
+  });
+
+  /** 003493: the path names the page above a phone, so the title is only for a screen reader there. */
+  it('keeps the title as a heading of level 1 and hides it above the phone width', async () => {
+    await setup();
+    expect(screen.getByRole('heading', { level: 1, name: 'Öffentliche Protokolle' })).toBeTruthy();
+    const style = readFileSync(join(__dirname, 'public-screen.component.scss'), 'utf8');
+    expect(style).toMatch(/@include bp\.not-phone \{[\s\S]*\.ph__title \{[\s\S]*clip: rect\(0, 0, 0, 0\)/);
   });
 
   it('shows the title, the lede and the body', async () => {

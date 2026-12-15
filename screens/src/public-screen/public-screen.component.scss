@@ -1,3 +1,5 @@
+@use '../../../src/styles/breakpoints' as bp;
+
 // A public screen fills the content area and the window height like a signed-in page: the
 // head stays in place and only the body scrolls. The body cuts hard at its top edge (003492).
 
@@ -24,4 +26,29 @@
   min-height: 0;
   overflow-y: auto;
   margin-top: var(--space-5);
+}
+
+// Above the width of a phone the path in the public header names the page, so the title
+// shows only to a screen reader (003493). A head without a lede and without buttons then
+// takes no room, and the body starts at the top.
+@include bp.not-phone {
+  .pub ::ng-deep .ph__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .pub__head--bare {
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  .pub__head--bare + .pub__body {
+    margin-top: 0;
+  }
 }
