@@ -54,7 +54,6 @@ import { ListDetailNav, dockInListDetailBar } from '../list-detail/list-detail-n
     '[class.ph--rail]': 'rail()',
     '[class.ph--pane]': 'pane()',
     '[class.ph--display]': 'display()',
-    '[class.ph--centre]': 'centre()',
   },
   templateUrl: './page-header.component.html',
   styleUrl: './page-header.component.scss',
@@ -120,10 +119,10 @@ export class PageHeaderComponent {
   readonly display = input(false);
 
   /**
-   * Centre the title on a phone. A public page names itself so there, as its header has no
-   * path (003493).
+   * Show the title only to a screen reader. A public page is named by the path of its header
+   * (003493).
    */
-  readonly centre = input(false);
+  readonly hiddenTitle = input(false);
 
   /** The id of the title element, for an `aria-labelledby` of the region it names. */
   readonly titleId = input<string | null>(null);

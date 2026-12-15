@@ -75,20 +75,10 @@ describe('PublicScreenComponent', () => {
     expect(view.container.querySelector('app-page-header')?.closest('.pub__body')).toBeNull();
   });
 
-  /** 003493: the path names the page above a phone, so the title is only for a screen reader there. */
-  it('keeps the title as a heading of level 1 and hides it above the phone width', async () => {
+  /** 003493: the path names the page, so the title is only for a screen reader on every width. */
+  it('keeps the title as a heading of level 1 only for a screen reader', async () => {
     await setup();
-    expect(screen.getByRole('heading', { level: 1, name: 'Öffentliche Protokolle' })).toBeTruthy();
-    const style = readFileSync(join(__dirname, 'public-screen.component.scss'), 'utf8');
-    expect(style).toMatch(/@include bp\.not-phone \{[\s\S]*\.ph__title \{[\s\S]*clip: rect\(0, 0, 0, 0\)/);
-  });
-
-  /** 003493: on a phone the title is large (the display size) and centred, as on the login page. */
-  it('shows the title large and centred on a phone', async () => {
-    await setup();
-    const head = document.querySelector('app-page-header')?.classList;
-    expect(head).toContain('ph--display');
-    expect(head).toContain('ph--centre');
+    expect(screen.getByRole('heading', { level: 1, name: 'Öffentliche Protokolle' })).toHaveClass('sr-only');
   });
 
   it('shows the title, the lede and the body', async () => {

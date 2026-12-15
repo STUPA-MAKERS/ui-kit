@@ -80,8 +80,8 @@ describe('FrameworkPublicHeaderComponent', () => {
       view.detectChanges();
       await view.fixture.whenStable();
       view.detectChanges();
-      expect(screen.getByRole('link', { name: 'Öffentliche Protokolle' })).toHaveTextContent('⋯');
-      expect(screen.getByRole('link', { name: 'Start' })).toHaveTextContent('⋯');
+      expect(screen.getByRole('link', { name: 'Öffentliche Protokolle' })).toContainHTML('pub__more');
+      expect(screen.getByRole('link', { name: 'Start' })).toContainHTML('pub__more');
       expect(screen.getByText('Studierendenparlament').closest('a')).toHaveAttribute('aria-current', 'page');
       window.dispatchEvent(new Event('resize'));
       TestBed.inject(PageFrame).crumbs.set([]);

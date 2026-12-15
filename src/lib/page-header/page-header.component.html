@@ -9,9 +9,9 @@
         <ng-content select="[back]" />
       }
       @if (titleTag() === 'p') {
-        <p class="ph__title" [class.sr-only]="docked()" [attr.id]="titleId()">{{ title() }}</p>
+        <p class="ph__title" [class.sr-only]="docked() || hiddenTitle()" [attr.id]="titleId()">{{ title() }}</p>
       } @else {
-        <h1 class="ph__title" [class.sr-only]="docked()" [attr.id]="titleId()">{{ title() }}</h1>
+        <h1 class="ph__title" [class.sr-only]="docked() || hiddenTitle()" [attr.id]="titleId()">{{ title() }}</h1>
       }
       @if (!docked()) {
         <ng-container *ngTemplateOutlet="facts" />
