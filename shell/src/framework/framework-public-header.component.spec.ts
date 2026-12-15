@@ -52,6 +52,7 @@ describe('FrameworkPublicHeaderComponent', () => {
       const signIn = screen.getByRole('button', { name: 'Anmelden' });
       expect(signIn.querySelector('app-icon')).not.toBeNull();
       expect(signIn).not.toHaveTextContent('Anmelden');
+      expect(signIn).toHaveClass('btn--icon');
     } finally {
       window.matchMedia = media;
     }

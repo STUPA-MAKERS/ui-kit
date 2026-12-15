@@ -64,6 +64,7 @@
           [routerLink]="route.commands"
           [queryParams]="route.query"
           [fragment]="route.fragment"
+          [iconOnly]="phone() && !!item.icon"
           [attr.aria-label]="phone() && item.icon ? item.label : null"
           >@if (item.icon) {
             <app-icon [name]="item.icon" />
@@ -76,6 +77,7 @@
         <app-button
           variant="outlined"
           [disabled]="item.disabled ?? false"
+          [iconOnly]="phone() && !!item.icon"
           [ariaLabel]="phone() && item.icon ? item.label : ''"
           (click)="action.emit(item.key)"
           >@if (item.icon) {
