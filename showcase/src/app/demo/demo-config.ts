@@ -111,7 +111,7 @@ const language = signal('de');
 
 /** The config of the demo app: every field and every port set. (spec 002260) */
 export function demoConfig(): FrameworkConfig {
-  const signIn: Action = { key: 'signIn', label: 'Anmelden' };
+  const signIn: Action = { key: 'signIn', label: 'Anmelden', icon: 'user' };
   return {
     brand: { name: 'Demo', home: '/demo/start', mark: MARK, wordmark: MARK },
     nav: signal(NAV),
