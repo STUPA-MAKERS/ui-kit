@@ -262,7 +262,7 @@
 
 // A desktop: one window high with a wide sheet (003494). The title and the stepper stand on the
 // left, the sheet takes the rest of the width. Only the body of the step scrolls; it cuts hard
-// 8px under the step title (003800), and the footer stays in place.
+// 20px under the step title, and the footer stays in place.
 :host(.wz--fill) {
   display: flex;
   flex: 1 1 0;
@@ -292,7 +292,7 @@
   // its round corners (spec 003800). Its sides line up with the buttons of the footer.
   flex: 1 1 0;
   min-height: 0;
-  margin: var(--space-2) 24px 0;
+  margin: 20px 24px 0;
   padding: 0;
   border-radius: var(--radius-field);
   overflow-y: auto;
