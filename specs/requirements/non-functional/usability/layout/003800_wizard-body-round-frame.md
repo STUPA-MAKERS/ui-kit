@@ -17,7 +17,8 @@ On a desktop, the body of a step of the wizard screen (spec 003494) must scroll 
 The frame must be exactly as wide as the content, so that each row cuts fully round at the corners (as the body of a dialog, spec 003244).
 The focus ring of an option row stands inside the row, so that the edge of the frame does not cut it.
 The content must cut hard at the edge of the frame, also at its round corners (spec 000193), and never at a straight line across the whole sheet.
-The frame must start 20px under the step title, as before.
+The sides of the frame must line up with the buttons of the footer: 24px inside the sheet, on a wide and on a narrow window.
+The frame must start 8px under the step title (`--space-2`). This replaces the 20px of spec 003494.
 The frame must end directly at the footer, without a space between them; the padding of the footer (14px) is the only space above its buttons.
 Below the buttons of the footer the space must be as large as beside them (24px).
 The phone layout does not change.
