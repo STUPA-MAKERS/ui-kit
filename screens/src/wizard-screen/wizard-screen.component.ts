@@ -26,6 +26,7 @@ import {
   FieldRowComponent,
   IconComponent,
   ListDetailBarComponent,
+  ListDetailNav,
   ListDetailNavDirective,
   PageFrame,
   SectionComponent,
@@ -217,6 +218,8 @@ export class WizardScreenComponent {
   protected readonly phone = computed(() => this.width() === 'phone');
   /** The own bar of a phone: the back arrow and the title. */
   protected readonly bar = computed(() => this.phone() && this.leave() !== null);
+  private readonly barNav = viewChild(ListDetailNavDirective, { read: ListDetailNav });
+  private readonly discardButton = viewChild.required<TemplateRef<unknown>>('discardButton');
 
   protected readonly confirmDiscard = signal(false);
   private latest: FormValue = {};
@@ -275,6 +278,18 @@ export class WizardScreenComponent {
   constructor() {
     this.followUrl();
     this.fillWindow();
+    this.discardInBar();
+  }
+
+  /** On a phone with the bar, "Entwurf verwerfen" is an action of the bar (003801). */
+  private discardInBar(): void {
+    effect((onCleanup) => {
+      const nav = this.barNav();
+      if (!nav || !this.discard()) return;
+      const client = { actions: this.discardButton() };
+      nav.register(client);
+      onCleanup(() => nav.unregister(client));
+    });
   }
 
   /** On a desktop the screen is one window high, and only the body of the step scrolls (003494). */
