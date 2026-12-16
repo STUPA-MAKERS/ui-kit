@@ -23,7 +23,7 @@ The step title, the titles and texts of the groups, the rows and the buttons of 
 In the choice step, the gap between the blocks (the groups, the types without a group and "Folgeantrag", spec 001185) must be 20px.
 The frame must end directly at the footer, without a space between them; the padding of the footer (14px) is the only space above its buttons.
 Below the buttons of the footer the space must be as large as beside them (24px).
-Apart from the gap between the blocks, the phone layout does not change.
+Apart from the gap between the blocks and the inset of the groups, the phone layout does not change.
 
 Reason: On "Antrag stellen", the rows of the Antragsarten were cut at a straight line above the footer (Frederik, 2026-12-16: "Innere Scroll-Area muss abgerundet schneiden!").
 A dialog has the same frame (spec 003244).
