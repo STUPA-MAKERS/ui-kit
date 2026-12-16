@@ -27,6 +27,8 @@ Reason: On "Antrag stellen", the rows of the Antragsarten were cut at a straight
 A dialog has the same frame (spec 003244).
 A frame 6px wider than the rows cut them only partly round (Frederik, 2026-12-16: "falsch gerundet. Nur partiell gerundet.").
 A space of 28px between the frame and the footer was too much (Frederik, 2026-12-16: "warum ist hier so viel Platz dazwischen?!"), and the space below the buttons was smaller than beside them (Frederik, 2026-12-16: "platz unterhalb von button größer, sodass seitlich und unten gleich").
+A frame 36px inside the sheet did not line up with the buttons at 24px (Frederik, 2026-12-16: "rechte kante misaligned mit button/zu schmal").
+A space of 20px under the step title was too much (Frederik, 2026-12-16: "zu viel platz hier").
 
 Test: Screenshots of the step "Antragsart wählen" with more Antragsarten than fit, scrolled to the middle.
 They show a wide and a narrow window, the light and the dark theme and the very high contrast mode.
