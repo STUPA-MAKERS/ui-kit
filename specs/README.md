@@ -57,7 +57,7 @@ specs/
 | [002281](requirements/functional/administration/files/002281_drop-zone.md) | A drop target accepts files by drag and drop | approved |
 | [003408](requirements/functional/administration/files/003408_viewer-print-button.md) | The file viewer has a print button | approved |
 | [000131](requirements/functional/applications/applications/000131_comments-button.md) | Comments open from a header button | approved |
-| [001185](requirements/functional/applications/applications/001185_apply-step-spacing.md) | The blocks of step 1 have one even spacing | approved |
+| [001185](requirements/functional/applications/applications/001185_apply-step-spacing.md) | The blocks of step 1 have one even spacing | draft |
 | [001703](requirements/functional/applications/applications/001703_bulk-result.md) | The bulk result shows success or error per element | approved |
 | [002282](requirements/functional/applications/applications/002282_choice-step-groups.md) | A choice step shows its options by group with the group text | approved |
 | [002283](requirements/functional/applications/applications/002283_visibility-switch-labels.md) | The visibility switch of a composer takes its labels from inputs | approved |
@@ -394,7 +394,7 @@ specs/
 | [002240](style/framework/screens/002240_list-detail-screen.md) | The list/detail screen has a fixed interface | approved |
 | [002241](style/framework/screens/002241_detail-screen.md) | The detail screen has a fixed interface | approved |
 | [002242](style/framework/screens/002242_form-screen.md) | The form screen has a fixed interface | approved |
-| [002243](style/framework/screens/002243_wizard-screen.md) | The wizard screen has a fixed interface | approved |
+| [002243](style/framework/screens/002243_wizard-screen.md) | The wizard screen has a fixed interface | draft |
 | [002244](style/framework/screens/002244_settings-screen.md) | The settings screen has a fixed interface | approved |
 | [002245](style/framework/screens/002245_public-screen.md) | The public screen has a fixed interface | approved |
 | [002246](style/framework/screens/002246_status-screen.md) | The status screen has a fixed interface | approved |
