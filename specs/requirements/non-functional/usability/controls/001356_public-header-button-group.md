@@ -2,9 +2,9 @@
 id: "001356"
 title: The buttons of the public header are one button group
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-15
+updated: 2026-12-16
 implementation: null
 scope:
   - src/lib
