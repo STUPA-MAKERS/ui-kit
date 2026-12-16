@@ -281,11 +281,22 @@
   overflow: hidden;
 }
 :host(.wz--fill) .wz__body {
+  // The body scrolls in a round frame, and the content cuts at its round corners (spec 003800).
+  // The frame reaches 6px further out at the sides and the bottom and pads it back, so the
+  // scroll edge does not cut a focus ring.
+  --ring-room: 6px;
   flex: 1 1 0;
   min-height: 0;
+  margin: 20px calc(36px - var(--ring-room)) calc(28px - var(--ring-room));
+  padding: 0 var(--ring-room) var(--ring-room);
+  border-radius: var(--radius-field);
   overflow-y: auto;
-  margin-top: 20px;
-  padding-top: 0;
+  overscroll-behavior: contain;
+}
+@include bp.narrow {
+  :host(.wz--fill) .wz__body {
+    margin-inline: calc(var(--space-5) - var(--ring-room));
+  }
 }
 :host(.wz--fill) .wz__nav {
   position: static;
