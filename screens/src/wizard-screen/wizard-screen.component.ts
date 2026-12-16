@@ -101,7 +101,7 @@ export interface WizardLeave {
   readonly label: string;
 }
 
-/** A block of the page below the fields of one step (Folgeantrag, Kontakt, ALTCHA). */
+/** A block of the page below the fields of one step (Kontakt, ALTCHA). */
 // eslint-disable-next-line @angular-eslint/directive-selector -- fixed slot name (002217)
 @Directive({ selector: 'ng-template[screenWizardStep]', standalone: true })
 export class ScreenWizardStepDirective {
