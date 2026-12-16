@@ -2,7 +2,7 @@
 id: "003801"
 title: On a phone the wizard discards its draft from the bar
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-16
 implementation:
