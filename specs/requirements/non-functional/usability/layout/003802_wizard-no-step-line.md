@@ -2,7 +2,7 @@
 id: "003802"
 title: Beside the stepper the wizard shows no step line
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-16
 implementation:
