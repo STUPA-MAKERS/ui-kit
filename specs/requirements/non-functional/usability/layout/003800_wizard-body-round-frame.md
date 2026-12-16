@@ -2,7 +2,7 @@
 id: "003800"
 title: The body of the wizard scrolls in a round frame
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
 updated: 2026-12-16
 implementation:
@@ -18,17 +18,18 @@ The frame must be exactly as wide as the content, so that each row cuts fully ro
 The focus ring of an option row stands inside the row, so that the edge of the frame does not cut it.
 The content must cut hard at the edge of the frame, also at its round corners (spec 000193), and never at a straight line across the whole sheet.
 The sides of the frame must line up with the buttons of the footer: 24px inside the sheet, on a wide and on a narrow window.
-The frame must start 8px under the step title (`--space-2`). This replaces the 20px of spec 003494.
+The frame must start 20px under the step title, as before.
+In the choice step, the gap between the blocks (the groups, the types without a group and "Folgeantrag", spec 001185) must be 20px.
 The frame must end directly at the footer, without a space between them; the padding of the footer (14px) is the only space above its buttons.
 Below the buttons of the footer the space must be as large as beside them (24px).
-The phone layout does not change.
+Apart from the gap between the blocks, the phone layout does not change.
 
 Reason: On "Antrag stellen", the rows of the Antragsarten were cut at a straight line above the footer (Frederik, 2026-12-16: "Innere Scroll-Area muss abgerundet schneiden!").
 A dialog has the same frame (spec 003244).
 A frame 6px wider than the rows cut them only partly round (Frederik, 2026-12-16: "falsch gerundet. Nur partiell gerundet.").
 A space of 28px between the frame and the footer was too much (Frederik, 2026-12-16: "warum ist hier so viel Platz dazwischen?!"), and the space below the buttons was smaller than beside them (Frederik, 2026-12-16: "platz unterhalb von button größer, sodass seitlich und unten gleich").
 A frame 36px inside the sheet did not line up with the buttons at 24px (Frederik, 2026-12-16: "rechte kante misaligned mit button/zu schmal").
-A space of 20px under the step title was too much (Frederik, 2026-12-16: "zu viel platz hier").
+The space that was too much in the scroll area was the gap of 32px between the groups (Frederik, 2026-12-16: "der überschüssige Platz ist innerhalb des scroll containers", picked 20px).
 
 Test: Screenshots of the step "Antragsart wählen" with more Antragsarten than fit, scrolled to the middle.
 They show a wide and a narrow window, the light and the dark theme and the very high contrast mode.
