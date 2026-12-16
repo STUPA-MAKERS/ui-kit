@@ -221,6 +221,21 @@ describe('WizardScreenComponent', () => {
     }
   });
 
+  // (spec 003801)
+  it('puts "Entwurf verwerfen" into the bar on a phone, not below the sheet', async () => {
+    const restore = matchOnly(MEDIA.phone);
+    try {
+      await setup({ width: 360 });
+      const bar = document.querySelector('app-list-detail-bar')!;
+      expect(bar.textContent).not.toContain('Entwurf verwerfen');
+      await userEvent.click(screen.getByRole('radio', { name: 'Förderantrag' }));
+      expect(bar.textContent).toContain('Entwurf verwerfen');
+      expect(document.querySelector('.wz__discardPhone')).toBeNull();
+    } finally {
+      restore();
+    }
+  });
+
   // (spec 003494)
   it('fills the window on a desktop, with a scrolling body and a fixed footer', async () => {
     const { view } = await setup();

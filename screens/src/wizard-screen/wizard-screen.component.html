@@ -126,12 +126,16 @@
     </footer>
   </section>
 
-  @if (discard(); as d) {
+  @if (discard() && phone() && !bar()) {
     <app-button-group class="wz__discardPhone">
-      <app-button variant="danger" (click)="confirmDiscard.set(true)">{{ d.label }}</app-button>
+      <ng-container *ngTemplateOutlet="discardButton" />
     </app-button-group>
   }
 </div>
+
+<ng-template #discardButton>
+  <app-button variant="danger" (click)="confirmDiscard.set(true)">{{ discard()?.label }}</app-button>
+</ng-template>
 
 <ng-template #choiceRows let-options>
   <div class="wz__types rowgroup">
