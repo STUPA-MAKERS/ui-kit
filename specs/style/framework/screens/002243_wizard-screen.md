@@ -4,7 +4,7 @@ title: The wizard screen has a fixed interface
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-14
+updated: 2026-12-16
 implementation: null
 scope:
   - shell
@@ -56,7 +56,7 @@ interface WizardReview {
 }
 ```
 
-Slots: one per step, `<ng-template screenWizardStep="<step key>">`, shown under the content of that step. A page puts its own parts there (Folgeantrag, Kontakt, ALTCHA).
+Slots: one per step, `<ng-template screenWizardStep="<step key>">`, shown under the content of that step. A page puts its own parts there (Kontakt, ALTCHA).
 
 Outputs: `valueChange`, `stepChange`, `choice`, `submit`, `discard`, `leave`.
 
