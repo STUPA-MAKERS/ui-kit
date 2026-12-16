@@ -2,7 +2,7 @@
 id: "003800"
 title: The body of the wizard scrolls in a round frame
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-16
 implementation:
