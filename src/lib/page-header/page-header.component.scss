@@ -58,6 +58,13 @@
 :host ::ng-deep .ph__heading > [back]:empty {
   display: none;
 }
+// Every back button of a head is a circle as high as the group, not the wider pill of an icon
+// button (spec 002012), also when the app passes it as a link in a group.
+:host ::ng-deep .ph__heading > [back] .btn-grp.btn-grp.btn-grp .btn--icon {
+  width: var(--btn-grp-h);
+  min-width: 0;
+  border-radius: 50%;
+}
 
 .ph__meta {
   font-size: var(--fs-sm);
