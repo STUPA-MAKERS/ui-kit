@@ -1,5 +1,6 @@
 <section class="sts">
   <app-page-header [flush]="true" [title]="head().title">
+    <ng-container ngProjectAs="[back]"><ng-content select="[back]" /></ng-container>
     @if (dirty()) {
       <app-button actions variant="text" [disabled]="!!save()?.busy" (click)="discarded.emit()">{{
         intl.translate('settings.discard')

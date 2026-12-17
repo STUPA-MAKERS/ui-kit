@@ -124,12 +124,32 @@ class SlotHost {
   readonly state = signal<SettingsState>({ state: 'loading' });
 }
 
+/** A sub-page of a list: a back button in the head (spec 002216). */
+@Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: true,
+  imports: [SettingsScreenComponent],
+  template: `
+    <app-settings-screen [head]="{ title: 'Team' }" [groups]="[]">
+      <button back type="button">Zurück</button>
+    </app-settings-screen>
+  `,
+})
+class BackHost {}
+
 async function setup(inputs: Partial<{ width: number }> = {}) {
   const view = await render(Host, { inputs, providers: [provideRouter([])] });
   return { view, host: view.fixture.componentInstance };
 }
 
 describe('SettingsScreenComponent', () => {
+  it('shows a projected back button in the head, before the title', async () => {
+    await render(BackHost, { providers: [provideRouter([])] });
+    const back = screen.getByRole('button', { name: 'Zurück' });
+    const title = screen.getByRole('heading', { level: 1, name: 'Team' });
+    expect(back.closest('app-page-header')).toBe(title.closest('app-page-header'));
+  });
+
   it('shows the title, one section per labelled group and the slot of a group', async () => {
     await setup();
     expect(screen.getByRole('heading', { level: 1, name: 'Einstellungen' })).toBeTruthy();
