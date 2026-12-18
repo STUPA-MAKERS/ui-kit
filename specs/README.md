@@ -84,6 +84,11 @@ specs/
 | [000744](requirements/functional/meetings/calendar/000744_week-span-blocks.md) | A timed entry over several days is a block on each of its days in the week view | approved |
 | [000746](requirements/functional/meetings/calendar/000746_week-whole-day.md) | The week view shows the whole day from 00:00 to 24:00 | approved |
 | [001771](requirements/functional/meetings/calendar/001771_termin-button-in-tools-row.md) | The desktop Kalender has no visible title and its buttons end the tools row | approved |
+| [003650](requirements/functional/meetings/calendar/003650_month-day-summary.md) | A day of the month grid can show a summary | draft |
+| [003651](requirements/functional/meetings/calendar/003651_entry-look.md) | An entry can carry its own look | draft |
+| [003652](requirements/functional/meetings/calendar/003652_month-compact.md) | The month grid has a compact form for the phone | draft |
+| [003653](requirements/functional/meetings/calendar/003653_week-column-foot.md) | The week view can show a summary below each day | draft |
+| [003655](requirements/functional/meetings/calendar/003655_rows-view-phone.md) | The calendar rows view is a list on the phone | draft |
 | [000100](requirements/functional/meetings/meetings/000100_agenda-subtitle.md) | An agenda row has a subtitle only for an Antrag | approved |
 | [000101](requirements/functional/meetings/meetings/000101_application-top-row.md) | A TOP with an Antrag shows the Antrag as its first row | approved |
 | [000607](requirements/functional/meetings/meetings/000607_agenda-row-no-drag-handle.md) | An agenda row shows no drag handle | approved |
@@ -402,7 +407,7 @@ specs/
 | [002245](style/framework/screens/002245_public-screen.md) | The public screen has a fixed interface | approved |
 | [002246](style/framework/screens/002246_status-screen.md) | The status screen has a fixed interface | approved |
 | [002247](style/framework/screens/002247_board-screen.md) | The board screen has a fixed interface | approved |
-| [002248](style/framework/screens/002248_calendar-screen.md) | The calendar screen has a fixed interface | approved |
+| [002248](style/framework/screens/002248_calendar-screen.md) | The calendar screen has a fixed interface | draft |
 | [002249](style/framework/screens/002249_graph-screen.md) | The graph screen has a fixed interface | approved |
 | [002250](style/framework/screens/002250_editor-screen.md) | The editor screen has a fixed interface | approved |
 | [002257](style/framework/screens/002257_records-screen.md) | The records screen has a fixed interface | approved |
@@ -453,6 +458,7 @@ specs/
 | [003295](style/framework/views/003295_editable-card-moves.md) | A card that the board marks as editable moves on a read-only board | approved |
 | [003323](style/framework/views/003323_form-editor-settings-lists.md) | The settings and lists of the form editor are row groups | approved |
 | [003455](style/framework/views/003455_form-editor-audience.md) | The tab Formular of the form editor sets the audience | approved |
+| [003654](style/framework/views/003654_calendar-rows-view.md) | The calendar rows view shows rows of days with bars | draft |
 | [000074](style/frontend/angular/000074_production-build.md) | Run the production build after style changes | approved |
 | [000075](style/frontend/angular/000075_narrow-with-as.md) | A template narrows a signal with as | approved |
 | [000076](style/frontend/angular/000076_tailwind-borders.md) | A Tailwind border has a style | approved |
