@@ -7,8 +7,15 @@
             <span class="crv__part" [class]="part"></span>
           }
         </span>
-        @if (r.row.state; as state) {
-          <app-status-text trail [kind]="state.tone">{{ state.text }}</app-status-text>
+        @if (r.row.marks?.length || r.row.state) {
+          <span trail class="crv__trail">
+            @for (m of r.row.marks ?? []; track $index) {
+              <span class="crv__mark" role="img" [attr.aria-label]="m.label"><app-icon [name]="m.icon" [size]="16" /></span>
+            }
+            @if (r.row.state; as state) {
+              <app-status-text [kind]="state.tone">{{ state.text }}</app-status-text>
+            }
+          </span>
         }
       </app-list-item>
     }
@@ -75,7 +82,7 @@
                   [attr.tabindex]="active()?.row === r.row.key && day.iso === active()?.day ? 0 : -1"
                   [attr.aria-label]="dayLabel(r.row, day)"
                   [attr.aria-current]="day.isToday ? 'date' : null"
-                  (click)="pick(r.row, day.iso)"
+                  (click)="press(r.row, day.iso)"
                 ></button>
               </div>
             } @else {
@@ -96,6 +103,9 @@
             </span>
           }
           <div class="crv__end" role="gridcell">
+            @for (m of r.row.marks ?? []; track $index) {
+              <span class="crv__mark" role="img" [attr.aria-label]="m.label" [attr.title]="m.label"><app-icon [name]="m.icon" [size]="16" /></span>
+            }
             @if (r.row.state; as state) {
               <app-status-text [kind]="state.tone">{{ state.text }}</app-status-text>
             }

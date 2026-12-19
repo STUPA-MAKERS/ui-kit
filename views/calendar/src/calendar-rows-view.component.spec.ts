@@ -20,6 +20,7 @@ async function setup(
   const selectDay = jest.fn();
   const openRow = jest.fn();
   const rowAction = jest.fn();
+  const openDay = jest.fn();
   const view = await render(CalendarRowsViewComponent, {
     inputs: {
       columns: opts.columns ?? YEAR_COLUMNS,
@@ -28,9 +29,9 @@ async function setup(
       label: 'Jahr 2026',
       legend: CAL_LEGEND,
     },
-    on: { selectDay, openRow, rowAction },
+    on: { selectDay, openRow, rowAction, openDay },
   });
-  return { view, selectDay, openRow, rowAction };
+  return { view, selectDay, openRow, rowAction, openDay };
 }
 
 const rowOf = (title: string) => screen.getByRole('rowheader', { name: new RegExp(title) }).closest('[role=row]') as HTMLElement;
@@ -67,6 +68,24 @@ describe('CalendarRowsViewComponent', () => {
     expect(selectDay).toHaveBeenCalledWith({ row: YEAR_ROWS[2], day: '2026-03-17' });
     await userEvent.click(within(rowOf('März')).getByRole('button', { name: 'März' }));
     expect(openRow).toHaveBeenCalledWith(YEAR_ROWS[2]);
+  });
+
+  it('emits openDay for a press on a day and not for a move with a key', async () => {
+    const { selectDay, openDay } = await setup({ selectedDay: '2026-03-17' });
+    await userEvent.click(screen.getByRole('button', { name: /^März, .*17\. März 2026/ }));
+    expect(openDay).toHaveBeenCalledWith({ row: YEAR_ROWS[2], day: '2026-03-17' });
+    await userEvent.keyboard('{ArrowRight}');
+    expect(selectDay).toHaveBeenLastCalledWith({ row: YEAR_ROWS[2], day: '2026-03-18' });
+    expect(openDay).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the marks of a row before its state, each with its name', async () => {
+    const rows = [{ ...YEAR_ROWS[0], marks: [{ icon: 'alert' as const, label: 'Niemand kann entscheiden' }] }, ...YEAR_ROWS.slice(1)];
+    await setup({ rows });
+    const end = rowOf('Januar').querySelector('.crv__end') as HTMLElement;
+    const mark = within(end).getByRole('img', { name: 'Niemand kann entscheiden' });
+    expect(mark.nextElementSibling).toHaveTextContent('Abgezeichnet');
+    expect(within(rowOf('Februar')).queryByRole('img')).toBeNull();
   });
 
   it('names a day with its row, its date and its entries', async () => {
@@ -156,6 +175,15 @@ describe('CalendarRowsViewPhone', () => {
     expect(items[11].querySelector('.crv__part.cal-look--pending')).not.toBeNull();
     expect(view.container.querySelector('app-calendar-legend')).not.toBeNull();
     expect(await runAxe(view.container)).toHaveNoViolations();
+  });
+
+  it('shows the marks of a row before its state in the list form', async () => {
+    const rows = [{ ...YEAR_ROWS[0], marks: [{ icon: 'alert' as const, label: 'Niemand kann entscheiden' }] }, { ...YEAR_ROWS[1], state: undefined }];
+    await setup({ phone: true, rows });
+    const [january, february] = within(screen.getByRole('list', { name: 'Jahr 2026' })).getAllByRole('listitem');
+    expect(within(january).getByRole('img', { name: 'Niemand kann entscheiden' })).toBeInTheDocument();
+    expect(january).toHaveTextContent('Abgezeichnet');
+    expect(february.querySelector('.crv__trail')).toBeNull();
   });
 
   it('emits openRow on a press and shows no action', async () => {

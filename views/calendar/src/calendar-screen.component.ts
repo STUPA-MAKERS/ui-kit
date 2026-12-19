@@ -77,7 +77,8 @@ import { LIST_CHUNK, type DayRange, dayList, daysBetween, entryTime, iconOf, kin
 export interface CalendarLevel {
   readonly key: string;
   readonly label: string;
-  readonly grid: 'week' | 'month' | 'rows';
+  /** `none`: the level has no grid, and the block below takes its place. */
+  readonly grid: 'week' | 'month' | 'rows' | 'none';
   /** The step of the stepper and the span of the title. */
   readonly step: 'week' | 'month' | 'year';
 }
@@ -237,6 +238,8 @@ export class CalendarScreenComponent implements OnDestroy {
   readonly query = output<ListQuery>();
   readonly scopeChange = output<string>();
   readonly rowOpen = output<CalendarRow>();
+  /** A press on a day of a row of the rows view, with its row. */
+  readonly rowDay = output<{ readonly row: CalendarRow; readonly day: string }>();
   readonly rowAction = output<{ readonly row: CalendarRow; readonly key: string }>();
   readonly acted = output<CalendarScreenAction>({ alias: 'action' });
 

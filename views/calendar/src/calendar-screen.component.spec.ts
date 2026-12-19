@@ -136,7 +136,7 @@ const SCOPE: CalendarScope = {
   template: `
     <app-calendar-screen
       [head]="{ title: 'Arbeitszeit' }"
-      [levels]="levels"
+      [levels]="levels()"
       [view]="view()"
       [day]="day()"
       [entries]="entries"
@@ -153,6 +153,7 @@ const SCOPE: CalendarScope = {
       (scopeChange)="scoped.push($event)"
       (rowOpen)="rowsOpened.push($event.key)"
       (rowAction)="rowActions.push($event.row.key + ':' + $event.key)"
+      (rowDay)="rowDays.push($event.row.key + ':' + $event.day)"
       (action)="acted.push($event.key)"
     >
       <ng-template screenPanel><p>Buchungen des Tages</p></ng-template>
@@ -161,7 +162,8 @@ const SCOPE: CalendarScope = {
   `,
 })
 class SumsHost {
-  readonly levels = THREE;
+  readonly levels = signal(THREE);
+  readonly rowDays: string[] = [];
   readonly view = signal('month');
   readonly day = signal('2026-12-18');
   readonly entries = ready([...CAL_SPANS, ...CAL_BLOCKS]);
@@ -570,6 +572,33 @@ describe('CalendarScreenComponent with three levels, a scope and the slots', () 
     expect(screen.getAllByRole('columnheader')).toHaveLength(PERSON_COLUMNS.length);
     await userEvent.click(screen.getAllByRole('button', { name: 'Entscheiden' })[1]);
     expect(host.rowActions).toEqual(['p2:decide']);
+  });
+
+  it('emits the press on a day of a row with its row, and a move with a key only as the day', async () => {
+    const { view, host } = await setup(SumsHost, 'wide');
+    host.rows.set(PERSON_ROWS);
+    host.columns.set(PERSON_COLUMNS);
+    host.view.set('year');
+    view.fixture.detectChanges();
+    await userEvent.click(screen.getByRole('button', { name: /^Mira Vogel, \S+ 9\. Dezember 2026/ }));
+    expect(host.rowDays).toEqual(['p2:2026-12-09']);
+    expect(host.day()).toBe('2026-12-09');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(host.day()).toBe('2026-12-10');
+    expect(host.rowDays).toHaveLength(1);
+  });
+
+  it('shows no grid for a level without one, only the block below and the panel', async () => {
+    const { view, host } = await setup(SumsHost, 'wide');
+    host.levels.set([...TWO, { key: 'year', label: 'Jahr', grid: 'none', step: 'year' }]);
+    host.view.set('year');
+    view.fixture.detectChanges();
+    expect(screen.queryByRole('grid')).toBeNull();
+    expect(view.container.querySelector('.cs__grid')).toBeNull();
+    expect(screen.getByText('Summe des Monats')).toBeInTheDocument();
+    expect(within(panel()).getByText('Buchungen des Tages')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: '2026' })).toBeInTheDocument();
+    expect(host.ranges.at(-1)).toEqual({ from: '2026-01-01', to: '2026-12-31' });
   });
 
   it('shows the compact month grid, the level control over the width, the panel and the first action as a FAB on a phone', async () => {

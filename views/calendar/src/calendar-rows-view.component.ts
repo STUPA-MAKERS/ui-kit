@@ -14,6 +14,8 @@ import {
   type Action,
   AvatarComponent,
   ButtonComponent,
+  IconComponent,
+  type IconName,
   ListItemComponent,
   MEDIA,
   type PersonRef,
@@ -55,6 +57,8 @@ export interface CalendarRow {
   readonly days: readonly RowDay[];
   readonly entries: readonly CalendarEntry[];
   readonly state?: { readonly text: string; readonly tone: CalendarTone };
+  /** Icons before the state, each with its name for a screen reader: data, never a hint. */
+  readonly marks?: readonly { readonly icon: IconName; readonly label: string }[];
   /** One button at the end of the row. */
   readonly action?: Action;
 }
@@ -91,7 +95,7 @@ const clamp = (value: number, max: number): number => Math.min(Math.max(value, 0
  * twelve months and the grid of persons over the days of a month are this one view with
  * different rows.
  *
- * A press on a day picks it. The arrow keys move the picked day in the row and between the
+ * A press on a day picks it and emits `openDay`. The arrow keys move the picked day in the row and between the
  * rows, Home and End go to the first and the last day of the row. The title column and the
  * column of state and action stay in view when the days scroll sideways.
  *
@@ -104,7 +108,7 @@ const clamp = (value: number, max: number): number => Math.min(Math.max(value, 0
   selector: 'app-calendar-rows-view',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AvatarComponent, ButtonComponent, CalendarLegendComponent, ListItemComponent, StatusTextComponent],
+  imports: [AvatarComponent, ButtonComponent, CalendarLegendComponent, IconComponent, ListItemComponent, StatusTextComponent],
   templateUrl: './calendar-rows-view.component.html',
   styleUrl: './calendar-rows-view.component.scss',
 })
@@ -127,6 +131,8 @@ export class CalendarRowsViewComponent {
   readonly loading = input(false);
 
   readonly selectDay = output<{ readonly row: CalendarRow; readonly day: string }>();
+  /** A press on a day, not a move with a key: an app opens the day from it. */
+  readonly openDay = output<{ readonly row: CalendarRow; readonly day: string }>();
   readonly openRow = output<CalendarRow>();
   readonly rowAction = output<{ readonly row: CalendarRow; readonly key: string }>();
 
@@ -193,6 +199,11 @@ export class CalendarRowsViewComponent {
   protected pick(row: CalendarRow, day: string): void {
     this.pickedRow.set(row.key);
     this.selectDay.emit({ row, day });
+  }
+
+  protected press(row: CalendarRow, day: string): void {
+    this.pick(row, day);
+    this.openDay.emit({ row, day });
   }
 
   protected onKey(event: KeyboardEvent): void {

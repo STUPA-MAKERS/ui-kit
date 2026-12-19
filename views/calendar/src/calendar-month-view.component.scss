@@ -234,16 +234,17 @@
   font-size: 0.75rem;
   line-height: 1.125rem;
 }
+// The name of a day is never cut: it wraps.
 .cal__note {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+// A long value gets smaller with the cell in place of an ellipsis.
+.cal__sum {
+  container-type: inline-size;
 }
 .cal__value {
-  overflow: hidden;
-  font-size: 1.1875rem;
+  font-size: min(1.1875rem, 15cqi);
   line-height: 1.625rem;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .cal__meter {
@@ -311,9 +312,20 @@
     padding: 0;
     border-radius: 0;
   }
+  // A strip is 4px high: the fill of a container would not show on a dark surface.
+  .cal__bar.cal-look--accent {
+    background: var(--color-accent);
+  }
+  .cal__bar.cal-look--warn {
+    background: var(--color-warning);
+  }
+  .cal__bar.cal-look--neutral {
+    background: var(--color-text-muted);
+  }
   .cal__bar.cal-look--pending {
     border-width: 0;
     border-block-start: 2px dashed currentColor;
+    background: transparent;
   }
 }
 

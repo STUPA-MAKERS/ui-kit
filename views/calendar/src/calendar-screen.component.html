@@ -243,10 +243,12 @@
             [label]="title()"
             [loading]="loading()"
             (selectDay)="selectDay($event.day)"
+            (openDay)="rowDay.emit($event)"
             (openRow)="rowOpen.emit($event)"
             (rowAction)="rowAction.emit($event)"
           />
         }
+        @case ('none') {}
         @default {
           <app-calendar-month-view
             class="cs__grid"
