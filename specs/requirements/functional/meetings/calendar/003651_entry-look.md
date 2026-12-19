@@ -5,7 +5,17 @@ kind: functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-19
-implementation: null
+tests:
+  - "views/calendar/src/calendar-month-view.component.spec.ts:CalendarMonthViewComponent"
+  - "views/calendar/src/calendar.util.spec.ts:CalendarEntryLook"
+implementation:
+  - views/calendar/src/calendar.types.ts
+  - views/calendar/src/calendar.util.ts
+  - views/calendar/src/_look.scss
+  - views/calendar/src/calendar-month-view.component.ts
+  - views/calendar/src/calendar-week-view.component.ts
+  - views/calendar/src/calendar-day-list-view.component.ts
+  - views/calendar/src/calendar-rows-view.component.ts
 scope:
   - views/calendar
 ---

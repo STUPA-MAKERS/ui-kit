@@ -5,7 +5,9 @@ kind: style
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-19
-implementation: null
+implementation:
+  - views/calendar/src/calendar-rows-view.component.ts
+  - views/calendar/src/calendar-legend.component.ts
 scope:
   - views/calendar
 ---

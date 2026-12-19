@@ -5,6 +5,7 @@
  * it data and slots only (S/framework/architecture/002200).
  */
 export * from './width';
+export * from './error-toast';
 export * from './list-detail-screen/list-detail-screen.component';
 export * from './detail-screen/detail-screen.component';
 export * from './form/form.component';

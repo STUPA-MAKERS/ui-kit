@@ -1,4 +1,6 @@
 import type { UiKitTextKey } from '@stupa-makers/ui-kit';
+import { formatISO } from 'date-fns/formatISO';
+import { isValid } from 'date-fns/isValid';
 
 /*
  * The date texts of the calendar views: copies of the helpers of STUPA-Workflow
@@ -14,19 +16,17 @@ export type DateValue = string | number | Date | null | undefined;
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MONTH = /^(\d{4})-(\d{2})$/;
 
-const pad = (n: number): string => String(n).padStart(2, '0');
-
 /** The local calendar day of a moment as `YYYY-MM-DD`. */
 export function isoDay(at: Date): string {
-  return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`;
+  return formatISO(at, { representation: 'date' });
 }
 
 /** A date value as a `Date`, or null; a plain day and a month are local noon. */
 export function parseDay(value: DateValue): Date | null {
   if (value === null || value === undefined || value === '') return null;
-  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+  if (value instanceof Date) return isValid(value) ? value : null;
   const date = parseDate(value);
-  return Number.isNaN(date.getTime()) ? null : date;
+  return isValid(date) ? date : null;
 }
 
 function parseDate(value: string | number): Date {
@@ -75,6 +75,13 @@ export function weekdayDate(value: DateValue, locale: string): string {
   const d = parseDay(value);
   if (!d) return '';
   return `${weekdayName(d, locale)}, ${dayMonthYear(d, locale)}`;
+}
+
+/** "Oktober 2026". */
+export function monthYear(value: DateValue, locale: string): string {
+  const d = parseDay(value);
+  if (!d) return '';
+  return dateFormat(locale, { month: 'long', year: 'numeric' }).format(d);
 }
 
 /** "14. Oktober 2026". */

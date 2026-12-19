@@ -42,6 +42,7 @@
     "@tiptap/extensions": "^3.0.0",
     "@tiptap/pm": "^3.0.0",
     "@tiptap/starter-kit": "^3.0.0",
+    "date-fns": "^4.1.0",
     "katex": "^0.16.4 || ^0.17.0 || ^0.18.0",
     "rxjs": "^7.8.0",
     "tiptap-markdown": "^0.9.0"
@@ -69,6 +70,9 @@
       "optional": true
     },
     "@tiptap/extension-image": {
+      "optional": true
+    },
+    "date-fns": {
       "optional": true
     },
     "katex": {
@@ -111,6 +115,7 @@
     "@types/jest": "^30.0.0",
     "@types/jest-axe": "^3.5.9",
     "@types/node": "^22.10.0",
+    "date-fns": "^4.4.0",
     "eslint": "^9.16.0",
     "eslint-plugin-functional": "^10.0.1",
     "jest": "^30.5.2",

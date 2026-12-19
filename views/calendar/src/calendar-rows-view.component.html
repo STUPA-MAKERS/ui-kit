@@ -1,0 +1,121 @@
+@if (phone()) {
+  <div class="rowgroup crv__list" role="list" [attr.aria-label]="label()" [attr.aria-busy]="loading() ? 'true' : null">
+    @for (r of shown(); track r.row.key) {
+      <app-list-item class="crv__item" role="listitem" [title]="r.row.title" (activate)="openRow.emit(r.row)">
+        <span sub class="crv__strip" aria-hidden="true">
+          @for (part of r.parts; track $index) {
+            <span class="crv__part" [class]="part"></span>
+          }
+        </span>
+        @if (r.row.state; as state) {
+          <app-status-text trail [kind]="state.tone">{{ state.text }}</app-status-text>
+        }
+      </app-list-item>
+    }
+  </div>
+} @else {
+  <div class="crv__scroll">
+    <div
+      class="crv"
+      role="grid"
+      tabindex="-1"
+      [attr.aria-label]="label()"
+      [attr.aria-busy]="loading() ? 'true' : null"
+      [style.--crv-cols]="columns().length"
+      (keydown)="onKey($event)"
+    >
+      <div class="crv__row crv__row--head" role="row">
+        <span class="crv__title" role="gridcell"></span>
+        @for (col of columns(); track col.key; let i = $index) {
+          <span class="crv__col" role="columnheader" [class.crv__col--today]="todayColumns()[i]" [style.grid-column]="i + 2">
+            @if (col.sub) {
+              <span class="crv__colSub">{{ col.sub }}</span>
+            }
+            <span>{{ col.label }}</span>
+          </span>
+        }
+        <span class="crv__end" role="gridcell"></span>
+      </div>
+      @for (r of shown(); track r.row.key) {
+        <div class="crv__row" role="row" [class.crv__row--current]="r.row.current" [style.--crv-lanes]="r.lanes">
+          <div class="crv__title" role="rowheader">
+            @if (r.row.avatar; as person) {
+              <app-avatar [name]="person.name" [principalId]="person.principalId ?? null" size="sm" [decorative]="true" />
+            }
+            @if (r.row.opens) {
+              <button type="button" class="crv__name crv__name--opens" (click)="openRow.emit(r.row)">
+                <span class="crv__nameText">{{ r.row.title }}</span>
+                @if (r.row.sub) {
+                  <span class="crv__sub">{{ r.row.sub }}</span>
+                }
+              </button>
+            } @else {
+              <span class="crv__name">
+                <span class="crv__nameText">{{ r.row.title }}</span>
+                @if (r.row.sub) {
+                  <span class="crv__sub">{{ r.row.sub }}</span>
+                }
+              </span>
+            }
+          </div>
+          @for (day of r.cells; track $index; let i = $index) {
+            @if (day) {
+              <div
+                class="crv__cell"
+                role="gridcell"
+                [style.grid-column]="i + 2"
+                [attr.aria-selected]="active()?.row === r.row.key && day.iso === selectedDay()"
+              >
+                <button
+                  type="button"
+                  class="crv__day"
+                  [class.crv__day--off]="day.off"
+                  [class.crv__day--today]="day.isToday"
+                  [class.crv__day--sel]="active()?.row === r.row.key && day.iso === selectedDay()"
+                  [attr.tabindex]="active()?.row === r.row.key && day.iso === active()?.day ? 0 : -1"
+                  [attr.aria-label]="dayLabel(r.row, day)"
+                  [attr.aria-current]="day.isToday ? 'date' : null"
+                  (click)="pick(r.row, day.iso)"
+                ></button>
+              </div>
+            } @else {
+              <span class="crv__cell crv__cell--none" role="gridcell" [style.grid-column]="i + 2"></span>
+            }
+          }
+          @for (b of r.bars; track b.entry.kind + b.entry.id) {
+            <span
+              class="crv__bar"
+              aria-hidden="true"
+              [class]="barClass(b.entry)"
+              [class.crv__bar--openStart]="b.openStart"
+              [class.crv__bar--openEnd]="b.openEnd"
+              [style.grid-column]="b.from + 1 + ' / ' + (b.to + 1)"
+              [style.grid-row]="b.lane + 1"
+            >
+              <span class="crv__barTitle">{{ b.entry.title }}</span>
+            </span>
+          }
+          <div class="crv__end" role="gridcell">
+            @if (r.row.state; as state) {
+              <app-status-text [kind]="state.tone">{{ state.text }}</app-status-text>
+            }
+            @if (r.row.action; as a) {
+              <app-button
+                variant="text"
+                size="sm"
+                [disabled]="!!a.disabled"
+                [loading]="!!a.busy"
+                [title]="a.disabled ? (a.disabledReason ?? '') : ''"
+                (click)="rowAction.emit({ row: r.row, key: a.key })"
+                >{{ a.label }}</app-button
+              >
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}
+@if (legend().length) {
+  <app-calendar-legend [items]="legend()" />
+}

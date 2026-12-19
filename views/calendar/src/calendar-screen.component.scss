@@ -1,0 +1,287 @@
+@use '../../../src/styles/list-pane' as lp;
+@use '../../../src/styles/display' as d;
+
+// A copy of the frame of the Kalender page of STUPA-Workflow (002248).
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+:host(.cs--wide) {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+// The phone: one column of days (000726).
+.cs-list {
+  @include lp.single-column;
+  min-width: 0;
+}
+.cs-list__chips {
+  @include lp.chips;
+}
+.cs-list__scroll {
+  @include lp.scroll(--cs-list-fade);
+  padding-bottom: calc(56px + var(--space-6));
+}
+.cs-list__group,
+.cs-list__rows {
+  @include lp.stack;
+}
+.cs-list__more {
+  @include lp.more;
+}
+
+.cs__lead {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+}
+.cs__sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+
+// Above the phone width: the tools over both columns, then the grid and the panel. The title is
+// only for a screen reader; the actions stand at the end of the first tools row (001771).
+.cs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  min-width: 0;
+}
+:host(.cs--wide) .cs {
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+:host(.cs--wide) .cs__tools {
+  grid-column: 1 / -1;
+}
+// The search and its chips are only as wide as the grid column (001946): the tools span both
+// columns, so the panel and the gap come off.
+:host(.cs--wide) .cs__filters {
+  max-width: calc(100% - 380px - var(--space-5));
+}
+
+.cs__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+}
+.cs__nav {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: var(--space-1);
+}
+.cs__stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.cs__scope {
+  flex: none;
+  margin-inline-end: var(--space-3);
+}
+.cs__actions {
+  margin-inline-start: auto;
+}
+.cs__title {
+  min-width: 10.5rem;
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  white-space: nowrap;
+}
+.cs__view {
+  margin-inline-start: var(--space-2);
+}
+.cs__filters {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+// The chips stand in a row of their own below the search (001946), because the 44px pill and
+// the 32px chips clash on one line.
+.cs__chips {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.cs__chip {
+  flex: none;
+  max-width: 100%;
+}
+
+// The search with its hits below the field.
+.cs__searchBox {
+  position: relative;
+  outline: none;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.cs__search {
+  display: block;
+}
+.cs__pop {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 4px) 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 22rem;
+  padding: var(--space-2);
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  background: var(--color-pop);
+  box-shadow: var(--shadow-elevated);
+}
+.cs__hit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.cs__hit--active {
+  background: var(--color-surface-4);
+}
+@media (hover: hover) {
+  .cs__hit:hover {
+    background: var(--color-surface-4);
+  }
+}
+.cs__hit:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+.cs__hitText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cs__hitTitle {
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+.cs__hitSub {
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+.cs__none {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.cs__gridWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+// A grid with a block or a legend below it can be higher than the window: its column scrolls.
+:host(.cs--wide) .cs__gridWrap:has(> .cs__below, > app-calendar-legend, > .cs__grid--rows) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cs__grid {
+  min-width: 0;
+}
+:host(.cs--wide) .cs__grid:not(.cs__grid--rows) {
+  flex: 1 1 0;
+  min-height: 0;
+}
+:host(.cs--wide) .cs__gridWrap:has(> .cs__below, > app-calendar-legend) > .cs__grid {
+  flex: none;
+}
+:host(.cs--wide) .cs__gridWrap:has(> .cs__below, > app-calendar-legend) > app-calendar-week-view.cs__grid,
+:host(:not(.cs--wide)) app-calendar-week-view.cs__grid {
+  flex: none;
+  height: 36rem;
+}
+.cs__below {
+  min-width: 0;
+  margin-top: var(--space-4);
+}
+// The panel beside the grid, on a narrow screen below it. Without a slot it is the entries of
+// the picked day as one row group (001770); it has no surface and no frame of its own.
+:host(:not(.cs--wide)) .cs__panel {
+  margin-top: var(--space-3);
+}
+.cs__panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.cs__panelScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+// The phone with the grids (002248): the title of the page, the stepper over the whole width,
+// the level control over the whole width, the grid, the panel, and room for the FAB.
+.cs--phone {
+  .cs__nav {
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-1);
+  }
+  .cs__scope {
+    flex: 1 1 100%;
+    margin-inline-end: 0;
+  }
+  .cs__stepper {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .cs__title {
+    min-width: 0;
+  }
+  .cs__view {
+    flex: 1 1 100%;
+    margin-inline-start: 0;
+  }
+  .cs__panel {
+    padding-bottom: calc(56px + var(--space-6));
+  }
+}
+
+@include d.host-on(veryHigh) {
+  .cs__pop {
+    background: var(--vh-bg, #000);
+    box-shadow: inset 0 0 0 2px var(--vh-fg, #fff);
+  }
+  .cs__hit--active {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--vh-accent, #ff0);
+  }
+}

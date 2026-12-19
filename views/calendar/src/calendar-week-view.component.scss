@@ -1,4 +1,5 @@
 @use '../../../src/styles/display' as d;
+@use './look';
 
 :host {
   display: flex;
@@ -24,6 +25,7 @@
 }
 .cw__head,
 .cw__allday,
+.cw__foot,
 .cw__body {
   display: grid;
   grid-template-columns: var(--cw-cols);
@@ -235,6 +237,81 @@
 .cw__block--tight .cw__time {
   display: none;
 }
+.cw__chip,
+.cw__block {
+  @include look.tones;
+}
+.cw__block.cal-look--pending {
+  background: var(--color-surface-1) padding-box;
+}
+
+// The summaries of the days (003653): the marks in the head, the note in the row above the
+// hours, the second surface of a day that is off, and the foot row below the hours. The foot
+// is no part of the scroll area, so it stays in view while the hours scroll.
+.cw__marks {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--color-warning);
+}
+.cw__note {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cw__day--off,
+.cw__cell--off,
+.cw__sum--off {
+  background: var(--color-surface-2);
+}
+.cw__col--off {
+  background-color: var(--color-surface-2);
+}
+.cw__foot {
+  flex: none;
+  border-top: 1px solid var(--color-border);
+}
+.cw__sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-content: flex-start;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 6px 10px 8px;
+  border-inline-start: 1px solid var(--color-border);
+}
+.cw__val {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cw__val--delta {
+  margin-inline-start: auto;
+}
+.cw__val--value {
+  flex: 0 0 100%;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+.cw__val--delta.cw__val--accent {
+  color: var(--color-accent-text);
+}
+.cw__val--delta.cw__val--warn {
+  color: var(--color-warning);
+}
 @container (max-width: 130px) {
   .cw__end {
     display: none;
@@ -247,6 +324,10 @@
   .cw__block {
     box-shadow: inset 0 0 0 1px var(--color-border);
   }
+}
+.cw__chip,
+.cw__block {
+  @include look.tones-very-high;
 }
 :host-context([data-very-high-contrast='on']) {
   .cw__chip,

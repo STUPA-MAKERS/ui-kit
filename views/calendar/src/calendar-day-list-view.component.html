@@ -11,16 +11,20 @@
   @case ('list') {
     <div class="rowgroup cal__rows" role="list">
       @for (e of entries(); track e.kind + e.id) {
-        <app-list-item class="cal__dayRow" role="listitem" [title]="e.title" [wrap]="true" [subWrap]="true" (activate)="openEntry.emit(e)">
-          <span lead class="cal__lead cal__rowIcon"><app-icon [name]="icon(e.kind)" /></span>
+        <app-list-item class="cal__dayRow" role="listitem" [title]="e.title" [wrap]="true" [subWrap]="!plain()" (activate)="openEntry.emit(e)">
+          @if (icon(e); as name) {
+            <span lead class="cal__lead" [class.cal__rowIcon]="!plain()" [class]="look(e)"><app-icon [name]="name" /></span>
+          }
           <span sub class="cal__sub"><app-meta-line>
-            <app-status-text kind="neutral">{{ kindKey(e.kind) | uiKitT }}</app-status-text>
+            @if (kindText(e); as kind) {<app-status-text [kind]="tone(e)">{{ kind }}</app-status-text>}
             @if (time(e); as when) {<span class="mono">{{ when }}</span>}
             @if (e.source) {<span>{{ e.source }}</span>}
-            @if (e.place) {<span>{{ e.place }}</span>}
+            @if (!plain() && e.place) {<span>{{ e.place }}</span>}
             @if (e.myAnswer) {<app-status-text [kind]="answerKind(e.myAnswer)">{{ answerKey(e.myAnswer) | uiKitT }}</app-status-text>}
           </app-meta-line></span>
-          <app-calendar-chevron trail />
+          @if (!plain()) {
+            <app-calendar-chevron trail />
+          }
         </app-list-item>
       }
     </div>

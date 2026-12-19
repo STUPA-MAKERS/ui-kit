@@ -5,7 +5,8 @@ kind: style
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-19
-implementation: null
+implementation:
+  - views/calendar/src/calendar-screen.component.ts
 scope:
   - shell
   - src/lib

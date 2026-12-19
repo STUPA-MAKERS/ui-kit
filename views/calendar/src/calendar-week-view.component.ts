@@ -9,8 +9,8 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import type { CalendarEntry } from './calendar.types';
-import { registerUiKitTexts, UI_KIT_INTL } from '@stupa-makers/ui-kit';
+import type { CalendarEntry, DaySummary } from './calendar.types';
+import { type IconName, registerUiKitTexts, UI_KIT_INTL } from '@stupa-makers/ui-kit';
 import { UiKitTranslatePipe } from '@stupa-makers/ui-kit';
 import { longDate, shortTime, weekdayName } from './calendar-format';
 import { IconComponent } from '@stupa-makers/ui-kit';
@@ -20,8 +20,9 @@ import {
   DAY_HOURS,
   allDayOf,
   dayBlocks,
-  entryIcon,
+  iconOf,
   isSpan,
+  lookClass,
   openHour,
   spanText,
 } from './calendar.util';
@@ -35,6 +36,8 @@ interface WeekColumn {
   readonly label: string;
   readonly allDay: readonly CalendarEntry[];
   readonly blocks: readonly Block[];
+  /** The summary of the day, when the app gives one (003653). */
+  readonly summary: DaySummary | null;
 }
 
 /**
@@ -47,6 +50,11 @@ interface WeekColumn {
  * midnight and not at the last hour of a shorter axis (spec 000746). The view opens at
  * 08:00, or at the first entry of the week when that is earlier. A press on the head of
  * a day picks the day, a press on an entry opens it.
+ *
+ * With `summaries`, a foot row below the hours shows the value, the target and the delta of
+ * each day and stays in view while the hours scroll; the head of a day shows the icons of
+ * its marks, the row above the hours its note, and a day with `off` has the second surface
+ * (003653). An entry with a look has the tone and the dashed edge of the look (003651).
  */
 @Component({
   selector: 'app-calendar-week-view',
@@ -69,21 +77,30 @@ export class CalendarWeekViewComponent {
   readonly selectedDay = input.required<string>();
   /** The name of the grid for a screen reader. */
   readonly label = input.required<string>();
+  /** The summaries of the days: the foot row below the hours (003653). */
+  readonly summaries = input<readonly DaySummary[]>([]);
 
   readonly selectDay = output<string>();
   readonly openEntry = output<CalendarEntry>();
 
   private readonly scroll = viewChild.required<ElementRef<HTMLElement>>('scroll');
   readonly hours = Array.from({ length: DAY_HOURS }, (_, i) => i);
-  readonly columns = computed<readonly WeekColumn[]>(() =>
-    this.days().map((day) => ({
-      day,
-      weekday: weekdayName(day.iso, this.i18n.formatLocale()),
-      label: longDate(day.iso, this.i18n.formatLocale()),
-      allDay: allDayOf(this.entries(), day.iso),
-      blocks: dayBlocks(this.entries(), day.iso, 0, DAY_HOURS),
-    })),
-  );
+  protected readonly hasSummaries = computed(() => this.summaries().length > 0);
+  readonly columns = computed<readonly WeekColumn[]>(() => {
+    const byDay = new Map(this.summaries().map((s) => [s.day, s]));
+    return this.days().map((day) => {
+      const summary = byDay.get(day.iso) ?? null;
+      const date = longDate(day.iso, this.i18n.formatLocale());
+      return {
+        day,
+        weekday: weekdayName(day.iso, this.i18n.formatLocale()),
+        label: [date, ...(summary?.marks.map((m) => m.label) ?? [])].join(', '),
+        allDay: allDayOf(this.entries(), day.iso),
+        blocks: dayBlocks(this.entries(), day.iso, 0, DAY_HOURS),
+        summary,
+      };
+    });
+  });
 
   constructor() {
     afterNextRender(() => {
@@ -96,8 +113,12 @@ export class CalendarWeekViewComponent {
     });
   }
 
-  readonly icon = entryIcon;
+  readonly look = lookClass;
   readonly time = shortTime;
+
+  icon(e: CalendarEntry): IconName | null {
+    return iconOf(e);
+  }
 
   /**
    * "14:00 – 15:30 Jour fixe": the whole entry for the tooltip and a screen reader. An

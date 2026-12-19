@@ -5,7 +5,10 @@ kind: functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-19
-implementation: null
+tests:
+  - "views/calendar/src/calendar-rows-view.component.spec.ts:CalendarRowsViewPhone"
+implementation:
+  - views/calendar/src/calendar-rows-view.component.ts
 scope:
   - views/calendar
 ---

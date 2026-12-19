@@ -5,7 +5,10 @@ kind: functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-19
-implementation: null
+tests:
+  - "views/calendar/src/calendar-week-view.component.spec.ts:CalendarWeekViewComponent"
+implementation:
+  - views/calendar/src/calendar-week-view.component.ts
 scope:
   - views/calendar
 ---

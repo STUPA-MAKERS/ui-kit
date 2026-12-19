@@ -5,7 +5,13 @@ kind: functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-19
-implementation: null
+tests:
+  - "views/calendar/src/calendar-month-view.component.spec.ts:CalendarMonthViewComponent"
+  - "views/calendar/src/calendar.util.spec.ts:CalendarDaySummary"
+implementation:
+  - views/calendar/src/calendar-month-view.component.ts
+  - views/calendar/src/calendar.util.ts
+  - views/calendar/src/calendar.types.ts
 scope:
   - views/calendar
 ---

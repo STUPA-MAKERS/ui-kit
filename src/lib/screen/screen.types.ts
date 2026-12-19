@@ -158,6 +158,8 @@ export interface FilterDef {
   /** Also the URL parameter. */
   readonly key: string;
   readonly label: string;
+  /** An icon in front of the text of the chip, on a screen that shows chips with icons. */
+  readonly icon?: IconName;
   readonly kind: 'single' | 'multi' | 'date-range' | 'toggle';
   readonly options?: readonly FilterOption[];
   readonly value: string | readonly string[] | null;

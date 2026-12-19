@@ -7,11 +7,19 @@
         class="cw__day"
         [attr.aria-label]="col.label"
         [attr.aria-current]="col.day.isToday ? 'date' : null"
+        [class.cw__day--off]="col.summary?.off"
         [class.cw__day--sel]="col.day.iso === selectedDay()"
         [attr.aria-pressed]="col.day.iso === selectedDay()"
         (click)="selectDay.emit(col.day.iso)"
       >
         <span class="cap cw__wd">{{ col.weekday }}</span>
+        @if (col.summary?.marks?.length) {
+          <span class="cw__marks" aria-hidden="true">
+            @for (m of col.summary?.marks; track $index) {
+              <app-icon [name]="m.icon" [size]="16" />
+            }
+          </span>
+        }
         <span class="cw__num" [class.cw__num--today]="col.day.isToday">{{ col.day.day }}</span>
       </button>
     }
@@ -19,10 +27,13 @@
   <div class="cw__allday">
     <span class="cw__hour">{{ 'calendar.allDay' | uiKitT }}</span>
     @for (col of columns(); track col.day.iso) {
-      <div class="cw__cell">
+      <div class="cw__cell" [class.cw__cell--off]="col.summary?.off">
+        @if (col.summary?.note; as note) {
+          <span class="cw__note">{{ note }}</span>
+        }
         @for (e of col.allDay; track e.kind + e.id) {
-          <button type="button" class="cw__chip" [attr.title]="e.title" (click)="openEntry.emit(e)">
-            <app-icon [name]="icon(e.kind)" [size]="12" /><span class="cw__chipTitle">{{ e.title }}</span>
+          <button type="button" class="cw__chip" [class]="look(e)" [attr.title]="e.title" (click)="openEntry.emit(e)">
+            @if (icon(e); as name) {<app-icon [name]="name" [size]="12" />}<span class="cw__chipTitle">{{ e.title }}</span>
           </button>
         }
       </div>
@@ -36,11 +47,12 @@
         }
       </div>
       @for (col of columns(); track col.day.iso) {
-        <div class="cw__col" [class.cw__col--today]="col.day.isToday">
+        <div class="cw__col" [class.cw__col--today]="col.day.isToday" [class.cw__col--off]="col.summary?.off">
           @for (b of col.blocks; track b.entry.kind + b.entry.id) {
             <button
               type="button"
               class="cw__block"
+              [class]="look(b.entry)"
               [class.cw__block--short]="b.short"
               [class.cw__block--narrow]="b.width < 100"
               [class.cw__block--tight]="b.width < 40"
@@ -58,7 +70,9 @@
               (click)="openEntry.emit(b.entry)"
             >
               <span class="cw__time">
-                <app-icon [name]="icon(b.entry.kind)" [size]="12" />
+                @if (icon(b.entry); as name) {
+                  <app-icon [name]="name" [size]="12" />
+                }
                 <span class="mono">{{ time(b.start) }}@if (b.start === null && b.end) {–{{ time(b.end) }}} @else if (!b.short && b.width === 100 && b.end) {<span class="cw__end">–{{ time(b.end) }}</span>}</span>
               </span>
               <span class="cw__title">{{ b.entry.title }}</span>
@@ -68,4 +82,18 @@
       }
     </div>
   </div>
+  @if (hasSummaries()) {
+    <div class="cw__foot">
+      <span></span>
+      @for (col of columns(); track col.day.iso) {
+        <div class="cw__sum" [class.cw__sum--off]="col.summary?.off">
+          @if (col.summary; as s) {
+            @if (s.value) {<span class="cw__val cw__val--value"><span class="sr-only">{{ s.valueLabel }} </span><span class="mono">{{ s.value }}</span></span>}
+            @if (s.target) {<span class="cw__val cw__val--target"><span>{{ s.targetLabel }} </span><span class="mono">{{ s.target }}</span></span>}
+            @if (s.delta) {<span class="cw__val cw__val--delta" [class]="'cw__val--' + s.deltaTone"><span class="sr-only">{{ s.deltaLabel }} </span><span class="mono">{{ s.delta }}</span></span>}
+          }
+        </div>
+      }
+    </div>
+  }
 </div>

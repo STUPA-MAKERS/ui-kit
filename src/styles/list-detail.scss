@@ -302,3 +302,11 @@
   flex-direction: column;
   min-height: 0;
 }
+// The same for the calendar screen on a wide window (002248): its grid and its panel share the
+// free height. It keeps the bottom padding of `.main`, as the Kalender page of the app did.
+.main > :has(> app-calendar-screen.cs--wide) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
