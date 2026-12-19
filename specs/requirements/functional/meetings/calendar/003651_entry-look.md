@@ -2,9 +2,9 @@
 id: "003651"
 title: An entry can carry its own look
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-18
+updated: 2026-12-19
 implementation: null
 scope:
   - views/calendar
