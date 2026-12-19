@@ -1,7 +1,7 @@
 @use '../../../src/styles/list-pane' as lp;
 @use '../../../src/styles/display' as d;
 
-// A copy of the frame of the Kalender page of STUPA-Workflow (002248).
+// The frame of the Kalender page of STUPA-Workflow, moved here (002248).
 :host {
   display: flex;
   flex-direction: column;
@@ -9,6 +9,15 @@
 }
 :host(.cs--wide) {
   flex: 1 1 0;
+  min-height: 0;
+}
+// A routed page that wraps the screen passes the free height of `.main` on, so the grid and
+// the panel share it on a wide window. The page keeps the bottom padding of `.main`. The rule
+// stands here and not in the global styles, so it loads with the screen and not with the app.
+::ng-deep .main > :has(> app-calendar-screen.cs--wide) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   min-height: 0;
 }
 
