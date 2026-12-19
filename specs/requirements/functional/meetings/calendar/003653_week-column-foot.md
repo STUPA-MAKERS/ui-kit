@@ -2,9 +2,9 @@
 id: "003653"
 title: The week view can show a summary below each day
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-18
+updated: 2026-12-19
 implementation: null
 scope:
   - views/calendar
