@@ -2,9 +2,9 @@
 id: "003655"
 title: The calendar rows view is a list on the phone
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-18
+updated: 2026-12-19
 implementation: null
 scope:
   - views/calendar
