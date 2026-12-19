@@ -2,9 +2,9 @@
 id: "002248"
 title: The calendar screen has a fixed interface
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-18
+updated: 2026-12-19
 implementation: null
 scope:
   - shell
