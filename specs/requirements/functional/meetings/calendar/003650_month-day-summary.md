@@ -2,9 +2,9 @@
 id: "003650"
 title: A day of the month grid can show a summary
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-18
+updated: 2026-12-19
 implementation: null
 scope:
   - views/calendar
