@@ -2,9 +2,9 @@
 id: "003654"
 title: The calendar rows view shows rows of days with bars
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-18
+updated: 2026-12-19
 implementation: null
 scope:
   - views/calendar
