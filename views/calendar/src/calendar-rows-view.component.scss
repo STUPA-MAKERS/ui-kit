@@ -278,8 +278,11 @@
 }
 @include d.host-on(veryHigh) {
   // As in a row group: wider gaps, every row round and with its own edge.
+  // The gap between the days stays small, so a month still fits the width; the rows keep
+  // the wider gap of a row group.
   .crv {
-    --crv-gap: var(--space-2);
+    --crv-gap: 4px;
+    row-gap: var(--space-2);
   }
   .crv__row:not(.crv__row--head) {
     border-radius: var(--radius-lg);
