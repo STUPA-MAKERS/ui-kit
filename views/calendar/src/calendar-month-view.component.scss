@@ -266,7 +266,7 @@
 }
 
 // The compact form for the phone (003652): each cell is a press target of 44px with the day
-// number, the bar of the summary, a dot for a mark and the bars as strips without a text.
+// number, the bar of the summary and a dot for a mark; the bar of an entry tints its cells.
 :host(.calm--compact) {
   .cal__row:not(.cal__row--head) {
     flex: none;
@@ -279,7 +279,7 @@
   .cal__cell {
     gap: 0;
     min-height: 2.75rem;
-    padding: 4px 4px calc(4px + var(--cal-lanes, 0) * 6px);
+    padding: 4px;
   }
   .cal__num {
     align-self: center;
@@ -302,30 +302,28 @@
   .cal__meter {
     margin-block: 0 2px;
   }
+  // The bar of an entry tints the whole cell of each of its days and has no text (003652).
   .cal__bars {
-    inset: auto 0 0;
-    grid-auto-rows: 4px;
-    gap: 2px var(--cal-gap);
+    inset: 0;
+    z-index: 0;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 0 var(--cal-gap);
   }
   .cal__bar {
-    margin-inline: 0;
+    margin: 2px;
     padding: 0;
-    border-radius: 0;
   }
-  // A strip is 4px high: the fill of a container would not show on a dark surface.
-  .cal__bar.cal-look--accent {
-    background: var(--color-accent);
+  .cal__bar--openStart {
+    margin-inline-start: 0;
   }
-  .cal__bar.cal-look--warn {
-    background: var(--color-warning);
+  .cal__bar--openEnd {
+    margin-inline-end: 0;
   }
-  .cal__bar.cal-look--neutral {
-    background: var(--color-text-muted);
-  }
-  .cal__bar.cal-look--pending {
-    border-width: 0;
-    border-block-start: 2px dashed currentColor;
-    background: transparent;
+  // The number, the bar of the summary and the dot stay over the tint.
+  .cal__num,
+  .cal__sum {
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -357,4 +355,7 @@
 .cal__bar,
 .cal__entry {
   @include look.tones-very-high;
+}
+.cal__bar {
+  @include look.patterns-very-high('.cal__barTitle');
 }

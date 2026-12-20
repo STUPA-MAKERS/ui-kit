@@ -276,6 +276,12 @@
 .crv__part {
   @include look.tones-very-high;
 }
+.crv__bar {
+  @include look.patterns-very-high('.crv__barTitle');
+}
+.crv__part {
+  @include look.patterns-very-high;
+}
 @include d.host-on(veryHigh) {
   // As in a row group: wider gaps, every row round and with its own edge.
   // The gap between the days stays small, so a month still fits the width; the rows keep
@@ -297,9 +303,9 @@
     background: var(--vh-bg, #000);
     box-shadow: inset 0 0 0 1px var(--vh-fg, #fff);
   }
+  // A day that is off is filled, so it differs from a work day at one look.
   .crv__day--off {
-    box-shadow: inset 0 0 0 1px var(--vh-fg, #fff), inset 0 0 0 3px var(--vh-bg, #000),
-      inset 0 0 0 4px var(--vh-fg, #fff);
+    background: var(--vh-fg, #fff);
   }
   .crv__day--today,
   .crv__day--sel {

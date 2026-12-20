@@ -4,7 +4,7 @@ title: An entry can carry its own look
 kind: functional
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-19
+updated: 2026-12-20
 tests:
   - "views/calendar/src/calendar-month-view.component.spec.ts:CalendarMonthViewComponent"
   - "views/calendar/src/calendar.util.spec.ts:CalendarEntryLook"
@@ -34,7 +34,7 @@ interface EntryLook {
 }
 ```
 
-An entry of the kind `plain` must have no icon and no kind text unless its look gives them, and must count to no kind of the filter "Art". The month grid, the week view, the day list and the rows view (spec 003654) must apply the look to the bar, the block, the chip and the row of the entry. In the very high contrast mode (spec 000605), a tone must not be the only difference: a pending entry must keep the dashed edge.
+An entry of the kind `plain` must have no icon and no kind text unless its look gives them, and must count to no kind of the filter "Art". The month grid, the week view, the day list and the rows view (spec 003654) must apply the look to the bar, the block, the chip and the row of the entry. In the very high contrast mode (spec 000605), a tone must not be the only difference: a pending entry must keep the dashed edge. In that mode, a bar of the month grid, a bar of the rows view and a sample of the legend must also show a pattern for its tone: `accent` is hatched, `warn` is dotted, `neutral` has only the edge. A pending bar must have no pattern. A text in a bar with a pattern must stand on the page colour.
 
 An entry without a look must look as before.
 

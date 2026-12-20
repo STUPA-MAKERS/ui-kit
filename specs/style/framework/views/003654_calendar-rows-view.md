@@ -4,7 +4,7 @@ title: The calendar rows view shows rows of days with bars
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-19
+updated: 2026-12-20
 implementation:
   - views/calendar/src/calendar-rows-view.component.ts
   - views/calendar/src/calendar-legend.component.ts
@@ -42,7 +42,7 @@ Outputs: `selectDay: { row, day }`, `openRow: row`, `rowAction: { row, key }`.
 
 Behaviour:
 
-- Each day is a segment as in the month grid (spec 001780), with the second surface for a day with `off` and the edge of today.
+- Each day is a segment as in the month grid (spec 001780), with the second surface for a day with `off` and the edge of today. In the very high contrast mode (spec 000605), a day with `off` must be filled with the text colour, and the sample of the legend for such a day too.
 - The entries of a row are bars over its days from `weekBars`, with the look of (spec 003651) and the title inside the bar when it fits. Bars that overlap take lanes.
 - The title column and the column of state and action stay in view when the days scroll sideways. The scroll edge has no fade.
 - The arrow keys move the picked day in the row and between the rows, Home and End go to the first and the last day of the row.
