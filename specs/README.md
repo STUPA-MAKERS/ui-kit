@@ -130,6 +130,7 @@ specs/
 | [000518](requirements/non-functional/accessibility/interaction/000518_live-vote-announced.md) | The live vote announces its changes | approved |
 | [000519](requirements/non-functional/accessibility/interaction/000519_form-errors.md) | A form error is a text next to the field | approved |
 | [000520](requirements/non-functional/accessibility/interaction/000520_landmarks-headings.md) | Each page has landmarks and one h1 | approved |
+| [003901](requirements/non-functional/accessibility/interaction/003901_focus-ring-inside-round-frame.md) | In a round scroll frame the focus ring stands inside the control | draft |
 | [000522](requirements/non-functional/accessibility/language/000522_page-language.md) | The page language follows the UI language | approved |
 | [000523](requirements/non-functional/accessibility/language/000523_content-language.md) | Content in a different language has its lang | approved |
 | [000499](requirements/non-functional/accessibility/perception/000499_text-contrast.md) | Text has a contrast of 4.5:1 | approved |
