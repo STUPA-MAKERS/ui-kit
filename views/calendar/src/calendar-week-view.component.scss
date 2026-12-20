@@ -7,6 +7,7 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  container: cw-view / inline-size;
 }
 
 // --cw-hour is the height of an hour. It matches HOUR_REM of calendar.util.ts.
@@ -337,5 +338,55 @@
   }
   .cw__block--over {
     border-color: var(--vh-bg, #000);
+  }
+}
+
+// A narrow week, as on a phone: a day column has no room for two things side by side. The
+// head stacks the weekday, the marks and the number. A block shows its time only. The foot
+// shows the value only; the panel of the day has the other numbers.
+@container cw-view (max-width: 520px) {
+  .cw {
+    --cw-gutter: 3.5rem;
+  }
+  .cw__hour {
+    padding-inline: 4px;
+    font-size: 0.625rem;
+  }
+  .cw__day {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: var(--space-2) 2px;
+  }
+  .cw__marks {
+    flex: none;
+    justify-content: center;
+  }
+  .cw__cell {
+    padding: 2px;
+  }
+  .cw__block .cw__title,
+  .cw__block app-icon {
+    display: none;
+  }
+  .cw__block {
+    padding-inline: 2px;
+  }
+  .cw__time {
+    font-size: 0.625rem;
+  }
+  .cw__sum {
+    justify-content: center;
+    min-height: 0;
+    padding: 6px 2px;
+  }
+  .cw__val--target,
+  .cw__val--delta {
+    display: none;
+  }
+  .cw__val--value {
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    text-align: center;
   }
 }

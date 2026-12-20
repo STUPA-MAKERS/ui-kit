@@ -24,7 +24,7 @@
   display: grid;
   grid-template-columns:
     minmax(6.25rem, max-content)
-    repeat(var(--crv-cols, 31), minmax(1.25rem, 1fr))
+    repeat(var(--crv-cols, 31), minmax(0.875rem, 1fr))
     minmax(var(--space-4), max-content);
   gap: var(--crv-gap);
   min-width: max-content;

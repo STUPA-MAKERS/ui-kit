@@ -267,14 +267,14 @@
         <app-calendar-legend [items]="legend()" />
       }
       @if (belowSlot(); as below) {
-        <div class="cs__below"><ng-container [ngTemplateOutlet]="below.template" /></div>
+        <div class="cs__below cs__stack"><ng-container [ngTemplateOutlet]="below.template" /></div>
       }
     </div>
 
     <aside class="cs__panel" [attr.aria-label]="dayHeading()">
       <div class="cs__panelScroll">
         @if (panelSlot(); as panel) {
-          <ng-container [ngTemplateOutlet]="panel.template" />
+          <div class="cs__stack"><ng-container [ngTemplateOutlet]="panel.template" /></div>
         } @else {
           <app-calendar-day-list-view
             class="cs__dayList"
