@@ -628,8 +628,8 @@ describe('scriptsReadMotionSetting (spec 000623)', () => {
 });
 
 describe('focusRingInsideRoundFrame (spec 003901)', () => {
-  it('the round scroll frames are the body of a dialog and of the wizard', () => {
-    expect(FRAME).toContain("$frames: '.dialog__body, .wz--fill .wz__body';");
+  it('the round scroll frames are the body of a dialog, of the wizard and of a framed detail', () => {
+    expect(FRAME).toContain("$frames: '.dialog__body, .wz--fill .wz__body, [data-round-frame]';");
   });
 
   it('the field of a select draws the ring with its box, not with its control', () => {
