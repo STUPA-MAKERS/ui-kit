@@ -17,6 +17,7 @@ const DISPLAY = readFileSync(join(STYLES, 'display-settings.scss'), 'utf8');
 const TOKENS = readFileSync(join(STYLES, 'tokens.scss'), 'utf8');
 const FORMS = readFileSync(join(STYLES, '_very-high.scss'), 'utf8');
 const BASE = readFileSync(join(STYLES, 'base.scss'), 'utf8');
+const FRAME = readFileSync(join(STYLES, '_round-frame.scss'), 'utf8');
 
 function channel(c: number): number {
   const s = c / 255;
@@ -599,9 +600,9 @@ describe('textOnYellowIsBlack (spec 000621)', () => {
 
 describe('noRingOnScriptFocus (spec 000622)', () => {
   it('the focus rules of the highlighted fields and of very high contrast exclude a script focus', () => {
-    const rules = [...DISPLAY.matchAll(/:focus-visible:not\(([^{]*)\) \{/g)].map((m) => m[1]);
-    expect(rules.length).toBe(2);
-    for (const rule of rules) expect(rule).toContain("[tabindex='-1']");
+    // Both modes use the one selector of `_round-frame.scss`.
+    expect(DISPLAY.match(/^ {2}#\{rf\.\$focus\} \{/gm)).toHaveLength(2);
+    expect(FRAME).toMatch(/\$focus: ":focus-visible:not\([^"]*\[tabindex='-1'\]/);
   });
 
   it('a heading or a title that a script focuses has no outline', () => {
@@ -623,5 +624,24 @@ describe('scriptsReadMotionSetting (spec 000623)', () => {
   it('no script starts a smooth scroll without the motion setting', () => {
     const offenders = files.filter((f) => /behavior:\s*['"]smooth['"]/.test(readFileSync(f, 'utf8')));
     expect(offenders).toEqual([]);
+  });
+});
+
+describe('focusRingInsideRoundFrame (spec 003901)', () => {
+  it('the round scroll frames are the body of a dialog, of the wizard and of a framed detail', () => {
+    expect(FRAME).toContain("$frames: '.dialog__body, .wz--fill .wz__body, [data-round-frame]';");
+  });
+
+  it('the field of a select draws the ring with its box, not with its control', () => {
+    expect(FRAME).toMatch(/\$focus: "[^"]*\.sel__control/);
+  });
+
+  it('in a frame the ring stands inside the control in every mode', () => {
+    expect(BASE).toMatch(/:is\(#\{rf\.\$frames\}\) :focus-visible \{\s*outline-offset: calc\(-1 \* var\(--focus-width, 2px\)\) !important;/);
+    expect(DISPLAY).toContain('--field-focus: inset 0 0 0 3px #ffe600, inset 0 0 0 6px #000000;');
+    expect(DISPLAY).toContain('--field-focus: inset 0 0 0 3px var(--vh-hi), inset 0 0 0 6px #000000;');
+    const framed = [...DISPLAY.matchAll(/:is\(#\{rf\.\$frames\}\) #\{rf\.\$focus\} \{([^}]*)\}/g)].map((m) => m[1]);
+    expect(framed).toHaveLength(2);
+    for (const rule of framed) expect(rule).toContain('outline-offset: -3px !important;');
   });
 });

@@ -26,6 +26,8 @@ import {
   type ScreenHead,
   type ScreenTab,
   type SideSheetDef,
+  SelectFieldComponent,
+  type SelectFieldOption,
 } from '@stupa-makers/ui-kit';
 import {
   DetailScreenComponent,
@@ -752,6 +754,7 @@ const SHEET_ROWS: readonly SelectSheetOption[] = [
     SideSheetComponent,
     SheetBodyDirective,
     SelectSheetComponent,
+    SelectFieldComponent,
     InputComponent,
     FormsModule,
   ],
@@ -775,7 +778,11 @@ const SHEET_ROWS: readonly SelectSheetOption[] = [
       (closed)="close()"
     >
       <ng-template dialogBody>
-        <app-input label="Titel" [(ngModel)]="title" />
+        <div style="display: flex; flex-direction: column; gap: var(--space-3)">
+          <app-input label="Titel" [(ngModel)]="title" />
+          <app-select label="Gremium" [options]="gremien" [(ngModel)]="gremium" />
+          <app-button variant="outlined">Vorlage laden</app-button>
+        </div>
       </ng-template>
     </app-dialog>
     <app-confirm-dialog
@@ -820,6 +827,11 @@ export class DemoOverlaysPage {
   protected readonly rows = SHEET_ROWS;
   protected readonly pick = signal<string | null>('a-2');
   protected title = 'Sitzung im Dezember';
+  protected gremium = 'af';
+  protected readonly gremien: readonly SelectFieldOption[] = [
+    { value: 'af', label: 'Ausschuss für Finanzen' },
+    { value: 'sp', label: 'Studierendenparlament' },
+  ];
   protected readonly dialogActions: readonly Action[] = [
     { key: 'cancel', label: 'Abbrechen' },
     { key: 'save', label: 'Anlegen', icon: 'plus', kind: 'main' },

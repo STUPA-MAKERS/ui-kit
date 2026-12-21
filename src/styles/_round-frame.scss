@@ -1,0 +1,11 @@
+// The focus rule of the highlighted fields (000598) and of the very high contrast: every
+// focused element except a field, whose box draws the ring (`--field-focus`), a nav entry,
+// which rings its pill (000508), and an element that a script focused (000622). A select is
+// a field whose control is a button, so its control is left out too.
+$focus: ":focus-visible:not(textarea, select, input:not([type='checkbox'], [type='radio'], [type='range'], [type='button'], [type='submit']), [contenteditable='true'], [tabindex='-1'], .field__control, .sel__control, .rail__item, .bb__item, .hm__rail)";
+
+// The round scroll frames: a scroll area exactly as wide as its content, cut at round corners
+// (spec 003244, 003800, 000193). Its edge cuts whatever stands outside a control, so a focus
+// ring inside it stands on the inner side of the control (spec 003901). A page body of
+// `framed-detail` (`_list-pane.scss`) marks itself `data-round-frame`.
+$frames: '.dialog__body, .wz--fill .wz__body, [data-round-frame]';

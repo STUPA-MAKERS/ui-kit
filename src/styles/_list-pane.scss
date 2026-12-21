@@ -192,7 +192,8 @@
 /// scrolls past an end keeps its round corners, and a sticky bar sticks at its top edge. The top
 /// corners are round only while the body carries `data-scrolled` (the page sets it while it is
 /// scrolled down): at rest the page head starts at the top edge, and a round corner would cut a
-/// control at the right end of the head (000193). Call it after `frame($b)`.
+/// control at the right end of the head (000193). The body carries `data-round-frame`, so a focus
+/// ring in it stands inside its control (spec 003901). Call it after `frame($b)`.
 @mixin framed-detail($b) {
   .#{$b}--split .#{$b}__detail {
     padding: 0;
@@ -210,13 +211,11 @@
     // control and the line (`app-page-header`), so the frame starts that much higher and pads it
     // back, and the scroll edge does not cut the top of the buttons.
     --ph-overhang: max(0px, calc((var(--control-height) - var(--lh-d2)) / 2));
-    // The focus ring of a field at the side stands up to 5px outside it (3px wide and 2px
-    // away in the very high contrast), so the frame reaches that much further out and pads
-    // it back, and the scroll edge does not cut the ring.
-    --ring-room: 6px;
-    margin: calc(var(--space-6) - var(--ph-overhang)) calc(var(--space-6) - var(--ring-room))
-      var(--space-6);
-    padding: var(--ph-overhang) var(--ring-room) var(--space-2);
+    // The frame is exactly as wide as the fields, so a row that scrolls past an end is cut fully
+    // round (000193). The page marks the body `data-round-frame`, so a focus ring in it stands
+    // inside its control (spec 003901).
+    margin: calc(var(--space-6) - var(--ph-overhang)) var(--space-6) var(--space-6);
+    padding: var(--ph-overhang) 0 var(--space-2);
     border-radius: 0 0 var(--radius-field) var(--radius-field);
     overflow-y: auto;
     overscroll-behavior: contain;

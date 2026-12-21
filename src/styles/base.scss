@@ -3,6 +3,7 @@
 // Reset + Basis-Element-Styles. Nutzt ausschließlich Semantic-Tokens.
 @use 'press';
 @use 'breakpoints' as bp;
+@use 'round-frame' as rf;
 
 *,
 *::before,
@@ -201,6 +202,11 @@ textarea {
 :focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
+}
+// In a round scroll frame the ring stands inside the control, so the edge of the frame does
+// not cut it (spec 003901). `!important` beats the offset each component sets for its control.
+:is(#{rf.$frames}) :focus-visible {
+  outline-offset: calc(-1 * var(--focus-width, 2px)) !important;
 }
 
 :focus:not(:focus-visible) {
