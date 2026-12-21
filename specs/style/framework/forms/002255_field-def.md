@@ -47,7 +47,7 @@ A select with `search` must show a search field above its options. The search fi
 
 A field with `pattern` and `patternError` must show `patternError` as its error when its value does not match the pattern. Without `patternError`, it must show the text of the kit for a pattern error.
 
-A text field with `code` must show its value in the monospace font (spec 002792).
+A field of the kind `text`, `email`, `url` or `iban` with `code` must show its value in the monospace font (spec 002792).
 
 A `lookup` field must show an `app-lookup` (spec 003421). Its value is the chosen option or `null`.
 
