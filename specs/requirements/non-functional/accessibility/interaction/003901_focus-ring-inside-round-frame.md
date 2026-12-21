@@ -2,7 +2,7 @@
 id: "003901"
 title: In a round scroll frame the focus ring stands inside the control
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-21
 implementation:
