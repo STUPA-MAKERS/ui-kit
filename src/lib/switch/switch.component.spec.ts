@@ -83,6 +83,13 @@ describe('SwitchComponent', () => {
     expect(sw.getAttribute('aria-describedby')).toBe(hint.id);
   });
 
+  it('shows a code hint in the monospace font (spec 002792)', async () => {
+    await render(`<app-switch hint="team.view" [codeHint]="true">Team lesen</app-switch>`, {
+      imports: [SwitchComponent],
+    });
+    expect(screen.getByText('team.view')).toHaveClass('sw__hint--code');
+  });
+
   it('works as a form control (reactive forms)', async () => {
     @Component({
       changeDetection: ChangeDetectionStrategy.Eager,

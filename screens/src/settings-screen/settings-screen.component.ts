@@ -41,6 +41,8 @@ export interface SettingsRow {
   readonly label: string;
   /** The line under the label (the hint of a switch). */
   readonly meta?: string;
+  /** The line under the label is code (a key, a path): monospace font (spec 002792). */
+  readonly code?: 'meta';
   readonly control: 'switch' | 'link' | 'value' | 'action';
   /** A switch: on or off. A value row: the text at the end. */
   readonly value?: boolean | string;

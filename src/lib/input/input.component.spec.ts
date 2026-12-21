@@ -12,6 +12,11 @@ describe('InputComponent', () => {
     expect(input).toBeRequired();
   });
 
+  it('shows a code value in the monospace font (spec 002792)', async () => {
+    await render(`<app-input label="Key" [code]="true"></app-input>`, { imports: [InputComponent] });
+    expect(screen.getByLabelText('Key')).toHaveClass('mono');
+  });
+
   it('emits typed value via input event', async () => {
     await render(`<app-input label="Name"></app-input>`, { imports: [InputComponent] });
     const input = screen.getByLabelText('Name');

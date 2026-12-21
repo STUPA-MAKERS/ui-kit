@@ -28,6 +28,8 @@ export class SwitchComponent implements ControlValueAccessor {
   readonly disabled = input(false);
   readonly ariaLabel = input('');
   readonly hint = input('');
+  /** The hint is code (a key, a path): it shows in the monospace font (spec 002792). */
+  readonly codeHint = input(false);
   readonly id = input(`app-switch-${nextId++}`);
 
   private readonly formDisabled = signal(false);

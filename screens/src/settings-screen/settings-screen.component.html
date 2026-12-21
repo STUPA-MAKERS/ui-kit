@@ -99,6 +99,7 @@
             [checked]="row.value === true"
             [disabled]="!!row.disabled"
             [hint]="row.meta ?? ''"
+            [codeHint]="row.code === 'meta'"
             (checkedChange)="toggle(row, $event)"
             >{{ row.label }}</app-switch
           >
@@ -146,7 +147,7 @@
   <span class="sts__text">
     <span class="sts__label">{{ $any(row).label }}</span>
     @if ($any(row).meta; as meta) {
-      <span class="sts__meta">{{ meta }}</span>
+      <span class="sts__meta" [class.sts__meta--code]="$any(row).code === 'meta'">{{ meta }}</span>
     }
   </span>
 </ng-template>

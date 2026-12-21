@@ -86,6 +86,14 @@ async function setup(inputs: Partial<{ def: FormDef; errors: Record<string, stri
   return { view, host, form: host.form() };
 }
 
+it('shows the value of a text field with `code` in the monospace font (spec 002255)', async () => {
+  const def: FormDef = {
+    sections: [{ key: 's', fields: [{ key: 'key', kind: 'text', label: 'Key', code: true }] }],
+  };
+  await setup({ def });
+  expect(screen.getByLabelText('Key')).toHaveClass('mono');
+});
+
 describe('form rules', () => {
   it('checks required, length, formats and limits', () => {
     const text = { key: 't', kind: 'text', label: 'T', required: true, maxLength: 3 } as const;

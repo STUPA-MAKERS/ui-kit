@@ -381,7 +381,7 @@ specs/
 | [002225](style/framework/config/002225_ports.md) | App data reaches the shell only through ports | approved |
 | [002226](style/framework/config/002226_display-settings-in-shell.md) | The display settings and the accessibility menu are part of the shell | approved |
 | [002222](style/framework/forms/002222_form-definition.md) | A form is built from a definition | approved |
-| [002255](style/framework/forms/002255_field-def.md) | A field of a form is a FieldDef of a fixed kind | approved |
+| [002255](style/framework/forms/002255_field-def.md) | A field of a form is a FieldDef of a fixed kind | draft |
 | [002256](style/framework/forms/002256_form-behaviour.md) | A form reports its value, its validity and its dirty state | approved |
 | [003421](style/framework/forms/003421_lookup-field.md) | A lookup field searches its options through the app | approved |
 | [002293](style/framework/material/002293_material-inside-wrappers.md) | A kit component may use an M3 component of Angular Material inside | approved |
@@ -399,7 +399,7 @@ specs/
 | [002241](style/framework/screens/002241_detail-screen.md) | The detail screen has a fixed interface | approved |
 | [002242](style/framework/screens/002242_form-screen.md) | The form screen has a fixed interface | approved |
 | [002243](style/framework/screens/002243_wizard-screen.md) | The wizard screen has a fixed interface | approved |
-| [002244](style/framework/screens/002244_settings-screen.md) | The settings screen has a fixed interface | approved |
+| [002244](style/framework/screens/002244_settings-screen.md) | The settings screen has a fixed interface | draft |
 | [002245](style/framework/screens/002245_public-screen.md) | The public screen has a fixed interface | approved |
 | [002246](style/framework/screens/002246_status-screen.md) | The status screen has a fixed interface | approved |
 | [002247](style/framework/screens/002247_board-screen.md) | The board screen has a fixed interface | approved |
@@ -409,7 +409,7 @@ specs/
 | [002257](style/framework/screens/002257_records-screen.md) | The records screen has a fixed interface | approved |
 | [002258](style/framework/screens/002258_record-section.md) | The record section has a fixed interface | approved |
 | [002259](style/framework/screens/002259_sections-screen.md) | The sections screen has a fixed interface | approved |
-| [002792](style/framework/screens/002792_code-rows.md) | A row shows code in the monospace font | approved |
+| [002792](style/framework/screens/002792_code-rows.md) | A row or a field shows code in the monospace font | draft |
 | [002793](style/framework/screens/002793_external-rows.md) | A row can link to another site | approved |
 | [002794](style/framework/screens/002794_group-tone.md) | A row group of a list screen can have the warning colour | approved |
 | [002795](style/framework/screens/002795_list-screen-scope-tools-body.md) | The list/detail screen has a scope, tools and a body in place of the rows | approved |

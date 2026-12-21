@@ -2,9 +2,9 @@
 id: "002255"
 title: A field of a form is a FieldDef of a fixed kind
 kind: style
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-12-10
+updated: 2026-12-21
 implementation:
   - screens/src/form/form.component.ts
   - src/lib/select/select.component.ts
@@ -23,7 +23,7 @@ interface FormSection { readonly key: string; readonly label?: string; readonly 
   readonly fields: readonly FieldDef[]; }
 type FieldDef =
   | Base & { kind: 'text' | 'textarea' | 'email' | 'url' | 'iban'; maxLength?: number; pattern?: string;
-             patternError?: string }
+             patternError?: string; code?: boolean }
   | Base & { kind: 'number' | 'money'; min?: number; max?: number; step?: number; currency?: string }
   | Base & { kind: 'date' | 'date-range' | 'time'; min?: string; max?: string; shortcuts?: boolean } // 000700
   | Base & { kind: 'select' | 'multi-select'; options: readonly SelectOption[]; search?: boolean }
@@ -46,6 +46,8 @@ The types are in core; `app-form` is in `/screens`, because a Markdown field nee
 A select with `search` must show a search field above its options. The search field must filter the options by their label, ignore the case, and keep the arrow keys and Enter working from the search field.
 
 A field with `pattern` and `patternError` must show `patternError` as its error when its value does not match the pattern. Without `patternError`, it must show the text of the kit for a pattern error.
+
+A text field with `code` must show its value in the monospace font (spec 002792).
 
 A `lookup` field must show an `app-lookup` (spec 003421). Its value is the chosen option or `null`.
 
