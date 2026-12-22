@@ -133,7 +133,7 @@ describe('SwitchComponent', () => {
     expect(fixture.componentInstance.value).toBe(true);
   });
 
-  it('sets the label and the hint as one block with 2 px, the switch beside both (spec 003905)', () => {
+  it('sets the label and the hint as one block with 2 px, the switch beside both (spec 003908)', () => {
     const css = readFileSync(join(__dirname, 'switch.component.scss'), 'utf8');
     expect(css).toContain('gap: 2px var(--space-4);');
     expect(css).toMatch(/\.sw__label \{\s*grid-column: 1;/);
