@@ -2,9 +2,9 @@
 id: "002244"
 title: The settings screen has a fixed interface
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-21
+updated: 2026-12-22
 implementation: null
 scope:
   - shell
