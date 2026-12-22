@@ -3,10 +3,13 @@
 /* The track and the handle come from the M3 switch (002293). Its tokens take the `--check-*`
    tokens of the kit, so the highlighted fields and the very high contrast (000620) look as
    they do on a check box (002295). */
+/* The label and the hint are one text block with 2px between them, as the text of a settings
+   row has. The switch stands at the end, centred on the block (003905). */
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--space-4);
   min-width: 0;
 
   --mat-slide-toggle-unselected-track-color: var(--check-bg, var(--color-surface-4));
@@ -50,13 +53,10 @@
   --mat-slide-toggle-disabled-selected-handle-color: var(--check-mark, var(--color-on-accent));
 }
 .sw {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-width: 0;
+  display: contents;
 }
 .sw__label {
-  flex: 1 1 auto;
+  grid-column: 1;
   min-width: 0;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -68,7 +68,11 @@
   display: none;
 }
 .sw__toggle {
-  flex: none;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.sw__label:empty + .sw__toggle {
+  grid-column: 1;
 }
 /* Material draws the edge of a disabled track in both states; a switch that is on has none. */
 .sw--on {
@@ -79,6 +83,7 @@
   opacity: 0.5;
 }
 .sw__hint {
+  grid-column: 1;
   margin: 0;
   font-size: var(--fs-small);
   line-height: var(--lh-small);
