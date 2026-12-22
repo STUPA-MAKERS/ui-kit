@@ -91,7 +91,7 @@ it('shows the value of a text field with `code` in the monospace font (spec 0022
     sections: [{ key: 's', fields: [{ key: 'key', kind: 'text', label: 'Key', code: true }] }],
   };
   await setup({ def });
-  expect(screen.getByLabelText('Key')).toHaveClass('mono');
+  expect(screen.getByLabelText('Key')).toHaveClass('field__control--code');
 });
 
 describe('form rules', () => {

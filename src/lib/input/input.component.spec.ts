@@ -14,7 +14,7 @@ describe('InputComponent', () => {
 
   it('shows a code value in the monospace font (spec 002792)', async () => {
     await render(`<app-input label="Key" [code]="true"></app-input>`, { imports: [InputComponent] });
-    expect(screen.getByLabelText('Key')).toHaveClass('mono');
+    expect(screen.getByLabelText('Key')).toHaveClass('field__control--code');
   });
 
   it('emits typed value via input event', async () => {
