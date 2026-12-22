@@ -2,9 +2,9 @@
 id: "002792"
 title: A row or a field shows code in the monospace font
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-21
+updated: 2026-12-22
 implementation:
   - src/lib/list-item/list-item.component.ts
   - src/lib/screen/screen.types.ts

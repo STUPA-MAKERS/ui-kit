@@ -409,7 +409,7 @@ specs/
 | [002257](style/framework/screens/002257_records-screen.md) | The records screen has a fixed interface | approved |
 | [002258](style/framework/screens/002258_record-section.md) | The record section has a fixed interface | approved |
 | [002259](style/framework/screens/002259_sections-screen.md) | The sections screen has a fixed interface | approved |
-| [002792](style/framework/screens/002792_code-rows.md) | A row or a field shows code in the monospace font | draft |
+| [002792](style/framework/screens/002792_code-rows.md) | A row or a field shows code in the monospace font | approved |
 | [002793](style/framework/screens/002793_external-rows.md) | A row can link to another site | approved |
 | [002794](style/framework/screens/002794_group-tone.md) | A row group of a list screen can have the warning colour | approved |
 | [002795](style/framework/screens/002795_list-screen-scope-tools-body.md) | The list/detail screen has a scope, tools and a body in place of the rows | approved |
