@@ -1,0 +1,328 @@
+@if (listOfDays()) {
+  <div class="cs-list">
+    <section class="ld-pane" [attr.aria-labelledby]="titleId">
+      <app-page-header [pane]="true" [titleId]="titleId" [title]="head().title" [hiddenTitle]="titleHidden()">
+        @if (menu().length) {
+          <ng-container ngProjectAs="[actions]">
+            <app-row-menu [label]="'calendar.menu' | uiKitT" [sections]="$any(menu())" (selected)="runItem($event)" />
+          </ng-container>
+        }
+      </app-page-header>
+      @if (search() || filters().length) {
+        <app-sticky-bar class="ld-pane__filters">
+          @if (search()) {
+            <app-search-pill
+              size="md"
+              [clearable]="true"
+              [placeholder]="'calendar.search.placeholder' | uiKitT"
+              [label]="'calendar.search.label' | uiKitT"
+              [value]="text()"
+              (valueChange)="setText($event)"
+            />
+          }
+          @if (filters().length) {
+            <div class="cs-list__chips">
+              <ng-container *ngTemplateOutlet="chips" />
+            </div>
+          }
+        </app-sticky-bar>
+      }
+      <div class="cs-list__scroll" [attr.aria-busy]="loading() ? 'true' : null">
+        @if (search() && searching()) {
+          @if (hitList().length) {
+            <section class="cs-list__group" [attr.aria-label]="'calendar.search.hits' | uiKitT">
+              <div class="rowgroup cs-list__rows" role="list">
+                @for (e of hitList(); track e.kind + e.id) {
+                  <app-list-item role="listitem" [title]="e.title" [wrap]="true" (activate)="jump(e)">
+                    @if (icon(e); as name) {
+                      <span lead class="cs__lead"><app-icon [name]="name" /></span>
+                    }
+                    <span sub class="cs__sub"><app-meta-line>
+                      <span class="mono">{{ hitWhen(e) }}</span>
+                      @for (part of hitParts(e); track $index) {
+                        <span>{{ part }}</span>
+                      }
+                    </app-meta-line></span>
+                  </app-list-item>
+                }
+              </div>
+            </section>
+          } @else if (searched()) {
+            <app-empty-state fill icon="searchOff" shape="date" [heading]="'calendar.search.none' | uiKitT" />
+          }
+        } @else {
+          @if (firstLoad()) {
+            <div class="skel-in">
+              <app-list-group skeleton="7rem" />
+              <app-skeleton variant="items" [count]="6" [lead]="true" [grouped]="true" [label]="'loading' | uiKitT" />
+            </div>
+          } @else {
+            <div class="cs-list__more">
+              <app-button-group>
+                <app-button variant="text" size="sm" [loading]="loading()" (click)="loadEarlier()">
+                  <app-icon name="up" />
+                  {{ 'calendar.list.earlier' | uiKitT }}
+                </app-button>
+              </app-button-group>
+            </div>
+            @for (day of days(); track day.iso) {
+              <app-list-group [label]="day.label">
+                <app-calendar-day-list-view variant="list" [entries]="day.items" (openEntry)="entryOpen.emit($event.id)" />
+              </app-list-group>
+            } @empty {
+              @if (failed(); as message) {
+                <app-empty-state fill icon="alert" [heading]="message" />
+              } @else if (!loading()) {
+                <app-empty-state fill icon="cal" shape="date" [heading]="emptyText()" />
+              }
+            }
+            <div class="cs-list__more">
+              <app-button-group>
+                <app-button variant="text" size="sm" [loading]="loading()" (click)="loadLater()">
+                  <app-icon name="down" />
+                  {{ 'calendar.list.later' | uiKitT }}
+                </app-button>
+              </app-button-group>
+            </div>
+          }
+        }
+      </div>
+      @if (fab(); as a) {
+        <app-fab [label]="a.label" [icon]="a.icon ?? 'plus'" [disabled]="!!a.disabled" [loading]="!!a.busy" (activate)="run(a)" />
+      }
+    </section>
+  </div>
+} @else {
+  <div class="cs" [class.cs--phone]="isPhone()">
+    <app-page-header [class.sr-only]="!isPhone()" [pane]="!isPhone()" [title]="head().title" [hiddenTitle]="isPhone() && titleHidden()">
+      @if (isPhone() && menu().length) {
+        <ng-container ngProjectAs="[actions]">
+          <app-row-menu [label]="'calendar.menu' | uiKitT" [sections]="$any(menu())" (selected)="runItem($event)" />
+        </ng-container>
+      }
+    </app-page-header>
+
+    <div class="cs__tools" role="toolbar" [attr.aria-label]="head().title">
+      <div class="cs__nav">
+        @if (scope(); as sc) {
+          <app-filter-select
+            class="cs__scope"
+            size="md"
+            [label]="sc.label"
+            [options]="sc.options"
+            [value]="sc.value"
+            (valueChange)="scopeChange.emit($event)"
+          />
+        }
+        <div class="cs__stepper">
+          <app-button-group>
+            <app-button variant="text" [iconOnly]="true" [ariaLabel]="prevLabel()" [title]="prevLabel()" (click)="step(-1)"
+              ><app-icon name="left"
+            /></app-button>
+          </app-button-group>
+          <h2 class="cs__title" aria-live="polite">{{ title() }}</h2>
+          <app-button-group>
+            <app-button variant="text" [iconOnly]="true" [ariaLabel]="nextLabel()" [title]="nextLabel()" (click)="step(1)"
+              ><app-icon name="right"
+            /></app-button>
+          </app-button-group>
+        </div>
+        @if (levels().length > 1) {
+          <app-segmented
+            class="cs__view"
+            [width]="isPhone() ? 'fill' : 'auto'"
+            [ariaLabel]="'calendar.view.label' | uiKitT"
+            [options]="levelOptions()"
+            [value]="level().key"
+            (valueChange)="setLevel($event)"
+          />
+        }
+        @if (!isPhone()) {
+          <app-button-group class="cs__actions">
+            <app-button (click)="goToday()">{{ 'meetings.overview.today' | uiKitT }}</app-button>
+            @for (a of groupActions(); track a.key; let last = $last) {
+              @if (last || !a.icon) {
+                <app-button
+                  [disabled]="!!a.disabled"
+                  [loading]="!!a.busy"
+                  [title]="a.disabled ? (a.disabledReason ?? '') : ''"
+                  [ariaPressed]="pressed().includes(a.key) ? true : null"
+                  (click)="run(a, $event.currentTarget)"
+                  >@if (a.icon) {<app-icon [name]="a.icon" />}{{ a.label }}</app-button
+                >
+              } @else {
+                <app-button
+                  [iconOnly]="true"
+                  [ariaLabel]="a.label"
+                  [title]="a.disabled ? (a.disabledReason ?? a.label) : a.label"
+                  [disabled]="!!a.disabled"
+                  [loading]="!!a.busy"
+                  [ariaPressed]="pressed().includes(a.key) ? true : null"
+                  (click)="run(a, $event.currentTarget)"
+                  ><app-icon [name]="a.icon"
+                /></app-button>
+              }
+            }
+            @if (wideMenu().length) {
+              <app-row-menu [label]="'calendar.menu' | uiKitT" [sections]="$any(wideMenu())" (selected)="runItem($event)" />
+            }
+          </app-button-group>
+        }
+      </div>
+      @if (search() || filters().length) {
+        <div class="cs__filters">
+          @if (search()) {
+            <div class="cs__searchBox" role="search" tabindex="-1" (keydown)="onSearchKey($event)">
+              <app-search-pill
+                class="cs__search"
+                size="md"
+                [clearable]="true"
+                [busy]="searching() && busy()"
+                [placeholder]="'calendar.search.placeholder' | uiKitT"
+                [label]="'calendar.search.label' | uiKitT"
+                [value]="text()"
+                (valueChange)="setText($event)"
+              />
+              @if (searching() && (hitList().length || searched())) {
+                <div class="cs__pop" role="listbox" [attr.aria-label]="'calendar.search.hits' | uiKitT">
+                  @for (e of hitList(); track e.kind + e.id; let i = $index) {
+                    <button
+                      type="button"
+                      class="cs__hit"
+                      role="option"
+                      [class.cs__hit--active]="i === activeHit()"
+                      [attr.aria-selected]="i === activeHit()"
+                      (click)="jump(e)"
+                    >
+                      @if (icon(e); as name) {
+                        <app-icon [name]="name" />
+                      }
+                      <span class="cs__hitText">
+                        <span class="cs__hitTitle">{{ e.title }}</span>
+                        <span class="cs__hitSub">
+                          <span class="mono">{{ hitWhen(e) }}</span>@for (part of hitParts(e); track $index) { · {{ part }}}
+                        </span>
+                      </span>
+                    </button>
+                  } @empty {
+                    <p class="cs__none" role="status">{{ 'calendar.search.none' | uiKitT }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+          @if (filters().length) {
+            <div class="cs__chips" role="group" [attr.aria-label]="'calendar.filter.group' | uiKitT">
+              <ng-container *ngTemplateOutlet="chips" />
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="cs__gridWrap">
+      @switch (level().grid) {
+        @case ('week') {
+          <app-calendar-week-view
+            class="cs__grid"
+            [days]="week()"
+            [entries]="shown()"
+            [summaries]="summaries()"
+            [selectedDay]="day()"
+            [label]="title()"
+            (selectDay)="selectDay($event)"
+            (openEntry)="entryOpen.emit($event.id)"
+          />
+        }
+        @case ('rows') {
+          <app-calendar-rows-view
+            class="cs__grid cs__grid--rows"
+            [columns]="rowColumns()"
+            [rows]="rows()"
+            [selectedDay]="day()"
+            [label]="title()"
+            [loading]="loading()"
+            (selectDay)="selectDay($event.day)"
+            (openDay)="rowDay.emit($event)"
+            (openRow)="rowOpen.emit($event)"
+            (rowAction)="rowAction.emit($event)"
+          />
+        }
+        @case ('none') {}
+        @default {
+          <app-calendar-month-view
+            class="cs__grid"
+            [rows]="monthRows()"
+            [weekdays]="weekdays()"
+            [selectedDay]="day()"
+            [label]="title()"
+            [loading]="loading()"
+            [wide]="wide() && !belowSlot() && !legend().length"
+            [compact]="isPhone()"
+            (selectDay)="selectDay($event)"
+          />
+        }
+      }
+      @if (legend().length) {
+        <app-calendar-legend [items]="legend()" />
+      }
+      @if (belowSlot(); as below) {
+        <div class="cs__below cs__stack"><ng-container [ngTemplateOutlet]="below.template" /></div>
+      }
+    </div>
+
+    <aside class="cs__panel" [attr.aria-label]="dayHeading()">
+      <div class="cs__panelScroll">
+        @if (panelSlot(); as panel) {
+          <div class="cs__stack"><ng-container [ngTemplateOutlet]="panel.template" /></div>
+        } @else {
+          <app-calendar-day-list-view
+            class="cs__dayList"
+            [entries]="dayEntries()"
+            [label]="dayHeading()"
+            [loading]="loading()"
+            [firstLoad]="firstLoad()"
+            [error]="failed() !== null"
+            [errorText]="failed() ?? ''"
+            [fill]="wide()"
+            (openEntry)="entryOpen.emit($event.id)"
+          />
+        }
+      </div>
+    </aside>
+
+    @if (isPhone()) {
+      @if (fab(); as a) {
+        <app-fab [label]="a.label" [icon]="a.icon ?? 'plus'" [disabled]="!!a.disabled" [loading]="!!a.busy" (activate)="run(a)" />
+      }
+    }
+  </div>
+}
+
+<ng-template #chips>
+  @for (f of filters(); track f.key) {
+    @if (f.kind === 'multi') {
+      <app-filter-select
+        class="cs__chip"
+        [icon]="f.icon ?? null"
+        [label]="f.label"
+        [multiple]="true"
+        [options]="f.options ?? []"
+        [values]="filterValues(f)"
+        [active]="filterActive(f)"
+        (valuesChange)="setFilter(f, $event)"
+      />
+    } @else {
+      <app-filter-select
+        class="cs__chip"
+        [icon]="f.icon ?? null"
+        [label]="f.label"
+        [options]="f.options ?? []"
+        [value]="filterValue(f)"
+        [text]="filterText(f)"
+        [active]="filterActive(f)"
+        (valueChange)="setFilter(f, $event)"
+      />
+    }
+  }
+</ng-template>

@@ -1,0 +1,74 @@
+@use '../../../src/styles/display' as d;
+
+// The own look of an entry (003651): the tone fills the bar, the block, the chip and the strip,
+// and a pending entry has a dashed edge and no fill. Include `look.tones` in the rule of the
+// element that carries the classes of `lookClass()`.
+@mixin tones {
+  &.cal-look {
+    box-shadow: none;
+  }
+  &.cal-look--accent {
+    background: var(--color-accent-container);
+    color: var(--color-on-accent-container);
+  }
+  &.cal-look--warn {
+    background: var(--color-warning-subtle);
+    color: var(--color-warning);
+  }
+  &.cal-look--neutral {
+    background: var(--color-surface-4);
+    color: var(--color-text);
+  }
+  &.cal-look--pending {
+    border: 1.5px dashed currentColor;
+    background: transparent;
+  }
+  &.cal-look--pending.cal-look--accent {
+    color: var(--color-accent-text);
+  }
+  &.cal-look--pending.cal-look--neutral {
+    color: var(--color-text-muted);
+  }
+}
+
+// Very high contrast (000605): a tone is never the only difference. Every look is the page
+// colour with a solid edge, and a pending entry keeps its dashed edge.
+@mixin tones-very-high {
+  @include d.host-on(veryHigh) {
+    &.cal-look {
+      background: var(--vh-bg, #000);
+      color: var(--vh-fg, #fff);
+      box-shadow: inset 0 0 0 1px var(--vh-fg, #fff);
+    }
+    &.cal-look--pending {
+      border: 2px dashed var(--vh-fg, #fff);
+      box-shadow: none;
+    }
+  }
+}
+
+// Very high contrast for a span (a bar, a strip, a sample of the legend): each tone has a
+// pattern of its own, so two spans differ without a colour. Accent is hatched, warn is dotted,
+// neutral has only the edge. A pending span keeps the dashed edge and has no pattern. `$text`
+// is the selector of a text in the span: it gets the page colour behind it.
+@mixin patterns-very-high($text: null) {
+  @include d.host-on(veryHigh) {
+    &.cal-look--accent:not(.cal-look--pending) {
+      background: repeating-linear-gradient(
+        135deg,
+        var(--vh-fg, #fff) 0 2px,
+        var(--vh-bg, #000) 2px 7px
+      );
+    }
+    &.cal-look--warn:not(.cal-look--pending) {
+      background: radial-gradient(var(--vh-fg, #fff) 1.5px, var(--vh-bg, #000) 2px) 0 0 / 7px 7px;
+    }
+    @if $text {
+      &.cal-look #{$text} {
+        padding-inline: 4px;
+        border-radius: var(--radius-sm);
+        background: var(--vh-bg, #000);
+      }
+    }
+  }
+}

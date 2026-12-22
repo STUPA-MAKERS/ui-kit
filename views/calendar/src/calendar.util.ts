@@ -1,5 +1,10 @@
 import type { IconName } from '@stupa-makers/ui-kit';
-import type { AnswerKey, CalendarEntry, EntryKind } from './calendar.types';
+import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
+import { eachDayOfInterval } from 'date-fns/eachDayOfInterval';
+import { isValid } from 'date-fns/isValid';
+import { lightFormat } from 'date-fns/lightFormat';
+import { parseISO } from 'date-fns/parseISO';
+import type { AnswerKey, CalendarEntry, DaySummary, EntryKind, NamedKind } from './calendar.types';
 import type { UiKitTextKey } from '@stupa-makers/ui-kit';
 import { dayMonth, isoDay, shortTime, weekdayDate } from './calendar-format';
 import type { CalendarDay } from './calendar-grid.util';
@@ -11,12 +16,15 @@ export const FILTER_KINDS: readonly FilterKind[] = ['meeting', 'card', 'appointm
 /** The two views of the desktop Kalender. */
 export type CalendarView = 'week' | 'month';
 
-/** The kind of the filter that an entry counts to. */
-export function filterKind(kind: EntryKind): FilterKind {
+/** The kind of the filter that an entry counts to. A `plain` entry counts to none (003651). */
+export function filterKind(kind: NamedKind): FilterKind;
+export function filterKind(kind: EntryKind): FilterKind | null;
+export function filterKind(kind: EntryKind): FilterKind | null {
+  if (kind === 'plain') return null;
   return kind === 'event' ? 'appointment' : kind;
 }
 
-const ICONS: Readonly<Record<EntryKind, IconName>> = {
+const ICONS: Readonly<Record<NamedKind, IconName>> = {
   meeting: 'users',
   card: 'circleok',
   event: 'cal',
@@ -25,13 +33,41 @@ const ICONS: Readonly<Record<EntryKind, IconName>> = {
 };
 
 /** The icon of the kind of an entry. */
-export function entryIcon(kind: EntryKind): IconName {
+export function entryIcon(kind: NamedKind): IconName {
   return ICONS[kind];
 }
 
 /** The text key of the kind of an entry ("Sitzung", "Karte", "Termin", "Extern"). */
-export function kindKey(kind: EntryKind): UiKitTextKey {
+export function kindKey(kind: NamedKind): UiKitTextKey {
   return `calendar.kind.${filterKind(kind)}`;
+}
+
+/**
+ * The icon that an entry shows: the icon of its look, else the icon of its kind. A `plain`
+ * entry and a look with the icon `null` show none (003651).
+ */
+export function iconOf(e: Pick<CalendarEntry, 'kind' | 'look'>): IconName | null {
+  if (e.look?.icon !== undefined) return e.look.icon;
+  return e.kind === 'plain' ? null : ICONS[e.kind];
+}
+
+/**
+ * The text of the kind that an entry shows: the text of its look, else the text of its kind.
+ * A `plain` entry without one shows none (003651).
+ */
+export function kindTextOf(
+  e: Pick<CalendarEntry, 'kind' | 'look'>,
+  translate: (key: UiKitTextKey) => string,
+): string {
+  if (e.look?.kindText !== undefined) return e.look.kindText;
+  return e.kind === 'plain' ? '' : translate(kindKey(e.kind));
+}
+
+/** The class names of the look of an entry on a block `b`: its tone and the dashed edge. */
+export function lookClass(e: Pick<CalendarEntry, 'look'>): string {
+  const look = e.look;
+  if (!look) return '';
+  return `cal-look cal-look--${look.tone ?? 'neutral'}${look.pending ? ' cal-look--pending' : ''}`;
 }
 
 /**
@@ -45,7 +81,7 @@ export function visibleEntries(
 ): readonly CalendarEntry[] {
   return entries.filter(
     (e) =>
-      (kinds.length === 0 || kinds.includes(filterKind(e.kind))) &&
+      (kinds.length === 0 || kinds.includes(filterKind(e.kind) ?? '')) &&
       (gremiumId === '' || e.gremiumIds.includes(gremiumId)),
   );
 }
@@ -60,9 +96,14 @@ export function onDay(entries: readonly CalendarEntry[], iso: string): readonly 
   return entries.filter((e) => e.startsOn <= iso && iso <= e.endsOn);
 }
 
-/** The entries of one day only, for the cell of the month grid. */
+/** The entry is a bar in the month grid: it takes more than one day, or its look asks for it. */
+export function isBar(e: CalendarEntry): boolean {
+  return isSpan(e) || !!e.look?.band;
+}
+
+/** The entries of one day only that are no bar, for the cell of the month grid. */
 export function singleDay(entries: readonly CalendarEntry[], iso: string): readonly CalendarEntry[] {
-  return entries.filter((e) => e.startsOn === iso && e.endsOn === iso);
+  return entries.filter((e) => e.startsOn === iso && e.endsOn === iso && !isBar(e));
 }
 
 /** An entry over several days as one bar across the days of a week. */
@@ -78,15 +119,21 @@ export interface Bar {
 }
 
 /**
- * The bars of a week. Each bar takes the first lane that is free from its start, so two
- * entries that do not overlap share a lane.
+ * The bars of a week, or of the days of a row of the rows view. Each bar takes the first lane
+ * that is free from its start, so two entries that do not overlap share a lane. With `every`,
+ * an entry of one day is a bar too (the rows view, 003654).
  */
-export function weekBars(entries: readonly CalendarEntry[], week: readonly CalendarDay[]): readonly Bar[] {
+export function weekBars(
+  entries: readonly CalendarEntry[],
+  week: readonly CalendarDay[],
+  every = false,
+): readonly Bar[] {
+  if (week.length === 0) return [];
   const first = week[0].iso;
   const last = week[week.length - 1].iso;
   const column = (iso: string): number => week.findIndex((d) => d.iso === iso);
   const spans = entries
-    .filter((e) => isSpan(e) && e.startsOn <= last && e.endsOn >= first)
+    .filter((e) => (every || isBar(e)) && e.startsOn <= last && e.endsOn >= first)
     .map((e) => ({
       entry: e,
       from: (e.startsOn < first ? 0 : column(e.startsOn)) + 1,
@@ -311,7 +358,7 @@ export function spanText(a: Spanned, locale: string): string {
 /** The span is over. An all-day span ends with its last day. */
 export function hasEnded(a: Spanned, now: Date): boolean {
   const today = isoDay(now);
-  const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const clock = lightFormat(now, 'HH:mm');
   return a.endsOn < today || (a.endsOn === today && a.endTime !== null && shortTime(a.endTime) <= clock);
 }
 
@@ -342,6 +389,8 @@ export interface MonthCell {
   readonly more: number;
   /** The number of all entries on this day, for a screen reader. */
   readonly count: number;
+  /** The summary of the day, when the app gives one (003650). */
+  readonly summary: DaySummary | null;
 }
 
 /** A week of the month grid with its bars. */
@@ -355,11 +404,16 @@ export interface MonthRow {
 /** A cell has room for this many lines: bars above, then entries of the day. */
 export const CELL_ROOM = 2;
 
-/** The weeks of the month grid. Each bar lane takes the room of one entry of the day. */
+/**
+ * The weeks of the month grid. Each bar lane takes the room of one entry of the day. A day
+ * with a summary shows the summary in place of its single entries (003650).
+ */
 export function monthRows(
   entries: readonly CalendarEntry[],
   weeks: readonly (readonly CalendarDay[])[],
+  summaries: readonly DaySummary[] = [],
 ): readonly MonthRow[] {
+  const byDay = new Map(summaries.map((s) => [s.day, s]));
   return weeks.map((week) => {
     const bars = weekBars(entries, week);
     const lanes = laneCount(bars);
@@ -369,12 +423,14 @@ export function monthRows(
       bars,
       lanes,
       cells: week.map((day) => {
-        const own = singleDay(entries, day.iso);
+        const summary = byDay.get(day.iso) ?? null;
+        const own = summary ? [] : singleDay(entries, day.iso);
         return {
           day,
           shown: own.slice(0, room),
           more: Math.max(0, own.length - room),
           count: onDay(entries, day.iso).length,
+          summary,
         };
       }),
     };
@@ -383,9 +439,21 @@ export function monthRows(
 
 /** The days from `from` to `to`, both included. */
 export function daysBetween(from: string, to: string): readonly string[] {
-  const start = Date.parse(`${from}T00:00:00Z`);
-  const count = Math.max(0, Math.round((Date.parse(`${to}T00:00:00Z`) - start) / 86_400_000) + 1);
-  return Array.from({ length: count }, (_, i) => new Date(start + i * 86_400_000).toISOString().slice(0, 10));
+  const start = parseISO(from);
+  const end = parseISO(to);
+  if (!isValid(start) || !isValid(end) || differenceInCalendarDays(end, start) < 0) return [];
+  return eachDayOfInterval({ start, end }).map(isoDay);
+}
+
+/** The parts of a summary for a screen reader: "Ist 8:30", "Soll 8:00", "Differenz +0:30", each mark. */
+export function summaryParts(s: DaySummary): readonly string[] {
+  return [
+    s.note,
+    s.value ? `${s.valueLabel} ${s.value}` : '',
+    s.target ? `${s.targetLabel} ${s.target}` : '',
+    s.delta ? `${s.deltaLabel} ${s.delta}` : '',
+    ...s.marks.map((m) => m.label),
+  ].filter(Boolean);
 }
 
 /** A range of days of one request. The server takes at most 100 days. */

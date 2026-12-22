@@ -1,4 +1,5 @@
 @use '../../../src/styles/list-pane' as lp;
+@use './look';
 
 :host {
   display: block;
@@ -31,4 +32,9 @@
 // The row lies on surface 2, so the lead icon takes surface 3 to stand out.
 .cal__rowIcon {
   background: var(--color-surface-3);
+}
+// The lead of an entry with a look takes its tone and its dashed edge (003651).
+.cal__lead {
+  @include look.tones;
+  @include look.tones-very-high;
 }

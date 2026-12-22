@@ -1,0 +1,41 @@
+@use './look';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+.cl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+  margin: 0;
+  padding: var(--space-3) var(--space-1) 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  list-style: none;
+}
+.cl__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cl__sample {
+  flex: none;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 0.875rem;
+  border-radius: 4px;
+  @include look.tones;
+  @include look.tones-very-high;
+  @include look.patterns-very-high;
+}
+.cl__sample--off {
+  background: var(--color-surface-3);
+}
+// Very high contrast: the sample of a day that is off is filled, as such a day is.
+:host-context([data-very-high-contrast='on']) .cl__sample--off {
+  background: var(--vh-fg, #fff);
+  box-shadow: none;
+}

@@ -83,6 +83,20 @@ const NAV: readonly ShellNavItem[] = [
     place: 'main',
   },
   {
+    key: 'calendar',
+    path: '/demo/calendar',
+    label: 'Kalender',
+    icon: 'cal',
+    place: 'main',
+  },
+  {
+    key: 'working-time',
+    path: '/demo/working-time',
+    label: 'Arbeitszeit',
+    icon: 'clock',
+    place: 'main',
+  },
+  {
     key: 'apply',
     path: '/demo/apply',
     label: 'Antrag stellen',

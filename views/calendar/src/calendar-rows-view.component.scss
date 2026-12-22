@@ -1,0 +1,314 @@
+@use '../../../src/styles/display' as d;
+@use '../../../src/styles/list-pane' as lp;
+@use './look';
+
+// The rows view (003654): one grid for all rows, so the columns of the days line up. A row is
+// a subgrid over all columns. The first column holds the title, the last the state and the
+// action; both stay in view while the days scroll sideways. The scroll edge is cut hard.
+:host {
+  --crv-gap: 2px;
+  --crv-seg: 1.625rem;
+  --crv-in: 4px;
+  --crv-out: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.crv__scroll {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--crv-out);
+}
+.crv {
+  display: grid;
+  grid-template-columns:
+    minmax(6.25rem, max-content)
+    repeat(var(--crv-cols, 31), minmax(0.875rem, 1fr))
+    minmax(var(--space-4), max-content);
+  gap: var(--crv-gap);
+  min-width: max-content;
+}
+.crv__row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  grid-auto-rows: var(--crv-seg);
+  row-gap: var(--crv-gap);
+  align-items: center;
+  min-height: 3.375rem;
+  padding-block: 14px;
+  box-sizing: border-box;
+  align-content: center;
+  border-radius: var(--crv-in);
+  background: var(--color-surface-1);
+}
+.crv__row--head {
+  grid-auto-rows: auto;
+  min-height: 0;
+  padding-block: 0 var(--space-1);
+  background: none;
+}
+.crv__row:nth-child(2),
+.crv__row:nth-child(2) > .crv__title {
+  border-start-start-radius: var(--crv-out);
+}
+.crv__row:nth-child(2),
+.crv__row:nth-child(2) > .crv__end {
+  border-start-end-radius: var(--crv-out);
+}
+.crv__row:last-child,
+.crv__row:last-child > .crv__title {
+  border-end-start-radius: var(--crv-out);
+}
+.crv__row:last-child,
+.crv__row:last-child > .crv__end {
+  border-end-end-radius: var(--crv-out);
+}
+
+// The title and the end column lie on the row and cover the days that scroll under them. They
+// reach over the padding of the row, so no day shows above or below them.
+.crv__title,
+.crv__end {
+  position: sticky;
+  z-index: 2;
+  display: flex;
+  grid-row: 1 / span var(--crv-lanes, 1);
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  margin-block: -14px;
+  background: var(--color-surface-1);
+}
+.crv__title {
+  inset-inline-start: 0;
+  grid-column: 1;
+  gap: 10px;
+  padding-inline: var(--space-3) var(--space-4);
+}
+.crv__end {
+  inset-inline-end: 0;
+  grid-column: -2;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-inline: var(--space-4) var(--space-3);
+  white-space: nowrap;
+}
+.crv__mark {
+  display: inline-flex;
+  color: var(--color-warning);
+}
+.crv__trail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.crv__row--head > .crv__title,
+.crv__row--head > .crv__end {
+  margin-block: 0;
+  background: var(--color-bg);
+}
+.crv__name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: 1.125rem;
+  text-align: start;
+}
+.crv__name--opens {
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .crv__name--opens:hover .crv__nameText {
+    text-decoration: underline;
+  }
+}
+.crv__name--opens:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+.crv__row--current .crv__nameText {
+  font-weight: var(--fw-bold);
+}
+.crv__nameText,
+.crv__sub {
+  white-space: nowrap;
+}
+.crv__sub {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: var(--fw-regular);
+  line-height: 1rem;
+}
+
+.crv__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.875rem;
+}
+.crv__col--today {
+  color: var(--color-accent-text);
+  font-weight: var(--fw-bold);
+}
+
+// Each day is its own segment, as in the month grid (001780).
+.crv__cell {
+  display: flex;
+  grid-row: 1 / span var(--crv-lanes, 1);
+  align-self: stretch;
+  min-width: 0;
+}
+.crv__day {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--crv-in);
+  background: var(--color-surface-2);
+  cursor: pointer;
+}
+.crv__day--off {
+  background: var(--color-surface-3);
+}
+// The picked day has an edge in the text colour; today keeps its accent edge, also when picked.
+.crv__day--sel {
+  box-shadow: inset 0 0 0 2px var(--color-text);
+}
+.crv__day--today {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+@media (hover: hover) {
+  .crv__day:hover {
+    background: var(--color-surface-4);
+  }
+}
+.crv__day:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+// A bar lies over the segments of its days. Its title shows only when the bar has room for it.
+.crv__bar {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--crv-seg);
+  padding-inline: 6px;
+  border-radius: 6px;
+  background: var(--color-surface-4);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1rem;
+  pointer-events: none;
+  container-type: inline-size;
+  @include look.tones;
+}
+.crv__bar--openStart {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.crv__bar--openEnd {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.crv__bar--openStart.cal-look--pending {
+  border-inline-start-width: 0;
+}
+.crv__bar--openEnd.cal-look--pending {
+  border-inline-end-width: 0;
+}
+.crv__barTitle {
+  display: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (min-width: 4rem) {
+  .crv__barTitle {
+    display: block;
+  }
+}
+
+// The list form of the phone (003655): one row group, each row with a strip of its days.
+.crv__list {
+  @include lp.stack;
+}
+.crv__strip {
+  display: flex;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+}
+.crv__part {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--color-surface-3);
+  @include look.tones;
+}
+.crv__part.cal-look--pending {
+  border-width: 1px;
+}
+.crv__part--off {
+  background: var(--color-surface-4);
+}
+
+.crv__bar,
+.crv__part {
+  @include look.tones-very-high;
+}
+.crv__bar {
+  @include look.patterns-very-high('.crv__barTitle');
+}
+.crv__part {
+  @include look.patterns-very-high;
+}
+@include d.host-on(veryHigh) {
+  // As in a row group: wider gaps, every row round and with its own edge.
+  // The gap between the days stays small, so a month still fits the width; the rows keep
+  // the wider gap of a row group.
+  .crv {
+    --crv-gap: 4px;
+    row-gap: var(--space-2);
+  }
+  .crv__row:not(.crv__row--head) {
+    border-radius: var(--radius-lg);
+    background: var(--vh-bg, #000);
+    box-shadow: inset 0 0 0 2px var(--vh-fg, #fff);
+  }
+  .crv__title,
+  .crv__end {
+    background: none;
+  }
+  .crv__day {
+    background: var(--vh-bg, #000);
+    box-shadow: inset 0 0 0 1px var(--vh-fg, #fff);
+  }
+  // A day that is off is filled, so it differs from a work day at one look.
+  .crv__day--off {
+    background: var(--vh-fg, #fff);
+  }
+  .crv__day--today,
+  .crv__day--sel {
+    box-shadow: inset 0 0 0 3px var(--vh-accent, #ff0);
+  }
+}
