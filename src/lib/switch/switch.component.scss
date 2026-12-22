@@ -8,6 +8,7 @@
 :host {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
   align-items: center;
   gap: 2px var(--space-4);
   min-width: 0;
@@ -69,6 +70,8 @@
 }
 .sw__toggle {
   grid-column: 2;
+}
+.sw:has(+ .sw__hint) .sw__toggle {
   grid-row: 1 / span 2;
 }
 .sw__label:empty + .sw__toggle {

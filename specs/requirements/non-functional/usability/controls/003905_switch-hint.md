@@ -17,4 +17,4 @@ The label and the hint of `app-switch` must be one text block with 2 px between 
 
 Reason: The text of a settings row without a switch has 2 px between its label and the line below. A switch that centres only its label leaves 10 px above the hint, so the same kind of row looks different.
 
-Test: A source test of the stylesheet of `app-switch` expects a grid with a row gap of 2 px, the label and the hint in the first column and the switch in the second column over both rows. A screenshot shows a switch with a hint.
+Test: A source test of the stylesheet of `app-switch` expects a grid with a row gap of 2 px, the label and the hint in the first column and the switch in the second column, over both rows when the switch has a hint. A screenshot shows a switch with a hint.
