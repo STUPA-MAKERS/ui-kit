@@ -288,6 +288,7 @@ specs/
 | [003403](requirements/non-functional/usability/controls/003403_row-blocks-selection-action.md) | A selected row can disable an action of the selection bar | approved |
 | [003405](requirements/non-functional/usability/controls/003405_row-menu-detail-actions.md) | A list row has a ⋮ menu with the actions of its detail | approved |
 | [003501](requirements/non-functional/usability/controls/003501_path-button-group.md) | The button group has the variant path with arrow gaps | approved |
+| [003908](requirements/non-functional/usability/controls/003908_switch-hint.md) | The hint of a switch sits 2 px below its label | approved |
 | [000192](requirements/non-functional/usability/layout/000192_one-geometry.md) | All list and detail pages share one geometry | approved |
 | [000193](requirements/non-functional/usability/layout/000193_scroll-edges.md) | A scroll area cuts at the edge of a surface | approved |
 | [000194](requirements/non-functional/usability/layout/000194_phone-breakpoint.md) | The phone layout starts below 768 px | approved |
@@ -409,7 +410,7 @@ specs/
 | [002257](style/framework/screens/002257_records-screen.md) | The records screen has a fixed interface | approved |
 | [002258](style/framework/screens/002258_record-section.md) | The record section has a fixed interface | approved |
 | [002259](style/framework/screens/002259_sections-screen.md) | The sections screen has a fixed interface | approved |
-| [002792](style/framework/screens/002792_code-rows.md) | A row shows code in the monospace font | approved |
+| [002792](style/framework/screens/002792_code-rows.md) | A row or a field shows code in the monospace font | approved |
 | [002793](style/framework/screens/002793_external-rows.md) | A row can link to another site | approved |
 | [002794](style/framework/screens/002794_group-tone.md) | A row group of a list screen can have the warning colour | approved |
 | [002795](style/framework/screens/002795_list-screen-scope-tools-body.md) | The list/detail screen has a scope, tools and a body in place of the rows | approved |

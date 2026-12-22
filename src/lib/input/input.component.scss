@@ -34,6 +34,11 @@
 .fld__box--labelled .field__control {
   @include f.control-labelled;
 }
+// The value is code (spec 002792).
+.field__control--code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
 .fld__msg {
   @include f.message;
 }

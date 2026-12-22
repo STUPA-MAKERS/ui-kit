@@ -35,7 +35,8 @@ const GROUPS: readonly SettingsGroup[] = [
   {
     key: 'more',
     rows: [
-      { key: 'version', label: 'Version', control: 'value', value: '2026.11.28' },
+      { key: 'version', label: 'Version', meta: 'app.version', code: 'meta', control: 'value', value: '2026.11.28' },
+      { key: 'view', label: 'Team lesen', meta: 'team.view', code: 'meta', control: 'switch', value: false },
       { key: 'audit', label: 'Audit-Log', control: 'link', link: { commands: ['/audit'] } },
       {
         key: 'reset',
@@ -160,6 +161,13 @@ describe('SettingsScreenComponent', () => {
     expect(screen.getByRole('link', { name: /Audit-Log/ }).getAttribute('href')).toBe('/audit');
   });
 
+  it('shows the line under the label in the monospace font for a row with code (spec 002792)', async () => {
+    await setup();
+    expect(screen.getByText('app.version')).toHaveClass('sts__meta--code');
+    expect(screen.getByText('team.view')).toHaveClass('sw__hint--code');
+    expect(screen.getByText('Nach 12 Monaten')).not.toHaveClass('sw__hint--code');
+  });
+
   it('reports a switch change with its key, and not for a disabled row', async () => {
     const { host } = await setup();
     await userEvent.click(screen.getByRole('switch', { name: /Alte Einträge/ }));
@@ -208,7 +216,7 @@ describe('SettingsScreenComponent', () => {
     host.state.set({ state: 'loading' });
     view.detectChanges();
     expect(screen.queryByRole('switch')).toBeNull();
-    expect(document.querySelectorAll('.sts__skelSwitch')).toHaveLength(3);
+    expect(document.querySelectorAll('.sts__skelSwitch')).toHaveLength(4);
     expect(screen.getByRole('status').textContent).toContain('Wird geladen');
   });
 

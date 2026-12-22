@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SwitchComponent } from './switch.component';
 
 describe('SwitchComponent', () => {
@@ -83,6 +85,13 @@ describe('SwitchComponent', () => {
     expect(sw.getAttribute('aria-describedby')).toBe(hint.id);
   });
 
+  it('shows a code hint in the monospace font (spec 002792)', async () => {
+    await render(`<app-switch hint="team.view" [codeHint]="true">Team lesen</app-switch>`, {
+      imports: [SwitchComponent],
+    });
+    expect(screen.getByText('team.view')).toHaveClass('sw__hint--code');
+  });
+
   it('works as a form control (reactive forms)', async () => {
     @Component({
       changeDetection: ChangeDetectionStrategy.Eager,
@@ -122,5 +131,14 @@ describe('SwitchComponent', () => {
     const { fixture } = await render(Host);
     await userEvent.click(screen.getByRole('switch'));
     expect(fixture.componentInstance.value).toBe(true);
+  });
+
+  it('sets the label and the hint as one block with 2 px, the switch beside both (spec 003908)', () => {
+    const css = readFileSync(join(__dirname, 'switch.component.scss'), 'utf8');
+    expect(css).toContain('gap: 2px var(--space-4);');
+    expect(css).toMatch(/\.sw__label \{\s*grid-column: 1;/);
+    expect(css).toMatch(/\.sw__hint \{\s*grid-column: 1;/);
+    expect(css).toMatch(/\.sw__toggle \{\s*grid-column: 2;/);
+    expect(css).toMatch(/\.sw:has\(\+ \.sw__hint\) \.sw__toggle \{\s*grid-row: 1 \/ span 2;/);
   });
 });

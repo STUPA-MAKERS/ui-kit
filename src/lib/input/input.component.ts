@@ -34,6 +34,8 @@ export class InputComponent implements ControlValueAccessor {
    * control names it in its description, so a screen reader reads "30, Tage".
    */
   @Input() suffix = '';
+  /** The value is code (a key, a path): it shows in the monospace font (spec 002792). */
+  @Input() code = false;
   @Input() id = `app-input-${nextId++}`;
 
   readonly value = signal('');

@@ -4,7 +4,7 @@ title: The settings screen has a fixed interface
 kind: style
 status: approved
 owner: frederikbeimgraben
-updated: 2026-12-03
+updated: 2026-12-22
 implementation: null
 scope:
   - shell
@@ -28,7 +28,7 @@ interface SettingsGroup {
   readonly always?: boolean; readonly foot?: string;
 }
 interface SettingsRow {
-  readonly key: string; readonly label: string; readonly meta?: string;
+  readonly key: string; readonly label: string; readonly meta?: string; readonly code?: 'meta';
   readonly control: 'switch' | 'link' | 'value' | 'action';
   readonly value?: boolean | string; readonly link?: RouteLink; readonly action?: Action;
   readonly disabled?: boolean;
@@ -46,7 +46,7 @@ Outputs: `change: { key, value }`, `action: { key }`, `save`, `discard`.
 
 Behaviour:
 
-- The title is the page header; a group with a label is a section with its heading, its rows are a settings row group; each row is at least 56 px high (spec 000631). A switch row toggles on a press of the whole row (spec 000204); `meta` is a muted line under the label: a value of the row or a text from the configuration, never a hint text of the code (spec 000206).
+- The title is the page header; a group with a label is a section with its heading, its rows are a settings row group; each row is at least 56 px high (spec 000631). A switch row toggles on a press of the whole row (spec 000204); `meta` is a muted line under the label: a value of the row or a text from the configuration, never a hint text of the code (spec 000206). With `code: 'meta'` this line shows in the monospace font (spec 002792).
 - Without `save` each change goes out at once (Benachrichtigungen). With `save` the changes are a draft: while it has changes, Verwerfen stands in the head and a FAB "Speichern" saves (Funktionen, Hilfe & Tickets). `disabled` keeps the FAB but locks it while a field of the draft has an error (Benachrichtigungen, Hilfe & Tickets).
 - Loading shows the real labels with a grey switch; with `skeleton` it shows that many plain grey lines or rows instead (Verwaltung and Konto Benachrichtigungen). The missing right shows as a warning note with a lock, and no note when the message is empty; a load error is a toast with "Erneut versuchen" (`app-load-state` of the app).
 - A group with `always` shows in every state, after the other groups, and its slot carries its own load state (a list that shows also when the settings themselves are forbidden).

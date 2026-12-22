@@ -42,6 +42,8 @@ export type TextFieldDef = FieldBase & {
   readonly pattern?: string;
   /** The error text when the value does not match `pattern` (spec 002255). */
   readonly patternError?: string;
+  /** The value is code (a key, a path): monospace font (spec 002792). */
+  readonly code?: boolean;
 };
 export type NumberFieldDef = FieldBase & {
   readonly kind: 'number' | 'money';
