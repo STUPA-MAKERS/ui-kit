@@ -2,9 +2,9 @@
 id: "002255"
 title: A field of a form is a FieldDef of a fixed kind
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-12-21
+updated: 2026-12-22
 implementation:
   - screens/src/form/form.component.ts
   - src/lib/select/select.component.ts
