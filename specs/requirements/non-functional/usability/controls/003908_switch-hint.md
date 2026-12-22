@@ -2,7 +2,7 @@
 id: "003908"
 title: The hint of a switch sits 2 px below its label
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-22
 implementation:

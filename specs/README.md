@@ -288,7 +288,7 @@ specs/
 | [003403](requirements/non-functional/usability/controls/003403_row-blocks-selection-action.md) | A selected row can disable an action of the selection bar | approved |
 | [003405](requirements/non-functional/usability/controls/003405_row-menu-detail-actions.md) | A list row has a ⋮ menu with the actions of its detail | approved |
 | [003501](requirements/non-functional/usability/controls/003501_path-button-group.md) | The button group has the variant path with arrow gaps | approved |
-| [003908](requirements/non-functional/usability/controls/003908_switch-hint.md) | The hint of a switch sits 2 px below its label | draft |
+| [003908](requirements/non-functional/usability/controls/003908_switch-hint.md) | The hint of a switch sits 2 px below its label | approved |
 | [000192](requirements/non-functional/usability/layout/000192_one-geometry.md) | All list and detail pages share one geometry | approved |
 | [000193](requirements/non-functional/usability/layout/000193_scroll-edges.md) | A scroll area cuts at the edge of a surface | approved |
 | [000194](requirements/non-functional/usability/layout/000194_phone-breakpoint.md) | The phone layout starts below 768 px | approved |
