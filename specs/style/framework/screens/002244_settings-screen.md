@@ -2,9 +2,9 @@
 id: "002244"
 title: The settings screen has a fixed interface
 kind: style
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-12-03
+updated: 2026-12-27
 implementation: null
 scope:
   - shell
@@ -22,6 +22,8 @@ state?: SettingsState              // default ready
 save?: { readonly dirty: boolean; readonly busy?: boolean; readonly disabled?: boolean } | null
 notice?: { readonly kind: NoteKind; readonly text: string } | null
 empty?: { readonly icon: IconName; readonly heading: string } | null
+actions?: readonly Action[]         // head actions, placed by priority (002231)
+headSlots?: HeadSlots               // icon buttons in the head per width (002231)
 
 interface SettingsGroup {
   readonly key: string; readonly label?: string; readonly rows: readonly SettingsRow[];
@@ -53,6 +55,7 @@ Behaviour:
 - `notice` is a note under the head in every state, with role alert (a failed save of Konto Benachrichtigungen, which saves at once). `empty` shows when the screen is ready and has no groups; its face centres vertically in the free height of the page or pane (spec 002405).
 - `foot` is a muted line 20 px under a ready group, with a text from the configuration (spec 000206).
 - An action with `confirm` asks first.
+- The head must show the `actions` as the action type places them (spec 002231). An action with the priority `head` must be an icon button in the head. An action with the priority `menu` must be in the ⋮ menu of the head. A press must emit `action: { key }`, as a press of an action row does. The screen must not show an action with the priority `fab`, because the FAB of the screen saves. While the draft has changes, Verwerfen must stand before the actions.
 - In the pane of a list/detail page the screen starts 32 px below the top of the sheet, and the page ends with room for the FAB. On a phone the bar names the page from the start (`ListDetailScreenConfig.barTitle`), as the administration of the app does.
 - The labels have the normal weight.
 - The container widths of the admin pages apply (spec 000637).
@@ -65,4 +68,4 @@ Decisions, each approved on its own card:
 
 Reason: Every settings page then has the same row groups.
 
-Test: Unit tests and a jest-axe test of `app-settings-screen`, at phone, narrow and wide width.
+Test: Unit tests and a jest-axe test of `app-settings-screen`, at phone, narrow and wide width. A unit test gives the screen one `head` action and one `menu` action and expects an icon button with the name of the first and a ⋮ menu with the second, and the output `action` with the key after a press.
