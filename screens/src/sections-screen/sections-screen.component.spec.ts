@@ -52,6 +52,7 @@ describe('SectionsScreenComponent', () => {
       { key: 'add', label: 'Anlegen', priority: 'fab' },
     ]);
     view.detectChanges();
+    expect(screen.getByRole('button', { name: 'Hilfe' }).closest('.ph__actions')).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Hilfe' }));
     expect(nav).toHaveBeenCalledWith(['/help'], { queryParams: undefined });
     await userEvent.click(screen.getByRole('button', { name: 'Anlegen' }));
