@@ -48,7 +48,7 @@ const ROWS: readonly ListRow[] = [
 class Host {
   readonly width = input(1200);
   readonly rows = signal<LoadState<readonly ListRow[]>>({ state: 'ready', data: ROWS });
-  readonly actions = signal<readonly { key: string; label: string; icon: 'plus'; priority: 'fab' }[]>([]);
+  readonly actions = signal<readonly { key: string; label: string; icon: 'plus'; priority: 'fab' | 'head' }[]>([]);
   onAction = jest.fn();
   onMore = jest.fn();
 }
@@ -161,6 +161,16 @@ describe('RecordsScreenComponent', () => {
     expect(host.onMore).toHaveBeenCalledTimes(1);
     await userEvent.click(screen.getByRole('button', { name: 'Neu' }));
     expect(host.onAction).toHaveBeenCalledWith({ key: 'new' });
+  });
+
+  it('puts a head action into the page header without the head tools slot', async () => {
+    const { view, host } = await setup();
+    host.actions.set([{ key: 'discard', label: 'Verwerfen', icon: 'plus', priority: 'head' }]);
+    view.detectChanges();
+    const button = screen.getByRole('button', { name: 'Verwerfen' });
+    expect(button.closest('.ph__actions')).toBeTruthy();
+    await userEvent.click(button);
+    expect(host.onAction).toHaveBeenCalledWith({ key: 'discard' });
   });
 
   it('draws each record as a list item from the slot, the records group and the foot', async () => {
